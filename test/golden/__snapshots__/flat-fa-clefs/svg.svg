@@ -44,11 +44,11 @@
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="1" element-index="-1" x="0.0000625" y="-31.25" >
 </use>
-<use xlink:href="#Flat" class="" source-index="1" element-index="-1" x="15.299625" y="-6.25" >
+<use xlink:href="#Flat" class="" source-index="1" element-index="-1" x="14.555095094885198" y="-6.25" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(29.1668125,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(28.422282594885196,0)" >
 <text source-index="6" x="-1.1230000000000002" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >a</tspan>
 </text>
@@ -63,7 +63,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(58.054312499999995,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(57.30978259488519,0)" >
 <text source-index="13" x="-1.3894000000000002" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >b</tspan>
 </text>
@@ -80,15 +80,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FaClef" transform="translate(83.01681249999999,0)" >
+<g class="ChantNotationElement FaClef" transform="translate(82.27228259488518,0)" >
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="21" element-index="6" x="0.0000625" y="-43.75" >
 </use>
-<use xlink:href="#Flat" class="" source-index="21" element-index="6" x="15.299625" y="-18.75" >
+<use xlink:href="#Flat" class="" source-index="21" element-index="6" x="14.555095094885198" y="-18.75" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(115.30862499999998,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(113.81956518977037,0)" >
 <text source-index="26" x="-1.6558000000000002" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >c</tspan>
 </text>
@@ -103,15 +103,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FaClef" transform="translate(141.07112499999997,0)" >
+<g class="ChantNotationElement FaClef" transform="translate(139.58206518977036,0)" >
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="34" element-index="10" x="0.0000625" y="-18.75" >
 </use>
-<use xlink:href="#Flat" class="" source-index="34" element-index="10" x="15.299625" y="-37.5" >
+<use xlink:href="#Flat" class="" source-index="34" element-index="10" x="14.555095094885198" y="-37.5" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Porrectus" transform="translate(173.36293749999996,0)" >
+<g class="ChantNotationElement Porrectus" transform="translate(171.12934778465555,0)" >
 <text source-index="39" x="1.1018" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >d</tspan>
 </text>
@@ -126,15 +126,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FaClef" transform="translate(200.07193749999996,0)" >
+<g class="ChantNotationElement FaClef" transform="translate(197.83834778465555,0)" >
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="47" element-index="14" x="0.0000625" y="-6.249999999999998" >
 </use>
-<use xlink:href="#Flat" class="" source-index="47" element-index="14" x="15.299625" y="-24.999999999999996" >
+<use xlink:href="#Flat" class="" source-index="47" element-index="14" x="14.555095094885198" y="-24.999999999999996" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Porrectus" transform="translate(232.36374999999995,0)" >
+<g class="ChantNotationElement Porrectus" transform="translate(229.38563037954074,0)" >
 <text source-index="52" x="0.8353999999999999" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >e</tspan>
 </text>
@@ -149,15 +149,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FaClef" transform="translate(259.0727499999999,0)" >
+<g class="ChantNotationElement FaClef" transform="translate(256.0946303795407,0)" >
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="60" element-index="18" x="0.0000625" y="-56.25" >
 </use>
-<use xlink:href="#Flat" class="" source-index="60" element-index="18" x="15.299625" y="-31.249999999999996" >
+<use xlink:href="#Flat" class="" source-index="60" element-index="18" x="14.555095094885198" y="-31.249999999999996" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Porrectus" transform="translate(291.3645624999999,0)" >
+<g class="ChantNotationElement Porrectus" transform="translate(287.6419129744259,0)" >
 <text source-index="65" x="0.569" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >f</tspan>
 </text>
@@ -172,13 +172,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FaClef" transform="translate(318.0735624999999,0)" >
+<g class="ChantNotationElement FaClef" transform="translate(314.3509129744259,0)" >
 <g class="Notations" >
 <use xlink:href="#FaClef" class="" source-index="73" element-index="22" x="0.0000625" y="-31.25" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(341.12056249999995,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(337.39791297442594,0)" >
 <text source-index="77" x="0.3026" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >g</tspan>
 </text>
@@ -187,7 +187,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(355.18306249999995,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(351.46041297442594,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="83" element-index="24" source="[object Object]" >
 </rect>

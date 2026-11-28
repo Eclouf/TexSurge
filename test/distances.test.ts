@@ -25,6 +25,32 @@ describe("ChantContext.distances and gregorio (GregorioTeX's named distances)", 
     assert(ctxt.gregorio.distanceSpec("divisiofinalissep")!.bound === true);
   });
 
+  it("knows all 164 distances of gsp-default.tex v6.2.0", function() {
+    var ctxt = new ChantContext();
+    // the ones added last: TeX's bar algorithm, composite-glyph shifts,
+    // NABC line metrics — registered for changeDim/createDim, unbound
+    for (const name of [
+      "bar@virgula",
+      "bar@finalfinalis@standalone@notext",
+      "punctuminclinatumshift",
+      "ascendinginclinatumtonobarmaxshift",
+      "interwordspacetext@bars@notext",
+      "maxbaroffsettextleft@nobar",
+      "abovelinesnabcheight",
+      "belowlinesnabcheight",
+      "noteadditionalspacelinestext",
+      "minimalinitialwidth",
+      "linepunctummorashift",
+      "bracketupshift",
+      "emergencystretch"
+    ]) {
+      assert(ctxt.gregorio.distanceSpec(name), name + " missing from the registry");
+      assert.equal(ctxt.gregorio.distanceSpec(name)!.bound, false, name + " should be unbound");
+    }
+    ctxt.gregorio.changeDim("bar@virgula", "0.2cm");
+    assert(Math.abs(ctxt.gregorio.distance("bar@virgula")! - texLengthToStaffIntervals("0.2cm")!) < 1e-9);
+  });
+
   it("changeDim sets a bound distance from a TeX length", function() {
     var ctxt = new ChantContext();
     var si = texLengthToStaffIntervals("0.5cm")!;
@@ -108,34 +134,44 @@ describe("ChantContext.distances and gregorio (GregorioTeX's named distances)", 
     assert(Math.abs(ctxt2.gregorio.distance("intersyllablespacenotes")! - texLengthToStaffIntervals("0.24cm")!) < 1e-9);
   });
 
-  it("spaceBetweenSystems and divisioFinalisSeparation follow their distances", function() {
+  it("minSpaceAboveStaff, minSpaceBelowStaff, spaceBeneathText and divisioFinalisSeparation follow their distances", function() {
     var ctxt = new ChantContext();
+    assert(Math.abs(ctxt.minSpaceAboveStaff - 2) < 1e-9);
+    assert(Math.abs(ctxt.minSpaceBelowStaff - 1) < 1e-9);
+    assert(Math.abs(ctxt.spaceBeneathText - 0) < 1e-9);
     assert(Math.abs(ctxt.spaceBetweenSystems - 1.5) < 1e-9);
     assert(Math.abs(ctxt.divisioFinalisSeparation - 2) < 1e-9);
     ctxt.gregorio.changeDim("spaceabovelines", 0.5);
-    assert(Math.abs(ctxt.spaceBetweenSystems - 0.5) < 1e-9);
+    assert(Math.abs(ctxt.minSpaceAboveStaff - 0.5) < 1e-9);
+    // spaceBetweenSystems isn't bound to a Gregorio distance: TeX's gap
+    // between systems is paragraph glue, not a distance
+    assert(Math.abs(ctxt.spaceBetweenSystems - 1.5) < 1e-9);
+    ctxt.gregorio.changeDim("spacelinestext", 2);
+    assert(Math.abs(ctxt.minSpaceBelowStaff - 2) < 1e-9);
+    ctxt.gregorio.changeDim("spacebeneathtext", 0.75);
+    assert(Math.abs(ctxt.spaceBeneathText - 0.75) < 1e-9);
     ctxt.gregorio.changeDim("divisiofinalissep", "0.1094cm");
     // stored in staff intervals; the field reads them in intraNeumeSpacing units
     assert(Math.abs(ctxt.divisioFinalisSeparation - ctxt.gregorio.distance("divisiofinalissep")! / 0.5) < 1e-9);
-    ctxt.spaceBetweenSystems = 0.75;
+    ctxt.minSpaceAboveStaff = 0.75;
     assert(Math.abs(ctxt.gregorio.distance("spaceabovelines")! - 0.75) < 1e-9);
   });
 
   it("bound fields accept TeX lengths, px and plain numbers", function() {
     var ctxt = new ChantContext();
-    ctxt.spaceBetweenSystems = "0.45576cm";
+    ctxt.minSpaceAboveStaff = "0.45576cm";
     assert(Math.abs(ctxt.gregorio.distance("spaceabovelines")! - texLengthToStaffIntervals("0.45576cm")!) < 1e-9);
-    assert(Math.abs(ctxt.spaceBetweenSystems - texLengthToStaffIntervals("0.45576cm")!) < 1e-9);
+    assert(Math.abs(ctxt.minSpaceAboveStaff - texLengthToStaffIntervals("0.45576cm")!) < 1e-9);
     // px is an absolute size: 12px stays 12 user units whatever the staff size
-    ctxt.spaceBetweenSystems = "12px";
-    assert(Math.abs(ctxt.spaceBetweenSystems * ctxt.staffInterval - 12) < 1e-6);
+    ctxt.minSpaceAboveStaff = "12px";
+    assert(Math.abs(ctxt.minSpaceAboveStaff * ctxt.staffInterval - 12) < 1e-6);
     // a plain number is a number of staff intervals for a staffIntervals field
-    ctxt.spaceBetweenSystems = "0.5";
-    assert(Math.abs(ctxt.spaceBetweenSystems - 0.5) < 1e-9);
+    ctxt.minSpaceAboveStaff = "0.5";
+    assert(Math.abs(ctxt.minSpaceAboveStaff - 0.5) < 1e-9);
     // and of intraNeumeSpacing for an intraNeumeSpacing field
     ctxt.interSyllabicMultiplier = "1cm";
     assert(Math.abs(ctxt.interSyllabicMultiplier * ctxt.intraNeumeSpacing - texLengthToStaffIntervals("1cm")! * ctxt.staffInterval) < 1e-6);
-    assert.throws(function() { ctxt.spaceBetweenSystems = "not a length"; });
+    assert.throws(function() { ctxt.minSpaceAboveStaff = "not a length"; });
   });
 
   it("ledger line overhangs follow additionallineswidth and additionalcustoslineswidth", function() {

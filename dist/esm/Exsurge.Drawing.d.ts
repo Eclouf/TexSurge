@@ -265,6 +265,13 @@ export type GlyphCode = (typeof GlyphCode)[keyof typeof GlyphCode] | `Porrectus$
  * when it's first used.
  */
 export declare function porrectusGlyphCode(interval: number, hollow?: boolean): GlyphCode;
+/**
+ * the glyph to draw for a glyph code: the active GregorioTeX font's table
+ * (ctxt.gregorioFont) when it has an equivalent, else the built-in JS glyph.
+ * Like TeX's font switching, *Cavum codes resolve in the -hole table (by
+ * their base code) and *Liquescent codes in the -hollow table.
+ */
+export declare function gregorioGlyph(ctxt: ChantContext, glyphCode: GlyphCode): Glyph;
 /** the hollow form of each note glyph, for a note with a cavum (gabc r) */
 export declare const CavumGlyphCode: {
     readonly [glyphCode in GlyphCode]?: GlyphCode;
@@ -585,14 +592,30 @@ export declare class ChantContext {
      * the episema is always placed as if there were a ledger line.
      */
     ledgerLineHeuristic: boolean;
-    minSpaceAboveStaff: number;
-    minSpaceBelowStaff: number;
     /**
-     * the gap between two systems, in staff intervals; bound to GregorioTeX's
-     * spaceabovelines
+     * the margin above a line's staff kept free for what sits above the
+     * lines, in staff intervals; bound to GregorioTeX's spaceabovelines (its
+     * \vskip inside each system's box)
      */
-    get spaceBetweenSystems(): number;
-    set spaceBetweenSystems(value: number | string);
+    get minSpaceAboveStaff(): number;
+    set minSpaceAboveStaff(value: number | string);
+    /**
+     * the space below a line's staff down to the text under it, in staff
+     * intervals; bound to GregorioTeX's spacelinestext
+     */
+    get minSpaceBelowStaff(): number;
+    set minSpaceBelowStaff(value: number | string);
+    /**
+     * the gap between two systems, in staff intervals; a exsurge setting
+     * with no GregorioTeX distance of its own (TeX's is paragraph glue)
+     */
+    spaceBetweenSystems: number;
+    /**
+     * the margin beneath the text below the staff, in staff intervals;
+     * bound to GregorioTeX's spacebeneathtext
+     */
+    get spaceBeneathText(): number;
+    set spaceBeneathText(value: number | string);
     /**
      * the separation of the two bars of a divisio finalis (gabc ::), in
      * multiples of intraNeumeSpacing; bound to GregorioTeX's
@@ -725,6 +748,13 @@ export declare class ChantContext {
     glyphSubstitutions: {
         [glyphCode: string]: GlyphCode;
     };
+    /**
+     * the active GregorioTeX font spec (gregorio.gregorioFont,
+     * \\gresetgregoriofont), e.g. "greciliae" or "gregorio-op".  When set,
+     * glyphs with a TeX equivalent are drawn from that font's tables instead
+     * of the built-in JS glyphs (see gregorioFonts/).
+     */
+    gregorioFont: string | undefined;
     /** the color of the neume lines and signs (GregorioTeX's \gregoriocolor) */
     get neumeLineColor(): string;
     set neumeLineColor(value: string);
@@ -916,9 +946,16 @@ export declare class ChantContext {
     /**
      * the width of each space between neumes that the gabc gives, in multiples
      * of this.intraNeumeSpacing.  /[n] is n times "/", and three or more
-     * slashes are "//" and then "/" for each slash after the second.  The
-     * defaults make a large space (" ") the same as "//"; Gregorio's own widths
-     * are about { "/0": 0.5, "/!": 1, "/": 1, "//": 1.58, " ": 3.16 }.
+     * slashes are "//" and then "/" for each slash after the second.
+     *
+     * While the whole table still has its defaults below, the spaces take
+     * GregorioTeX's named distances instead (see NeumeSpaceDistance in
+     * Exsurge.Gabc.ts — "/0"→halfspace, "/!"→interglyphspace,
+     * "/"→interelementspace, "//"→largerspace, " "→glyphspace), so
+     * gregorio.changeDim() reaches them.  Customize any multiplier and the
+     * whole table keeps its old relative behavior.  The defaults were
+     * approximations of Gregorio's own widths, about
+     * { "/0": 0.5, "/!": 1, "/": 1, "//": 1.58, " ": 3.16 }.
      */
     neumeSpaceMultipliers: {
         [code in NeumeSpaceCode]: number;

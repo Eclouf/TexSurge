@@ -32,6 +32,8 @@ import { language, type IgnoredRange, type Language, type VowelSegment } from ".
 import { addAccent } from "./addAccent.js";
 import { escapedSource, restoreEscapes, unescapeText } from "./gabcEscapes.js";
 import { greextraGlyphs } from "./greextraGlyphs.js";
+import { gregorioFontTables } from "./gregorioFonts/index.js";
+import { greextraFontUrl } from "./greextraFont.js";
 import { stemQueue, StemQueue } from "./ledgerLines.js";
 import { makeLigature } from "./makeLigature.js";
 import type { ChantLine } from "./Exsurge.Chant.ChantLine.js";
@@ -578,6 +580,29 @@ function porrectusGlyph(glyphId: string, interval: number, glyphMultiplier: numb
       hollow
     ))
   );
+}
+
+/**
+ * the glyph to draw for a glyph code: the active GregorioTeX font's table
+ * (ctxt.gregorioFont) when it has an equivalent, else the built-in JS glyph.
+ * Like TeX's font switching, *Cavum codes resolve in the -hole table (by
+ * their base code) and *Liquescent codes in the -hollow table.
+ */
+export function gregorioGlyph(ctxt: ChantContext, glyphCode: GlyphCode): Glyph {
+  const spec = ctxt.gregorioFont && gregorioFontTables[ctxt.gregorioFont];
+  if (spec) {
+    let table = spec.glyphs;
+    let key = glyphCode;
+    if (glyphCode.endsWith("Cavum")) {
+      table = spec.holeGlyphs;
+      key = glyphCode.slice(0, -"Cavum".length) as GlyphCode;
+    } else if (glyphCode.endsWith("Liquescent")) {
+      table = spec.hollowGlyphs;
+    }
+    const glyph = table[key] || table[glyphCode] || spec.glyphs[glyphCode];
+    if (glyph) return glyph;
+  }
+  return Glyphs[glyphCode];
 }
 
 /** the hollow form of each note glyph, for a note with a cavum (gabc r) */
@@ -1234,18 +1259,44 @@ export class ChantContext {
    * the episema is always placed as if there were a ledger line.
    */
   ledgerLineHeuristic: boolean;
-  minSpaceAboveStaff: number;
-  minSpaceBelowStaff: number;
-
   /**
-   * the gap between two systems, in staff intervals; bound to GregorioTeX's
-   * spaceabovelines
+   * the margin above a line's staff kept free for what sits above the
+   * lines, in staff intervals; bound to GregorioTeX's spaceabovelines (its
+   * \vskip inside each system's box)
    */
-  get spaceBetweenSystems(): number {
+  get minSpaceAboveStaff(): number {
     return boundFieldGet(this, "spaceabovelines");
   }
-  set spaceBetweenSystems(value: number | string) {
+  set minSpaceAboveStaff(value: number | string) {
     boundFieldSet(this, "spaceabovelines", value);
+  }
+
+  /**
+   * the space below a line's staff down to the text under it, in staff
+   * intervals; bound to GregorioTeX's spacelinestext
+   */
+  get minSpaceBelowStaff(): number {
+    return boundFieldGet(this, "spacelinestext");
+  }
+  set minSpaceBelowStaff(value: number | string) {
+    boundFieldSet(this, "spacelinestext", value);
+  }
+
+  /**
+   * the gap between two systems, in staff intervals; a exsurge setting
+   * with no GregorioTeX distance of its own (TeX's is paragraph glue)
+   */
+  spaceBetweenSystems: number;
+
+  /**
+   * the margin beneath the text below the staff, in staff intervals;
+   * bound to GregorioTeX's spacebeneathtext
+   */
+  get spaceBeneathText(): number {
+    return boundFieldGet(this, "spacebeneathtext");
+  }
+  set spaceBeneathText(value: number | string) {
+    boundFieldSet(this, "spacebeneathtext", value);
   }
 
   /**
@@ -1418,6 +1469,14 @@ export class ChantContext {
    * glyph-code-driven layout reads (inclinatum turns, stropha handling).
    */
   glyphSubstitutions: { [glyphCode: string]: GlyphCode };
+
+  /**
+   * the active GregorioTeX font spec (gregorio.gregorioFont,
+   * \\gresetgregoriofont), e.g. "greciliae" or "gregorio-op".  When set,
+   * glyphs with a TeX equivalent are drawn from that font's tables instead
+   * of the built-in JS glyphs (see gregorioFonts/).
+   */
+  gregorioFont: string | undefined;
 
   /** the color of the neume lines and signs (GregorioTeX's \gregoriocolor) */
   get neumeLineColor(): string {
@@ -1759,6 +1818,7 @@ export class ChantContext {
     );
     this.elementStyles = {};
     this.glyphSubstitutions = {};
+    this.gregorioFont = undefined;
     this.textMeasuringStrategy = textMeasuringStrategy;
     this.getFontFilenameForProperties = getFontFilenameForProperties;
     this.defs = {};
@@ -1837,6 +1897,7 @@ export class ChantContext {
     this.minSpaceAboveStaff = 2; // multiple of staffInterval
     this.minSpaceBelowStaff = 1; // multiple of staffInterval
     this.spaceBetweenSystems = 1.5; // multiple of staffInterval
+    this.spaceBeneathText = 0; // multiple of staffInterval
     this.divisioFinalisSeparation = 2; // multiple of intraNeumeSpacing
     this.ledgerLineOverhang = 1.0157; // multiple of staffInterval
     this.custosLedgerLineOverhang = 0.6347; // multiple of staffInterval
@@ -2386,19 +2447,21 @@ export class ChantContext {
   }
 
   insertFontsInDoc() {
-    if (!canAccessDOM) return;
+    if (!canAccessDOM || typeof FontFace === "undefined" || !document.fonts)
+      return;
 
-    var styleElement = document.getElementById("exsurge-fonts");
-
-    if (styleElement === null) {
-      // create it since it doesn't exist yet.
-      styleElement = document.createElement("style");
-      styleElement.id = "exsurge-fonts";
-
-      // styleElement.appendChild(document.createTextNode("@font-face{font-family: 'Exsurge Characters';font-weight: normal;font-style: normal;src: url(" + __exsurgeCharactersFont + ") format('opentype');}"));
-
-      document.head.appendChild(styleElement);
-    }
+    // Gregorio's greextra font, for the symbols \greextra{…} and the \gre*
+    // commands of gregoriotex-symbols.tex drawn in verbatim TeX (<v>)
+    var present = false;
+    document.fonts.forEach(function(face) {
+      if (face.family === "greextra") present = true;
+    });
+    if (present) return;
+    new FontFace("greextra", 'url("' + greextraFontUrl + '")')
+      .load()
+      .then(function(font) {
+        document.fonts.add(font);
+      }, function() {});
   }
 
   // returns the next neume starting at this.currNotationIndex, or null
@@ -2944,7 +3007,9 @@ export class GlyphVisualizer extends ChantLayoutElement {
 
       let glyph = (this.glyph =
         ownGlyph ||
-        (swash ? porrectusGlyph(glyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2]) : Glyphs[glyphCode]));
+        (swash
+          ? porrectusGlyph(glyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2])
+          : gregorioGlyph(ctxt, glyphCode)));
       this.porrectusNoteDiff = swash ? Number(swash[1]) : 0;
 
       // if this glyph hasn't been used yet, then load it up in the defs section for sharing
@@ -3755,9 +3820,53 @@ const __greextraCommands: { [command: string]: string } = {
   gredagger: "Dagger",
   greheightstar: "StarHeight",
   gresixstar: "StarSix",
+  // TeX's \let\GreStar\gresixstar
   grestar: "StarSix",
   gothrbar: "RWithBarGoth",
-  gothvbar: "VWithBarGoth"
+  gothvbar: "VWithBarGoth",
+  // the barred letters, as \gredefsizedsymbol names them in
+  // gregoriotex-symbols.tex (each takes a size argument in TeX, which is
+  // ignored here: the symbol is drawn at the surrounding text size)
+  greabar: "ABar",
+  grerbar: "RBar",
+  grevbar: "VBar",
+  greabarslant: "ABarSlant",
+  grerbarslant: "RBarSlant",
+  grevbarslant: "VBarSlant",
+  greabarsc: "ABarSC",
+  grerbarsc: "RBarSC",
+  grevbarsc: "VBarSC",
+  greabarsmall: "ABarSmall",
+  grerbarsmall: "RBarSmall",
+  grevbarsmall: "VBarSmall",
+  greabarsmallslant: "ABarSmallSlant",
+  grerbarsmallslant: "RBarSmallSlant",
+  grevbarsmallslant: "VBarSmallSlant",
+  greabarsmallsc: "ABarSmallSC",
+  grerbarsmallsc: "RBarSmallSC",
+  grevbarsmallsc: "VBarSmallSC",
+  greabarcaption: "ABarCaption",
+  grerbarcaption: "RBarCaption",
+  grevbarcaption: "VBarCaption",
+  greabarcaptionslant: "ABarCaptionSlant",
+  grerbarcaptionslant: "RBarCaptionSlant",
+  grevbarcaptionslant: "VBarCaptionSlant",
+  greabarcaptionsc: "ABarCaptionSC",
+  grerbarcaptionsc: "RBarCaptionSC",
+  grevbarcaptionsc: "VBarCaptionSC",
+  // TeX maps greABarAlt to RBar.alt as well (gregoriotex-symbols.tex)
+  greabaralt: "RBar.alt",
+  grerbaralt: "RBar.alt",
+  grevbaralt: "VBar.alt",
+  // separator lines, \greLineOne..\greLineFive{size}
+  grelineone: "Line1",
+  grelinetwo: "Line2",
+  grelinethree: "Line3",
+  grelinefour: "Line4",
+  grelinefive: "Line5",
+  // ornaments, \greOrnamentOne/Two{size}
+  greornamentone: "Drawing1",
+  greornamenttwo: "Drawing2"
 };
 
 // TeX commands whose arguments aren't text to show: spacing, colors and
@@ -3968,6 +4077,15 @@ export class TextElement extends ChantLayoutElement {
               greextra = /^greextra$/i.test(command)
                 ? (/\{([^{}]*)\}/.exec(args) || [])[1]
                 : __greextraCommands[command.toLowerCase()];
+              // \greseparator{n}{size} and \greornamentation{n}{size} pick
+              // Line{n}/Drawing{n} by their first argument (the size is
+              // ignored, as for the other sized symbols)
+              if (!greextra && /^(?:greseparator|greornamentation)$/i.test(command)) {
+                let n = /\{(\d)\}/.exec(args);
+                if (n)
+                  greextra =
+                    (/^greseparator$/i.test(command) ? "Line" : "Drawing") + n[1];
+              }
               // any other command is left out, but the text of its {arguments}
               // is read again (e.g. the x of \textit{x}), unless it has none
               let braceIndex = args.indexOf("{");

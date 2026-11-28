@@ -41,4 +41,7 @@ node_modules
 test/reference/.cache
 # exsurge built by test/bundle.test.ts
 test/.build
-.gregorio-develop
+*.pdf
+prompte.md
+__pycache__/
+

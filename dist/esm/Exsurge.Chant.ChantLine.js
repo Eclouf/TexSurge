@@ -26,6 +26,7 @@ import { ChantLineBreak, NoteShape, TextOnly } from "./Exsurge.Chant.js";
 import { BraceAttachment, BracePoint, BraceShape, HorizontalEpisemaAlignment, Slur, ledgerLinePosition } from "./Exsurge.Chant.Markings.js";
 import { AccidentalType, Custos, DoubleBar, FullBar } from "./Exsurge.Chant.Signs.js";
 import { hasDrawnLedgerLine } from "./ledgerLines.js";
+import { gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Point, Rect } from "./Exsurge.Core.js";
 import { ChantLayoutElement, CurlyBraceVisualizer, GlyphCode, joinFragments, Lyric, LyricArray, LyricType, MarkingPositionHint, NabcDimensions, RoundBraceVisualizer, SvgOutputs } from "./Exsurge.Drawing.js";
 import { Glyphs } from "./Exsurge.Glyphs.js";
@@ -410,7 +411,10 @@ export class ChantLine extends ChantLayoutElement {
         this.lyricLineBaseline += notationBoundsOffset;
         this.translationLineBaseline += notationBoundsOffset;
         this.altLineBaseline +=
-            this.notationBounds.y - this.altLineHeight - ctxt.staffInterval * 0.5;
+            this.notationBounds.y -
+                this.altLineHeight -
+                (0.5 + gregorioShiftDelta(ctxt, "abovelinestextraise", "-0.1cm")) *
+                    ctxt.staffInterval;
         for (i = this.notationsStartIndex; i < lastNeumeIndex; i++) {
             notation = notations[i];
             for (var j = 0; j < notation.lyrics.length; j++)
@@ -522,7 +526,8 @@ export class ChantLine extends ChantLayoutElement {
         if (this.numAltLines > 0) {
             var altLineTextRect = new Rect(0, this.notationBounds.y -
                 this.altLineHeight -
-                0.5 * ctxt.staffInterval -
+                (0.5 + gregorioShiftDelta(ctxt, "abovelinestextraise", "-0.1cm")) *
+                    ctxt.staffInterval -
                 aboveLinesLineHeight * (this.numAltLines - 1), 0, aboveLinesLineHeight * this.numAltLines);
             this.notationBounds.union(altLineTextRect);
         }
@@ -539,8 +544,11 @@ export class ChantLine extends ChantLayoutElement {
         }
         // space beneath the text below the staff
         // (\grechangenextscorelinedim{…}{spacebeneathtext}{…})
-        if (this.spaceBeneathText !== undefined)
-            this.notationBounds.union(new Rect(0, this.notationBounds.bottom(), 0, this.spaceBeneathText * ctxt.staffInterval));
+        var spaceBeneathText = this.spaceBeneathText !== undefined
+            ? this.spaceBeneathText
+            : ctxt.spaceBeneathText;
+        if (spaceBeneathText)
+            this.notationBounds.union(new Rect(0, this.notationBounds.bottom(), 0, spaceBeneathText * ctxt.staffInterval));
         var totalHeight = this.notationBounds.height;
         this.bounds.x = 0;
         this.bounds.y = this.notationBounds.y;
@@ -1861,6 +1869,10 @@ export class ChantLine extends ChantLayoutElement {
                 .concat(notations.slice(k, i + 1))
                 .map(n => n.bounds.bottom() + dy));
         }
+        // GregorioTeX lowers the brace-above-bars glyph by braceshift
+        // (glyphraisevalue -= braceshift; it defaults to 0)
+        if (startBrace.isAbove)
+            y += gregorioShiftDelta(ctxt, "braceshift", "0cm") * ctxt.staffInterval;
         var addAcuteAccent = false;
         if (startBrace.shape === BraceShape.RoundBrace) {
             this.braces.push(new RoundBraceVisualizer(ctxt, startBrace.getAttachmentX(startNote), note.braceEnd.getAttachmentX(note), y, startBrace.isAbove));

@@ -186,11 +186,11 @@
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="101" element-index="19" x="0" y="-6.249999999999998" >
 </use>
-<use xlink:href="#Flat" class="" source-index="101" element-index="19" x="9.440125" y="0" >
+<use xlink:href="#Flat" class="" source-index="101" element-index="19" x="8.695595094885197" y="0" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(365.10481250000004,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(364.36028259488523,0)" >
 <text source-index="106" x="-0.7629999999999999" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >k</tspan>
 </text>
@@ -199,15 +199,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoClef" transform="translate(379.16731250000004,0)" >
+<g class="ChantNotationElement DoClef" transform="translate(378.42278259488523,0)" >
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="112" element-index="21" x="0" y="-18.75" >
 </use>
-<use xlink:href="#Flat" class="" source-index="112" element-index="21" x="9.440125" y="-12.5" >
+<use xlink:href="#Flat" class="" source-index="112" element-index="21" x="8.695595094885197" y="-12.5" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(405.59962500000006,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(404.11056518977045,0)" >
 <text source-index="117" x="-1.0293999999999999" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >l</tspan>
 </text>
@@ -216,15 +216,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoClef" transform="translate(419.66212500000006,0)" >
+<g class="ChantNotationElement DoClef" transform="translate(418.17306518977045,0)" >
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="123" element-index="23" x="0" y="-31.25" >
 </use>
-<use xlink:href="#Flat" class="" source-index="123" element-index="23" x="9.440125" y="-24.999999999999996" >
+<use xlink:href="#Flat" class="" source-index="123" element-index="23" x="8.695595094885197" y="-24.999999999999996" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(446.0944375000001,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(443.8608477846557,0)" >
 <text source-index="128" x="-1.2957999999999998" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >m</tspan>
 </text>
@@ -233,15 +233,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoClef" transform="translate(460.1569375000001,0)" >
+<g class="ChantNotationElement DoClef" transform="translate(457.9233477846557,0)" >
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="134" element-index="25" x="0" y="-43.75" >
 </use>
-<use xlink:href="#Flat" class="" source-index="134" element-index="25" x="9.440125" y="-37.5" >
+<use xlink:href="#Flat" class="" source-index="134" element-index="25" x="8.695595094885197" y="-37.5" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(486.5892500000001,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(483.6111303795409,0)" >
 <text source-index="139" x="-1.5621999999999998" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >n</tspan>
 </text>
@@ -250,15 +250,15 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoClef" transform="translate(500.6517500000001,0)" >
+<g class="ChantNotationElement DoClef" transform="translate(497.6736303795409,0)" >
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="145" element-index="27" x="0" y="-56.25" >
 </use>
-<use xlink:href="#Flat" class="" source-index="145" element-index="27" x="9.440125" y="-50" >
+<use xlink:href="#Flat" class="" source-index="145" element-index="27" x="8.695595094885197" y="-50" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(527.0840625000001,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(523.3614129744261,0)" >
 <text source-index="150" x="1.1954" y="21.549125000000004" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >o</tspan>
 </text>
@@ -267,7 +267,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(541.1465625000001,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(537.4239129744261,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="156" element-index="29" source="[object Object]" >
 </rect>

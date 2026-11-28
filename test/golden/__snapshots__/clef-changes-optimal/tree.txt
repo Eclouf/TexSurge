@@ -47,16 +47,16 @@
             "e"
         <g className="Notations">
           <use source-index=17 element-index=2 id="note-3" x=3.125 y=-31.249999999999996 source=<Note sourceIndex=17 elementIndex=2 noteIndex=2> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(55.914605,0)" source=<DoClef sourceIndex=21 elementIndex=3> className="ChantNotationElement DoClef" source-gabc="c3">
+      <g transform="translate(56.063510981022965,0)" source=<DoClef sourceIndex=21 elementIndex=3> className="ChantNotationElement DoClef" source-gabc="c3">
         <g className="Notations">
           <use source-index=21 element-index=3 x=0 y=-31.25 source=<DoClef sourceIndex=21 elementIndex=3> className="" xlinkHref="#DoClef" source-gabc="c3">
-      <g transform="translate(73.10210500000001,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(73.25101098102296,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=25 x=0.8353999999999999 y=14.85575 style={} source=<Lyric sourceIndex=25> className="lyric" textAnchor="start" source-gabc="e">
           <tspan source-index=0 style={} className=undefined>
             "e"
         <g className="Notations">
           <use source-index=27 element-index=4 id="note-4" x=3.125 y=-25 source=<Note sourceIndex=27 elementIndex=4 noteIndex=3> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(87.89090500000002,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(88.03981098102297,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=29 x=-9.374199999999998 y=14.85575 style={} source=<Lyric sourceIndex=29> className="lyric" textAnchor="start" source-gabc="lé">
           <tspan source-index=0 style={} className=undefined>
             "lé"
@@ -64,7 +64,7 @@
             "-"
         <g className="Notations">
           <use source-index=32 element-index=5 id="note-5" x=3.125 y=-18.75 source=<Note sourceIndex=32 elementIndex=5 noteIndex=4> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(101.95340500000002,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(102.10231098102297,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=34 x=-0.23019999999999996 y=14.85575 style={} source=<Lyric sourceIndex=34> className="lyric" textAnchor="start" source-gabc="i">
           <tspan source-index=0 style={} className=undefined>
             "i"
@@ -72,42 +72,42 @@
             "-"
         <g className="Notations">
           <use source-index=36 element-index=6 id="note-6" x=3.125 y=-12.5 source=<Note sourceIndex=36 elementIndex=6 noteIndex=5> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e">
-      <g transform="translate(118.21100500000003,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(118.35991098102298,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=38 x=-4.795 y=14.85575 style={} source=<Lyric sourceIndex=38> className="lyric" textAnchor="start" source-gabc="son.">
           <tspan source-index=0 style={} className=undefined>
             "son."
         <g className="Notations">
           <use source-index=43 element-index=7 id="note-7" x=3.125 y=-18.75 source=<Note sourceIndex=43 elementIndex=7 noteIndex=6> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(132.59421,0)" source=<QuarterBar sourceIndex=47 elementIndex=8> className="ChantNotationElement QuarterBar" source-gabc=",">
+      <g transform="translate(132.89202196204596,0)" source=<QuarterBar sourceIndex=47 elementIndex=8> className="ChantNotationElement QuarterBar" source-gabc=",">
         <g className="Notations">
           <rect x=0 y=-50 width=0.8 height=12.5 fill="#000" source-index=47 element-index=8 source=<QuarterBar sourceIndex=47 elementIndex=8> className="dividerLine" source-gabc=",">
-      <g transform="translate(141.52741500000002,0)" source=<FaClef sourceIndex=51 elementIndex=9> className="ChantNotationElement FaClef" source-gabc="f3">
+      <g transform="translate(141.97413294306892,0)" source=<FaClef sourceIndex=51 elementIndex=9> className="ChantNotationElement FaClef" source-gabc="f3">
         <g className="Notations">
           <use source-index=51 element-index=9 x=0.0000625 y=-31.25 source=<FaClef sourceIndex=51 elementIndex=9> className="" xlinkHref="#FaClef" source-gabc="f3">
-      <g transform="translate(164.57441500000002,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(165.02113294306892,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=55 x=-16.473399999999998 y=14.85575 style={} source=<Lyric sourceIndex=55> className="lyric" textAnchor="start" source-gabc="Chri">
           <tspan source-index=0 style={} className=undefined>
             "Chri"
         <g className="Notations">
           <use source-index=60 element-index=10 id="note-8" x=3.125 y=-18.75 source=<Note sourceIndex=60 elementIndex=10 noteIndex=7> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(182.73281500000002,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(183.17953294306892,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=62 x=-11.6782 y=14.85575 style={} source=<Lyric sourceIndex=62> className="lyric" textAnchor="start" source-gabc="ste">
           <tspan source-index=0 style={} className=undefined>
             "ste"
         <g className="Notations">
           <use source-index=66 element-index=11 id="note-9" x=3.125 y=-25 source=<Note sourceIndex=66 elementIndex=11 noteIndex=8> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(197.11602000000002,0)" source=<DoClef sourceIndex=70 elementIndex=12> className="ChantNotationElement DoClef" source-gabc="cb3">
+      <g transform="translate(197.71164392409187,0)" source=<DoClef sourceIndex=70 elementIndex=12> className="ChantNotationElement DoClef" source-gabc="cb3">
         <g className="Notations">
           <use source-index=70 element-index=12 x=0 y=-31.25 source=<DoClef sourceIndex=70 elementIndex=12> className="" xlinkHref="#DoClef" source-gabc="cb3">
-          <use source-index=70 element-index=12 x=9.440125 y=-24.999999999999996 source=<DoClef sourceIndex=70 elementIndex=12> className="" xlinkHref="#Flat" source-gabc="cb3">
-      <g transform="translate(223.54833250000001,0)" source=<Podatus> className="ChantNotationElement Podatus">
+          <use source-index=70 element-index=12 x=8.695595094885197 y=-24.999999999999996 source=<DoClef sourceIndex=70 elementIndex=12> className="" xlinkHref="#Flat" source-gabc="cb3">
+      <g transform="translate(223.39942651897707,0)" source=<Podatus> className="ChantNotationElement Podatus">
         <text source-index=75 x=0.8353999999999999 y=14.85575 style={} source=<Lyric sourceIndex=75> className="lyric" textAnchor="start" source-gabc="e">
           <tspan source-index=0 style={} className=undefined>
             "e"
         <g className="Notations">
           <use source-index=77 element-index=13 id="note-10" x=3.125 y=-25 source=<Note sourceIndex=77 elementIndex=13 noteIndex=9> className=" note" xlinkHref="#PodatusLowerShort" source-gabc="g">
           <use source-index=78 element-index=14 id="note-11" x=6.25 y=-31.249999999999996 source=<Note sourceIndex=78 elementIndex=14 noteIndex=10> className=" note" xlinkHref="#PodatusUpperShort" source-gabc="h">
-      <g transform="translate(238.3371325,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(238.18822651897705,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=80 x=-9.374199999999998 y=14.85575 style={} source=<Lyric sourceIndex=80> className="lyric" textAnchor="start" source-gabc="lé">
           <tspan source-index=0 style={} className=undefined>
             "lé"
@@ -115,7 +115,7 @@
             "-"
         <g className="Notations">
           <use source-index=83 element-index=15 id="note-12" x=3.125 y=-37.5 source=<Note sourceIndex=83 elementIndex=15 noteIndex=11> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="i">
-      <g transform="translate(252.3996325,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(252.25072651897705,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=85 x=-0.23019999999999996 y=14.85575 style={} source=<Lyric sourceIndex=85> className="lyric" textAnchor="start" source-gabc="i">
           <tspan source-index=0 style={} className=undefined>
             "i"
@@ -123,13 +123,13 @@
             "-"
         <g className="Notations">
           <use source-index=87 element-index=16 id="note-13" x=3.125 y=-31.249999999999996 source=<Note sourceIndex=87 elementIndex=16 noteIndex=12> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(268.6572325,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(268.508326518977,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=89 x=-4.795 y=14.85575 style={} source=<Lyric sourceIndex=89> className="lyric" textAnchor="start" source-gabc="son.">
           <tspan source-index=0 style={} className=undefined>
             "son."
         <g className="Notations">
           <use source-index=94 element-index=17 id="note-14" x=3.125 y=-25 source=<Note sourceIndex=94 elementIndex=17 noteIndex=13> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(282.880085,0)" source=<DoubleBar sourceIndex=98 elementIndex=18> className="ChantNotationElement DoubleBar" source-gabc="::">
+      <g transform="translate(282.8056320094885,0)" source=<DoubleBar sourceIndex=98 elementIndex=18> className="ChantNotationElement DoubleBar" source-gabc="::">
         <g className="Notations">
           <rect x=0 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=98 element-index=18 source=<DoubleBar sourceIndex=98 elementIndex=18> className="dividerLine" source-gabc="::">
           <rect x=5.45 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=98 element-index=18 source=<DoubleBar sourceIndex=98 elementIndex=18> className="dividerLine" source-gabc="::">

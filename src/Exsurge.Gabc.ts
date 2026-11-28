@@ -522,6 +522,9 @@ var __ledgerLineRegex = /^([ou])ll:(?:([01])|(\})|([^;{]+)([;{])(.+))$/;
 //  4. { or }, for the start or end of a block
 var __episemaTuningRegex = /^([ou])h(?::(m|[ou]?[lh])?([+-][^{}]+)?)?([{}])?$/;
 
+// the space after an accidental, a bar or an inline custos: GregorioTeX's
+// alterationspace ("space between an alteration and the next glyph"),
+// reached through the bound accidentalSpaceMultiplier field
 const TrailingSpaceForAccidental = (ctxt: ChantContext) =>
   ctxt.intraNeumeSpacing * ctxt.accidentalSpaceMultiplier;
 const TrailingSpaceMultiple = (multiplier: number) => (ctxt: ChantContext) =>

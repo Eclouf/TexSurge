@@ -24,6 +24,7 @@
 //
 import { NoteShape } from "./Exsurge.Chant.js";
 import { isOnOrBeyond, LedgerLineSpecificity } from "./ledgerLines.js";
+import { gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { ChantLayoutElement, GlyphCode, GlyphVisualizer, InclinatumGlyphTurn, MarkingPositionHint, QuickSvg, SvgShape } from "./Exsurge.Drawing.js";
 // whether a glyph is a punctum inclinatum's (other than a deminutus), solid or hollow
 function isInclinatumGlyph(glyphCode) {
@@ -70,8 +71,18 @@ export const HorizontalEpisemaAlignment = {
 // each position, in staff intervals: its hepisemamiddleshift,
 // overhepisemalowshift and so on (0.07206cm, 0.02287cm, 0.10066cm,
 // 0.02763cm and 0.10981cm at its default staff size, from 70 of the 157.5
-// font units of a step below the middle of the space)
+// font units of a step below the middle of the space).  Each constant is
+// a common base plus its distance's TeX default in staff intervals, so
+// tunedY() adds gregorioShiftDelta() of the matching *hepisema*shift to
+// reach the registry's current value.
 const episemaTuningShifts = { m: 0.057, ol: -0.285, oh: 0.257, ul: -0.252, uh: 0.32 };
+const episemaTuningShiftDistances = {
+    m: ["hepisemamiddleshift", "0.07206cm"],
+    ol: ["overhepisemalowshift", "0.02287cm"],
+    oh: ["overhepisemahighshift", "0.10066cm"],
+    ul: ["underhepisemalowshift", "0.02763cm"],
+    uh: ["underhepisemahighshift", "0.10981cm"]
+};
 /*
  * HorizontalEpisema
  *
@@ -286,7 +297,11 @@ export class HorizontalEpisema extends SvgShape {
             let position = tuning.position;
             if (position === "l" || position === "h")
                 position = ((isAbove ? "o" : "u") + position);
-            y = ctxt.calculateHeightFromStaffPosition(staffPosition + episemaTuningShifts[position]);
+            let key = position;
+            let [shiftName, shiftTex] = episemaTuningShiftDistances[key];
+            y = ctxt.calculateHeightFromStaffPosition(staffPosition +
+                episemaTuningShifts[key] +
+                gregorioShiftDelta(ctxt, shiftName, shiftTex));
         }
         if (tuning.nudge)
             y -= tuning.nudge * ctxt.staffInterval;
@@ -550,6 +565,10 @@ export class NoteBracket extends SvgShape {
 export function ledgerLinePosition(ctxt, isAbove) {
     return isAbove ? ctxt.staffLineCount * 2 + 1 : -1;
 }
+// the slur attach offsets in staff positions, with the TeX default
+// overslurshift/underslurshift folded in (see Slur.pointOnNote)
+const SLUR_OVER_ATTACH = 0.904;
+const SLUR_UNDER_ATTACH = -1.375;
 /*
  * Slur
  *
@@ -599,11 +618,16 @@ export class Slur extends SvgShape {
     // where a slur that the mark puts on the note starts or ends, in the
     // coordinates of the chant line: GregorioTeX raises a slur from the pitch
     // above the note (or the pitch below), by its overslurshift (0.05cm) or
-    // underslurshift (0.01cm)
+    // underslurshift (0.01cm).  The attach offsets below have the TeX default
+    // shifts folded in; slurShiftDelta() adds back the difference between the
+    // registry's current value and that default, so changing the distance via
+    // gregorio.changeDim() moves the attach point by the same amount.
     static pointOnNote(ctxt, note, mark) {
         // (a punctum is a staff interval wide)
         var x = note.neume.bounds.x + note.bounds.right() - [0, 1, 0.5][mark.shift] * ctxt.staffInterval;
-        var y = ctxt.calculateHeightFromStaffPosition(note.staffPosition + (mark.isAbove ? 0.904 : -1.375));
+        var offset = mark.isAbove ? SLUR_OVER_ATTACH : SLUR_UNDER_ATTACH;
+        offset += gregorioShiftDelta(ctxt, mark.isAbove ? "overslurshift" : "underslurshift", mark.isAbove ? "0.05cm" : "0.01cm");
+        var y = ctxt.calculateHeightFromStaffPosition(note.staffPosition + offset);
         return { x, y };
     }
     // the control points of the slur's inner curve (at 0.20 em) or outer curve (0.22 em)

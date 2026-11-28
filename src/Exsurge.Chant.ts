@@ -427,7 +427,8 @@ export class Clef extends ChantNotationElement {
     if (this.defaultAccidental) {
       var accidentalGlyph = this.defaultAccidental.createGlyphVisualizer(ctxt);
       accidentalGlyph.bounds.x +=
-        this.visualizers[0].bounds.right() + ctxt.intraNeumeSpacing;
+        this.visualizers[0].bounds.right() +
+        (ctxt.gregorio.distance("clefflatspace") ?? 0) * ctxt.staffInterval;
       this.addVisualizer(accidentalGlyph);
     }
 

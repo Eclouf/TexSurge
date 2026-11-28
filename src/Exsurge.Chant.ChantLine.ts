@@ -755,13 +755,17 @@ export class ChantLine extends ChantLayoutElement {
     }
     // space beneath the text below the staff
     // (\grechangenextscorelinedim{…}{spacebeneathtext}{…})
-    if (this.spaceBeneathText !== undefined)
+    var spaceBeneathText =
+      this.spaceBeneathText !== undefined
+        ? this.spaceBeneathText
+        : ctxt.spaceBeneathText;
+    if (spaceBeneathText)
       this.notationBounds.union(
         new Rect(
           0,
           this.notationBounds.bottom(),
           0,
-          this.spaceBeneathText * ctxt.staffInterval
+          spaceBeneathText * ctxt.staffInterval
         )
       );
     var totalHeight = this.notationBounds.height;

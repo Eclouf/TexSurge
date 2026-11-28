@@ -56,6 +56,14 @@
       border: 1px solid var(--border); border-radius: 999px;
       padding: 3px 10px; color: var(--muted); background: var(--panel-2);
     }
+    .dim-badge {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+      border: 1px solid var(--border); color: var(--muted);
+      background: var(--panel-2); align-self: center;
+    }
+    .dim-badge.on { color: var(--accent-2); border-color: var(--accent-2); }
+    .dim-badge.off { color: var(--warn); border-color: var(--warn); }
 
     /* ---------- layout ---------- */
     #app { display: flex; flex: 1; min-height: 0; }
@@ -184,6 +192,29 @@
       color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 20vh;
     }
 
+    /* ---------- pastille TeX & rangée d'outils ---------- */
+    .badge-tex {
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: #0b1020; background: var(--accent-2);
+      border-radius: 4px; padding: 1px 6px; margin-left: 6px;
+      vertical-align: 1px;
+    }
+    .toolbar { display: flex; gap: 6px; margin-bottom: 10px; }
+    .toolbar button { flex: 1; padding: 4px 6px; font-size: 0.72rem; }
+    .dim-filter {
+      width: 100%; margin-bottom: 8px;
+      background: #12172a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 8px; font-family: var(--font-mono); font-size: 0.78rem;
+      outline: none;
+    }
+    .dim-filter:focus { border-color: var(--accent); }
+    .grp-label {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .06em; margin: 10px 0 2px;
+    }
+
     @media (max-width: 900px) {
       body { overflow: auto; height: auto; }
       #app { flex-direction: column; }
@@ -197,7 +228,7 @@
 
 <header>
   <img src="logo.svg" alt="logo TexSurge">
-  <h1>TexSurge-ts <span class="sub">— banc d'essai des commandes <code>ctxt.gregorio</code></span></h1>
+  <h1>TexSurge-ts <span class="sub">— banc d'essai : toutes les commandes <span class="badge-tex" style="margin-left:4px">TeX</span> = GregorioTeX, sans pastille = API exsurge</span></h1>
   <span class="spacer"></span>
   <nav>
     <a href="index.html">Accueil</a>
@@ -223,6 +254,10 @@
       </div>
     </details>
 
+    <div class="toolbar">
+      <button class="ghost" onclick="toggleAll(true)">tout déplier</button>
+      <button class="ghost" onclick="toggleAll(false)">tout replier</button>
+    </div>
     <div id="sections"></div>
 
     <div id="console">
@@ -357,7 +392,8 @@
         'lineColor=' + g.lineColor + '  color=' + g.color +
         '  textColor=' + g.textColor + '  bg=' + (g.backgroundColor || 'transparent') +
         '  styles=' + Object.keys(g.elementStyles).length +
-        '  subs=' + Object.keys(g.glyphSubstitutions).length;
+        '  subs=' + Object.keys(g.glyphSubstitutions).length +
+        '  font=' + (ctxt.gregorioFont || 'js');
     }
 
     // ------------------------------------------------------------------
@@ -390,17 +426,83 @@
     // ------------------------------------------------------------------
     //  spec des sections — chaque champ declenche l'apply en direct
     // ------------------------------------------------------------------
-    // action: { label, apply(g)→msg?, live? } — live = aussi sur 'change' des champs
-    function section(title, tex, rows) {
+    // action: { label, apply(g|ctxt)→msg?, live? , ctx? } — live = aussi sur 'change' des champs
+    // isTex = pastille « TeX » (commande GregorioTeX) ; before = HTML d'en-tête de section
+    function section(title, tex, rows, isTex, before) {
       var d = document.createElement('details');
       d.className = 'sec';
-      d.innerHTML = '<summary>' + esc(title) + '<span class="tex">' + esc(tex || '') + '</span></summary>';
+      d.innerHTML = '<summary>' + esc(title) +
+        (isTex ? '<span class="badge-tex">TeX</span>' : '') +
+        '<span class="tex">' + esc(tex || '') + '</span></summary>';
       var body = document.createElement('div');
       body.className = 'sec-body';
+      if (before) {
+        var bf = document.createElement('div');
+        bf.innerHTML = before;
+        body.appendChild(bf);
+      }
       rows.forEach(function(r) { body.appendChild(buildRow(r)); });
       d.appendChild(body);
       el('sections').appendChild(d);
       return d;
+    }
+
+    // accès par chemin pointé (« neumeSpaceMultipliers./0 » non géré : custom)
+    function getPath(obj, path) {
+      return path.split('.').reduce(function(o, k) { return o == null ? o : o[k]; }, obj);
+    }
+    function setPath(obj, path, v) {
+      var ks = path.split('.'), o = obj;
+      for (var i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+      o[ks[ks.length - 1]] = v;
+    }
+
+    // applique un champ ctxt.* puis re-rend (layout invalidé)
+    function applyField(f) {
+      var inp = el(f.id), v, shown;
+      if (inp.type === 'checkbox') v = inp.checked;
+      else if (f.kind === 'number') v = inp.value === '' ? undefined : Number(inp.value);
+      else if (f.kind === 'json') {
+        try { v = JSON.parse(inp.value); }
+        catch (e) { logGregorio('✗ JSON invalide — ' + e.message, 'err'); return; }
+      } else v = inp.value;
+      try {
+        setPath(ctxt, f.path, v);
+        if (ctxt.invalidateNotationLayout) ctxt.invalidateNotationLayout();
+        shown = f.kind === 'json' ? '(json)' : JSON.stringify(v);
+        logGregorio('› ctxt.' + f.path + ' = ' + shown, 'dim');
+      } catch (e) {
+        logGregorio('› ctxt.' + f.path + '  ✗ ' + e.message, 'err');
+      }
+      refreshState();
+      updateChant();
+    }
+
+    // action sur ctxt.* (méthodes exsurge, pas ctxt.gregorio)
+    function runCtxtAct(fn, label) {
+      try {
+        var ret = fn(ctxt);
+        logGregorio('› ' + label + (ret !== undefined ? ' → ' + ret : ''), 'ok');
+      } catch (e) {
+        logGregorio('› ' + label + '  ✗ ' + e.message, 'err');
+      }
+      try { if (ctxt.invalidateNotationLayout) ctxt.invalidateNotationLayout(); } catch (_) {}
+      refreshState();
+      updateChant();
+    }
+
+    // spec d'un champ ctxt.* → row {label, hint, field}
+    function fld(path, hint, opts) {
+      opts = opts || {};
+      return {
+        label: 'ctxt.' + path,
+        hint: hint || '',
+        field: { path: path, kind: opts.kind || 'number', options: opts.options, placeholder: opts.placeholder }
+      };
+    }
+
+    function toggleAll(open) {
+      document.querySelectorAll('#panel details.sec').forEach(function(d) { d.open = open; });
     }
 
     function buildRow(r) {
@@ -412,21 +514,49 @@
         (r.hint ? '<span class="hint">' + esc(r.hint) + '</span>' : '');
       var body = document.createElement('div');
       body.className = 'row-body';
-      body.innerHTML = r.controls;
       var actions = document.createElement('div');
       actions.className = 'row-body';
       actions.style.marginTop = '6px';
 
-      (r.actions || []).forEach(function(a, i) {
+      if (r.field) {
+        var f = r.field;
+        f.id = 'fld-' + f.path.replace(/[^a-zA-Z0-9]+/g, '-');
+        var cur = getPath(ctxt, f.path);
+        if (f.kind === 'checkbox') {
+          body.innerHTML = '<label class="chk"><input type="checkbox" id="' + f.id + '"' +
+            (cur ? ' checked' : '') + '> ' + esc(f.path) + '</label>';
+        } else if (f.kind === 'select') {
+          body.innerHTML = '<select id="' + f.id + '">' + f.options.map(function(o) {
+            var v = typeof o === 'string' ? o : o.value;
+            var t = typeof o === 'string' ? o : (o.label || o.value);
+            return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>';
+          }).join('') + '</select>';
+        } else if (f.kind === 'json') {
+          body.innerHTML = '<textarea id="' + f.id + '" rows="5" spellcheck="false" style="width:100%">' +
+            esc(JSON.stringify(cur, null, 1)) + '</textarea>';
+        } else {
+          body.innerHTML = '<input type="' + (f.kind === 'number' ? 'number' : 'text') + '" id="' + f.id +
+            '" value="' + esc(cur === undefined || cur === null ? '' : cur) + '"' +
+            ' placeholder="' + esc(f.placeholder || '') + '" style="width:' +
+            (f.kind === 'number' ? '7em' : '16em') + '">';
+        }
+        body.querySelector('input,select,textarea').addEventListener('change', function() { applyField(f); });
+      } else {
+        body.innerHTML = r.controls;
+      }
+
+      (r.actions || []).forEach(function(a) {
         var b = document.createElement('button');
         b.textContent = a.label;
         b.className = a.kind || '';
-        b.onclick = function() { runGregorio(a.apply, a.log || a.label); };
+        b.onclick = a.ctx
+          ? function() { runCtxtAct(a.apply, a.log || a.label); }
+          : function() { runGregorio(a.apply, a.log || a.label); };
         actions.appendChild(b);
       });
 
       // champs "live" : un changement applique directement
-      if (r.live) {
+      if (r.live && !r.field) {
         body.querySelectorAll('input,select').forEach(function(inp) {
           inp.addEventListener('change', function() {
             runGregorio(r.live, r.label);
@@ -437,6 +567,38 @@
       row.appendChild(head); row.appendChild(body);
       if (actions.children.length) row.appendChild(actions);
       return row;
+    }
+
+    // distances du registre effectivement lues par le layout (P11) —
+    // les autres sont enregistrées mais sans effet sur le rendu
+    var CONSUMED_DIMS = {};
+    ('intersyllablespacenotes interwordspacenotes alterationspace ' +
+     'halfspace interglyphspace interelementspace largerspace glyphspace ' +
+     'spaceafterlineclef clefflatspace clefchangespace spacebeforeinlinecustos spacebeforeeolcustos ' +
+     'additionallineswidth additionalcustoslineswidth ' +
+     'divisiofinalissep notebarspace ' +
+     'choralsigndownshift choralsignupshift overslurshift underslurshift ' +
+     'braceshift curlybraceaccentusshift ' +
+     'overhepisemalowshift overhepisemahighshift underhepisemalowshift ' +
+     'underhepisemahighshift hepisemamiddleshift ' +
+     'spaceabovelines spacelinestext spacebeneathtext abovelinestextraise ' +
+     'annotationraise manualinitialwidth ' +
+     'nabcinterelementspace nabclargerspace')
+      .split(' ').forEach(function(n) { CONSUMED_DIMS[n] = true; });
+
+    function updateDimBadge() {
+      var b = el('p-dbadge'), n = str('p-dn');
+      if (!b) return;
+      if (CONSUMED_DIMS[n]) {
+        b.textContent = 'active';
+        b.className = 'dim-badge on';
+        b.title = 'cette distance est lue par la mise en page';
+      } else {
+        b.textContent = 'inactive';
+        b.className = 'dim-badge off';
+        b.title = 'enregistrée mais pas encore consommée par le layout — ' +
+          'modifiable, sans effet visible (voir docs/commandes.md)';
+      }
     }
 
     // ------------------------------------------------------------------
@@ -462,7 +624,7 @@
           '</select>',
         live: function(g) { g.staffLineVisibility = str('p-lvis'); }
       }
-    ]);
+    ], true);
 
     section('Visibilité des éléments', '\\gresetnotes · \\greprintsigns', [
       {
@@ -475,7 +637,7 @@
           g.printSigns = el('p-ps').checked;
         }
       }
-    ]);
+    ], true);
 
     section('Couleurs', '\\gresetlinecolor · \\gregoriocolor · texte · fond', [
       { label: 'gregorio.lineColor', hint: '\\gresetlinecolor — lignes de portée',
@@ -490,7 +652,7 @@
       { label: 'gregorio.backgroundColor', hint: '\\grebackgroundcolor — fond du score (vide = transparent)',
         controls: '<input type="text" id="p-bc" placeholder="(transparent)" style="width:16em">',
         live: function(g) { g.backgroundColor = str('p-bc'); } }
-    ]);
+    ], true);
 
     section('Styles par élément', '\\grechangestyle{élément}{code}', [
       {
@@ -514,13 +676,14 @@
             log: 'elementStyles' }
         ]
       }
-    ]);
+    ], true);
 
     section('Distances nommées', '\\grechangedim · \\grecreatedim · \\grescaledim · \\greloadspaceconf', [
       {
         label: 'changeDim / createDim / scaleDim', hint: 'valeur = intervalles de portée, nombre, ou longueur TeX ("0.3cm", "12px") ; flag ignored si hérité',
         controls:
           '<select id="p-dn" style="max-width:15em"></select>' +
+          '<span class="dim-badge" id="p-dbadge"></span>' +
           '<input type="text" id="p-dv" placeholder="0.5 ou 0.3cm" style="width:7em">' +
           '<select id="p-df">' +
             ['scalable','fixed','inherited'].map(function(v){return '<option>'+v+'</option>';}).join('') +
@@ -564,7 +727,7 @@
             } }
         ]
       }
-    ]);
+    ], true, '<input type="text" id="p-dfilter" class="dim-filter" placeholder="filtrer les 164 distances…">');
 
     section('Dimensions par ligne de portée', '\\grechangenextscorelinedim{n}{nom}{valeur}', [
       {
@@ -587,7 +750,7 @@
             } }
         ]
       }
-    ]);
+    ], true);
 
     section('Compteurs', '\\grechangecount{nom}{entier}', [
       {
@@ -605,9 +768,9 @@
             log: 'getCount' }
         ]
       }
-    ]);
+    ], true);
 
-    section('Glyphes', '\\grechangeglyph{glyphe}{police}{codepoint}', [
+    section('Glyphes & fontes', '\\grechangeglyph · \\gresetgregoriofont', [
       {
         label: 'changeGlyph / resetGlyph', hint: 'le remplacement est un autre GlyphCode exsurge (Punctum, PunctumCavum, PodatusLower…)',
         controls:
@@ -626,7 +789,131 @@
             apply: function(g) { return JSON.stringify(g.glyphSubstitutions); },
             log: 'subs' }
         ]
+      },
+      {
+        label: 'gregorio.gregorioFont', hint: '\\gresetgregoriofont — fonte de glyphes TeX ; vide = glyphes JS intégrés',
+        controls:
+          '<input type="text" id="p-gf" list="p-gf-list" placeholder="(glyphes JS)" style="width:15em">' +
+          '<datalist id="p-gf-list">' +
+            ['greciliae','gregorio','granapadano','greciliae-op','gregorio-op','granapadano-op']
+              .map(function(v){ return '<option value="' + v + '">'; }).join('') +
+          '</datalist>',
+        actions: [
+          { label: 'appliquer', apply: function(g) {
+              g.gregorioFont = str('p-gf') || undefined;
+              return 'gregorioFont = ' + (g.gregorioFont || '(défaut JS)');
+            } },
+          { label: 'reset', kind: 'ghost', apply: function(g) {
+              g.gregorioFont = undefined;
+              el('p-gf').value = '';
+              return 'glyphes JS';
+            } }
+        ]
       }
+    ], true);
+
+    // ------------------------------------------------------------------
+    //  sections exsurge (API d'origine — champs ctxt.*, sans pastille TeX)
+    // ------------------------------------------------------------------
+    section('Contexte & fonte', 'ctxt.setFont · setGlyphScaling · setStaffHeight', [
+      {
+        label: 'setFont / setGlyphScaling / setStaffHeight', hint: 'setFont réinitialise les textStyles (sauf dropCap.size)',
+        controls:
+          '<input type="text" id="p-ff" value="\'Crimson Text\', serif" style="width:15em">' +
+          '<input type="number" id="p-fs" step="0.1" value="19.2" style="width:6em" title="taille">' +
+          '<input type="number" id="p-gsc" step="0.05" value="1" style="width:5em" title="glyphScaling">' +
+          '<input type="number" id="p-ssh" step="1" placeholder="px" style="width:5em" title="staffHeight px">',
+        actions: [
+          { label: 'setFont', ctx: true, apply: function(c) {
+              c.setFont(str('p-ff'), num('p-fs'));
+              return 'font = ' + str('p-fs') + 'px ' + str('p-ff');
+            } },
+          { label: 'setGlyphScaling', ctx: true, apply: function(c) {
+              c.setGlyphScaling(num('p-gsc'));
+            } },
+          { label: 'setStaffHeight', ctx: true, apply: function(c) {
+              if (!str('p-ssh')) throw new Error('hauteur px requise');
+              c.setStaffHeight(num('p-ssh'));
+            } }
+        ]
+      }
+    ]);
+
+    section('Espacement & césure', 'champs ctxt.* — certaines distances TeX sont liées (§ doc)', [
+      fld('intraNeumeSpacing', 'unité de base des micro-espacements'),
+      fld('interSyllabicMultiplier', 'lié à intersyllablespacenotes'),
+      fld('interVerbalMultiplier', 'lié à interwordspacenotes'),
+      fld('accidentalSpaceMultiplier', 'lié à alterationspace'),
+      {
+        label: 'ctxt.neumeSpaceMultipliers', hint: 'codes /0 · /! · / · // · espace — actif seulement si la table est customisée',
+        controls:
+          '<span class="hint">/0</span><input type="number" id="nm-0" step="0.1" style="width:4.5em">' +
+          '<span class="hint">/!</span><input type="number" id="nm-1" step="0.1" style="width:4.5em">' +
+          '<span class="hint">/</span><input type="number" id="nm-2" step="0.1" style="width:4.5em">' +
+          '<span class="hint">//</span><input type="number" id="nm-3" step="0.1" style="width:4.5em">' +
+          '<span class="hint">␣</span><input type="number" id="nm-4" step="0.1" style="width:4.5em">',
+        actions: [{
+          label: 'appliquer', ctx: true, apply: function(c) {
+            var m = {};
+            m['/0'] = num('nm-0'); m['/!'] = num('nm-1'); m['/'] = num('nm-2');
+            m['//'] = num('nm-3'); m[' '] = num('nm-4');
+            c.neumeSpaceMultipliers = m;
+            return JSON.stringify(m);
+          }
+        }]
+      },
+      fld('spaceBetweenSystems', 'entre systèmes — pas de distance TeX (glue de paragraphe)'),
+      fld('minSpaceAboveStaff', 'lié à spaceabovelines'),
+      fld('minSpaceBelowStaff', 'lié à spacelinestext'),
+      fld('spaceBeneathText', 'lié à spacebeneathtext'),
+      fld('maxExtraSpaceInStaffIntervals', 'espace max condensable'),
+      fld('condensingTolerance', 'tolérance de condensation'),
+      fld('hyphenWidth', 'largeur du trait d\'union'),
+      fld('minLyricWordSpacing', 'espacement minimal des mots'),
+      fld('finalHyphenDemerits', 'coupure dans un mot en dernière ligne — 5000 = Gregorio'),
+      fld('lineBreaking', 'coupure des lignes de portée', { kind: 'select', options: ['greedy', 'optimal'] })
+    ]);
+
+    section('Portée, lignes & clefs', 'champs ctxt.* / score.*', [
+      {
+        label: 'score.staffLineCount', hint: 'nombre de lignes de portée — préférer staffLineVisibility pour masquer',
+        controls: '<input type="number" id="p-slc" min="2" max="5" step="1" style="width:5em">',
+        actions: [{ label: 'appliquer', ctx: true, apply: function(c) {
+            if (!score) throw new Error('aucun score');
+            score.staffLineCount = num('p-slc');
+            return 'staffLineCount = ' + num('p-slc');
+          } }]
+      },
+      fld('clefVisibility', 'visibilité des clefs', { kind: 'select', options: ['visible', 'invisible', 'phantom'] }),
+      fld('minLedgerSeparation', 'séparation min des lignes supplémentaires (× staffInterval)'),
+      fld('ledgerLineOverhang', 'lié à additionallineswidth'),
+      fld('custosLedgerLineOverhang', 'lié à additionalcustoslineswidth')
+    ]);
+
+    section('Couleurs (champs historiques)', 'sous elementStyles — priorité : style > champ > défaut', [
+      fld('neumeLineColor', 'traits de neumes', { kind: 'text' }),
+      fld('staffLineColor', 'lignes de portée', { kind: 'text' }),
+      fld('dividerLineColor', 'barres', { kind: 'text' }),
+      fld('negativeFillColor', 'remplissage des contre-espaces (masquage)', { kind: 'text' }),
+      fld('textColor', 'textes', { kind: 'text' }),
+      fld('rubricColor', 'rubriques — défaut #d00', { kind: 'text' }),
+      fld('backgroundColor', 'fond — vide = transparent', { kind: 'text' })
+    ]);
+
+    section('NABC', 'champs ctxt.* — les fontes nabcFonts se chargent via nabc-*.min.js', [
+      fld('nabcSize', 'taille NABC'),
+      fld('nabcAlignment', 'alignement', { kind: 'select', options: ['full', 'neume'] }),
+      fld('nabcVisibility', 'visibilité par voix (tableau visible/invisible/phantom)', { kind: 'json' })
+    ]);
+
+    section('Rendu & debug', 'champs ctxt.*', [
+      fld('drawGuides', 'guides de debug', { kind: 'checkbox' }),
+      fld('drawDebuggingBounds', 'boîtes de debug', { kind: 'checkbox' })
+    ]);
+
+    section('Avancé (JSON)', 'objets ctxt.* remplacés en entier — exporter la valeur avant d\'éditer', [
+      fld('textStyles', 'tailles/fontes/couleurs de chaque type de texte', { kind: 'json' }),
+      fld('fontStyleDictionary', 'styles spéciaux (ex. specialCharProperties)', { kind: 'json' })
     ]);
 
     // ------------------------------------------------------------------
@@ -645,18 +932,28 @@
       "(c4) CHris(ffg)tus(f.) *(,) fac(fg)tus(f) est(f') pro(f) no(ghF'ED.g_e/fg)bis(f.) (;) o(f)bé(hf/gh!jj/kjk)di(jij)ens(h_g) (,) us(h!jjh)que(f.) ad(ixfiH'Gh) mor(fgf___)tem,(f.) (:) mor(ixf!hhi)tem(g) au(ixgjj//)tem(j.h!iw!jvIG'hw!ivHG) cru(fv.ff)cis.(f_c) (,) (fg!hvGF.e!g'h//fhg/hggf.) (z0::c3) V/. Prop(d)ter(d) quod(d) et(fe~) De(eh)us(h.) (,) e(h)xal(h)tá(h)vit(h) il(h)lum,(ihhe.//hih___/ihhe.) (,) (hi!kv//lvKI'jvHF.) (,) (h_g/ijh'___ jvIH'jvIH'//hvGF.) (:) et(f) de(f!h'i)dit(i) il(i)li(ih/jki/hhf.) (,) no(hf/hhh)men,(h.f!gwh!iv.hi/jhh/iih.) (;) quod(d) est(d) su(d)per(d) o(dfE'D)mne(ef) *() no(fhG'Fhhh)men.(hhf.) (,) (gxg_fgvED.fgED.fehv.hhhff//dfe/feed.) (::)"
     ].join("\n");
 
-    // selects de distances
-    (function() {
-      var names = ctxt.gregorio.distanceNames();
-      ['p-dn'].forEach(function(id) {
-        names.forEach(function(n) {
-          var o = document.createElement('option');
-          o.value = n; o.textContent = n;
-          el(id).appendChild(o);
-        });
+    // selects de distances (164 noms — filtrables)
+    var DIST_NAMES = ctxt.gregorio.distanceNames();
+    function fillDimSelect(filter) {
+      var sel = el('p-dn'), cur = sel.value, q = (filter || '').toLowerCase();
+      sel.innerHTML = '';
+      DIST_NAMES.forEach(function(n) {
+        if (q && n.toLowerCase().indexOf(q) < 0) return;
+        var o = document.createElement('option');
+        o.value = n;
+        o.textContent = n + (CONSUMED_DIMS[n] ? '' : '  (inactive)');
+        sel.appendChild(o);
       });
+      if (DIST_NAMES.indexOf(cur) >= 0) sel.value = cur;
+      updateDimBadge();
+    }
+    (function() {
+      fillDimSelect();
       // présélection : une distance liée pour un effet visible
       el('p-dn').value = 'intersyllablespacenotes';
+      updateDimBadge();
+      el('p-dn').addEventListener('change', updateDimBadge);
+      el('p-dfilter').addEventListener('input', function() { fillDimSelect(this.value); });
     })();
 
     // cases à cocher synchronisées avec l'état réel
@@ -664,11 +961,19 @@
     el('p-ps').checked = ctxt.gregorio.printSigns;
     el('p-lvis').value = ctxt.gregorio.staffLineVisibility;
 
+    // valeurs initiales des champs exsurge
+    (function() {
+      var m = ctxt.neumeSpaceMultipliers || {};
+      var keys = ['/0', '/!', '/', '//', ' '];
+      for (var i = 0; i < 5; i++) el('nm-' + i).value = m[keys[i]] !== undefined ? m[keys[i]] : '';
+    })();
+
     gabcEl.addEventListener('input', updateChant);
 
     refreshState();
-    logGregorio('Prêt — ' + ctxt.gregorio.distanceNames().length + ' distances connues. Modifiez les paramètres à gauche : le chant se met à jour en direct.', 'dim');
+    logGregorio('Prêt — ' + DIST_NAMES.length + ' distances connues. Modifiez les paramètres à gauche : le chant se met à jour en direct.', 'dim');
     updateChant();
+    if (score) el('p-slc').value = score.staffLineCount;
   </script>
 </body>
 </html>

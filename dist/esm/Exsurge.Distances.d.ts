@@ -50,6 +50,14 @@ export declare function distanceSpecOf(ctxt: ChantContext, name: string): Stored
  */
 export declare function distanceSi(ctxt: ChantContext, name: string): number | undefined;
 /**
+ * how far a registered *shift distance is from its TeX default, in staff
+ * intervals; 0 when the distance isn't registered.  Layout code whose
+ * constants already fold in the TeX default (slur, choral sign and brace
+ * attach offsets) adds this delta so that gregorio.changeDim() moves the
+ * element while the default rendering is unchanged.
+ */
+export declare function gregorioShiftDelta(ctxt: ChantContext, name: string, texDefault: string): number;
+/**
  * the value of the ChantContext field bound to the distance `name`, in the
  * field's own units (see GregorioSpaceDef.field)
  */
@@ -177,6 +185,16 @@ export declare class GregorioControls {
     changeGlyph(glyph: string, replacement: string): void;
     /** \greresetglyph{glyphe}: forgets a glyph substitution */
     resetGlyph(glyph: string): void;
+    /**
+     * \\gresetgregoriofont[variant]{name}: the active GregorioTeX font spec —
+     * "greciliae" (TeX's default), "gregorio", "granapadano", each with an
+     * optional "-op" variant suffix (e.g. "gregorio-op").  When unset (the
+     * default), the built-in JS glyphs are used.  Only glyphs with a TeX
+     * equivalent come from the font; the rest keep the JS outlines, and the
+     * staff metrics are unchanged.
+     */
+    get gregorioFont(): string | undefined;
+    set gregorioFont(spec: string | undefined);
     /** \grechangecount{nom}{entier}: sets a Gregorio count or penalty */
     changeCount(name: string, value: number): void;
     /** a count set by changeCount(), or undefined */

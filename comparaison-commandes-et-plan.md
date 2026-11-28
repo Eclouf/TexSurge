@@ -278,9 +278,9 @@ Catégories : **Équivalente** / **Très proche** / **Partiellement similaire** 
 
 | Fonctionnalité | Commande TeX | Commande JavaScript | Catégorie | Proximité | Écarts précis | Preuves | Recommandation |
 |---|---|---|---|---|---|---|---|
-| Police des neumes | `\gresetgregoriofont[op]{greciliae\|gregorio\|granapadano}`, `\gresetgregoriofontscaled` | Glyphes SVG **fixes** dans `Exsurge.Glyphs.ts`/`greextraGlyphs.ts` ; pas de substitution de fonte | Sans équivalent JS | **10** | exsurge embarque ses propres outlines ; aucune API de changement de police de neumes. | `Exsurge.Glyphs.ts` ; `ANALYSE_GREGORIOTEX.md` §5 | Hors périmètre probable (SVG vectoriel) ; documenter. |
-| Substitution de glyphes | `\grechangeglyph{glyphe}{police}{codepoint\|.variante}`, `\greresetglyph` | Aucun équivalent ; les glyphes sont des `<defs>` internes | Sans équivalent JS | **5** | — | `ANALYSE_GREGORIOTEX.md` §5 | Investiguer la faisabilité (surcharge de `defs`). |
-| Définition de symboles | `\gredefsymbol`, `\gredefsizedsymbol`, `\gredefbarredsymbol`, `\gresimpledefbarredsymbol`, `\grelatexsimpledefbarredsymbol` | Aucun équivalent | Sans équivalent JS | **5** | — | idem | Idem. |
+| Police des neumes | `\gresetgregoriofont[op]{greciliae\|gregorio\|granapadano}`, `\gresetgregoriofontscaled` | `gregorio.gregorioFont` : 6 specs (3 fontes × `-op`) extraites des TTF en `src/gregorioFonts/` — glyphes simples seulement (~49/spec + tables hole/hollow) ; composites et glyphes JS inchangés | **Partiel** | **10** | Neumes composites (podatus/pes/torculus) et `\gresetglyphstyle` restent JS ; métriques de portée inchangées. | `src/gregorioFonts/` ; `tools/gregorio-fonts/` | Fait (P9) — parité approchée documentée. |
+| Substitution de glyphes | `\grechangeglyph{glyphe}{police}{codepoint\|.variante}`, `\greresetglyph` | `gregorio.changeGlyph`/`resetGlyph`/`glyphSubstitutions` (`GlyphCode → GlyphCode`) | Proche | **5** | TeX nomme fonte+codepoint ; exsurge substitue un autre `GlyphCode`. | `Exsurge.Distances.ts` ; `Drawing.ts` `setGlyph` | Fait (P9). |
+| Définition de symboles | `\gredefsymbol`, `\gredefsizedsymbol`, `\gredefbarredsymbol`, `\gresimpledefbarredsymbol`, `\grelatexsimpledefbarredsymbol` | Commandes greextra de `gregoriotex-symbols.tex` dans `<v>` (§6 de `docs/commandes.md`) ; définitions personnalisées absentes | Partiel | **5** | — | `greextraGlyphs.ts` ; `Drawing.ts` | Personnalisées restantes. |
 | Notation ancienne (NABC) | `\gresetnabcfont{police}{taille pt}`, `\gresetnabcalignment`, `\gresetnabc` ; distances `nabcinterelementspace`/`nabclargerspace` | `ctxt.nabcFonts` ([0] dessus, [1] dessous), `nabcSize`, `nabcAlignment` (`"full"`/`"neume"`), `nabcVisibility` ; polices `exsurge-ts/nabc-gregall` etc. | Très proche | **80** | Même domaine ; JS charge des fontes de glyphes converties de Gregorio (OFL). | `Exsurge.Drawing.ts` ~l.1156-1183 ; `src/Exsurge.Nabc.ts` ; README | Aligner `nabcSize` (actuellement « équivalent 8 pt Gregorio ») et documenter. |
 | Rendu des accolades | `\gresetbracerendering[type]{metapost\|font}`, `\grebarbracewidth` (.58879), `braceshift`, `curlybraceaccentusshift` | `Markings.BracePoint`/`Brace` avec formes fixes ; longueurs TeX via `[ob:…]` | Partiellement similaire | **40** | TeX permet de changer le moteur de rendu (Metapost vs fonte) ; JS a des formes SVG fixes + longueurs. | `Exsurge.Chant.Markings.ts` ~l.574+ ; `Exsurge.Gabc.ts` ~l.4351-4370 | Ajouter `braceWidth`/shifts si besoin. |
 
@@ -304,8 +304,9 @@ Catégories : **Équivalente** / **Très proche** / **Partiellement similaire** 
 | `\grechangestafflinethickness{n}` | Épaisseur de ligne indépendante | Partiel (`staffLineWeight` calculé, non persistant) | — |
 | `\gresetlines{visible\|invisible\|phantom}` (+3 variantes `behind…`) | Visibilité des lignes de portée | Absent (sauf `staffLineCount=0` non garanti) | — |
 | `\gresetnotes`, `\greprintsigns` | Masquer notes/signes | Absent | — |
-| `\grechangeglyph`, `\greresetglyph`, `\gredefsymbol`, `\gredef*barredsymbol` | Substitution/définition de glyphes | Absent | — |
-| `\gresetgregoriofont`, `\gresetgregoriofontscaled` | Choix de la fonte de neumes | Absent (glyphes fixes) | — |
+| `\grechangeglyph`, `\greresetglyph` | Substitution de glyphes | `gregorio.changeGlyph`/`resetGlyph` | Fait (P9) |
+| `\gredefsymbol`, `\gredef*barredsymbol` | Définition de symboles | Partiel (greextra `<v>` ; personnalisées absentes) | — |
+| `\gresetgregoriofont`, `\gresetgregoriofontscaled` | Choix de la fonte de neumes | `gregorio.gregorioFont` (partiel : glyphes simples) | `\gresetgregoriofontscaled` absent |
 | `\gresetbarspacing`, `\gresetshiftaftermora` | Algorithme de placement des barres | Absent | — |
 | `\gresetclivisalignment` | Alignement du clivis | Absent | — |
 | `\gresetsyllablerewriting` | Réécriture des syllabes | Partiel (`language.*.syllabify` pour l'espagnol) | — |
@@ -559,7 +560,7 @@ Notes : les préfixes `!` (variantes no-break `SP_*_NB`) ne sont **pas** support
 
 ### P4 suite — inventaire complété
 
-`gsp-default.tex` v6.2.0 contient **164 distances nommées** ; `GREGORIO_SPACES` n'en connaît que 78. Les **86 manquantes** sont : les 44 `bar@*`, les 30 shifts `punctuminclinatum*`/`inclinatumtonobar*`, `bracketup/downshift`, `raresignshift`, `noteadditionalspacelinestext`, `maxbaroffset*@nobar/@eol`, `interwordspacetext@bars*`, `emergencystretch`, `minimalinitialwidth`, `abovelinesnabc*`, `belowlinesnabcheight`, `spaceamonepes/lineporrectus/spaceporrectuspunctummorashift`, `descending*inclinatum*`, `ascending*inclinatum*`. Elles peuvent entrer au registre sans liaison (API `gregorio.distance/ changeDim` les rend déjà pilotables).
+`gsp-default.tex` v6.2.0 contient **164 distances nommées** ; `GREGORIO_SPACES` n'en connaît que 78. Les **86 manquantes** sont : les 44 `bar@*`, les 30 shifts `punctuminclinatum*`/`inclinatumtonobar*`, `bracketup/downshift`, `raresignshift`, `noteadditionalspacelinestext`, `maxbaroffset*@nobar/@eol`, `interwordspacetext@bars*`, `emergencystretch`, `minimalinitialwidth`, `abovelinesnabc*`, `belowlinesnabcheight`, `spaceamonepes/lineporrectus/spaceporrectuspunctummorashift`, `descending*inclinatum*`, `ascending*inclinatum*`. Elles sont entrées au registre sans liaison (API `gregorio.distance/changeDim` les rend pilotables) — couverture 164/164.
 
 ## 12. Ordre de priorité
 

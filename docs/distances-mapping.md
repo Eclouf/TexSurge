@@ -34,7 +34,9 @@ sont directement comparables.
 | `intersyllablespacenotes` | 0.24cm | 1,671 | 1,25 | `interSyllabicMultiplier` | `intraNeumeSpacing` (×2,5) |
 | `interwordspacenotes` | 0.27cm +glue | 1,880 | 0,50 | `interVerbalMultiplier` | `intraNeumeSpacing` (×1) |
 | `alterationspace` | 0.07747cm | 0,539 | 1,00 | `accidentalSpaceMultiplier` | `intraNeumeSpacing` (×2) |
-| `spaceabovelines` | 0.45576cm +glue | 3,174 | 1,50 | `spaceBetweenSystems` | `staffInterval` |
+| `spaceabovelines` | 0.45576cm +glue | 3,174 | 2,00 | `minSpaceAboveStaff` | `staffInterval` |
+| `spacelinestext` | 0.60617cm | 4,222 | 1,00 | `minSpaceBelowStaff` | `staffInterval` |
+| `spacebeneathtext` | 0cm | 0 | 0,00 | `spaceBeneathText` | `staffInterval` |
 | `divisiofinalissep` | 0.1094cm | 0,762 | 1,00 | `divisioFinalisSeparation` | `intraNeumeSpacing` (×2) |
 
 Notes :
@@ -43,9 +45,13 @@ Notes :
   (`::` en gabc, classe `Signs.DoubleBar`). La valeur JS historique
   (`intraNeumeSpacing * 2`) est conservée comme défaut ; TeX vaudrait ~1,52
   `intraNeumeSpacing`.
-- `spaceabovelines` est le glue TeX *au-dessus des lignes de portée* ; par
-  approximation il est lié à `spaceBetweenSystems` (espace entre deux
-  systèmes). `minSpaceAboveStaff` reste une marge minimale non liée.
+- `spaceabovelines` est le `\vskip` TeX *au-dessus des lignes de chaque
+  système* ; il est lié à `minSpaceAboveStaff`, la marge haute des lignes JS
+  (un minimum : le contenu au-dessus de la portée peut la dépasser).
+  `spacelinestext` (espace lignes↔texte, fixe en TeX mais scalable en JS) est
+  lié à `minSpaceBelowStaff`, `spacebeneathtext` à `spaceBeneathText`.
+  `spaceBetweenSystems` n'a **pas** d'équivalent TeX : l'espacement entre
+  systèmes y est de la glue de paragraphe (`baselineskip`/`lineskip`).
 - Les valeurs JS par défaut diffèrent volontairement des défauts TeX : le SVG
   historique d'exsurge est préservé. `ctxt.gregorio.loadSpaceConf("gsp-default")`
   applique les valeurs TeX (opt-in).
@@ -135,8 +141,8 @@ JS : les shifts sont codés en dur dans les classes de `Exsurge.Chant.Signs.ts`
 
 | Distance TeX | TeX (si) | Remarque |
 |---|---:|---|
-| `spaceabovelines` | 3,174 | **lié** → `spaceBetweenSystems` |
-| `spacelinestext` / `spacebeneathtext` | 4,222 / 0 | texte au-dessus/sous la portée |
+| `spaceabovelines` | 3,174 | **lié** → `minSpaceAboveStaff` (marge haute, minimum) |
+| `spacelinestext` / `spacebeneathtext` | 4,222 / 0 | **liées** → `minSpaceBelowStaff` / `spaceBeneathText` |
 | `abovelinestextheight` / `abovelinestextraise` | 2,089 / −0,696 | zone de texte |
 | `translationheight` | 3,482 | hauteur de traduction |
 | `clivisalignmentmin` | 2,089 | alignement minimal des clivis |
@@ -144,8 +150,11 @@ JS : les shifts sont codés en dur dans les classes de `Exsurge.Chant.Signs.ts`
 | `initialraise` / `manualinitialwidth` | 0 / 0 | initiales ornementales |
 | `afterinitialshift` / `beforeinitialshift` | 1,711 | shifts d'initiale |
 
-JS : `minSpaceAboveStaff`=2 si, `minSpaceBelowStaff`=1 si,
-`spaceBetweenSystems`=1,5 si (**lié**). `maxExtraSpaceInStaffIntervals`=0,5 si
+JS : `minSpaceAboveStaff`=2 si (**lié** `spaceabovelines`),
+`minSpaceBelowStaff`=1 si (**lié** `spacelinestext`),
+`spaceBeneathText`=0 si (**lié** `spacebeneathtext`),
+`spaceBetweenSystems`=1,5 si (non lié — pas de distance TeX).
+`maxExtraSpaceInStaffIntervals`=0,5 si
 et `minLedgerSeparation`=0 n'ont pas d'équivalent TeX direct.
 
 ### NABC

@@ -381,10 +381,49 @@ var __ledgerLineRegex = /^([ou])ll:(?:([01])|(\})|([^;{]+)([;{])(.+))$/;
 //  3. the nudge
 //  4. { or }, for the start or end of a block
 var __episemaTuningRegex = /^([ou])h(?::(m|[ou]?[lh])?([+-][^{}]+)?)?([{}])?$/;
+// the space after an accidental, a bar or an inline custos: GregorioTeX's
+// alterationspace ("space between an alteration and the next glyph"),
+// reached through the bound accidentalSpaceMultiplier field
 const TrailingSpaceForAccidental = (ctxt) => ctxt.intraNeumeSpacing * ctxt.accidentalSpaceMultiplier;
 const TrailingSpaceMultiple = (multiplier) => (ctxt) => ctxt.intraNeumeSpacing * multiplier;
-// a space between neumes, from ctxt.neumeSpaceMultipliers, times factor
-const NeumeSpace = (code, factor = 1) => (ctxt) => ctxt.intraNeumeSpacing * ctxt.neumeSpaceMultipliers[code] * factor;
+// the GregorioTeX distance each space between neumes stands for (P4c; see
+// tex/gregoriotex-main.tex's \GreEndOfElement and \gre@get@spaceskip, fed by
+// src/gabc/gabc-notes-determination.l)
+const NeumeSpaceDistance = {
+    "/0": "halfspace",
+    "/!": "interglyphspace",
+    "/": "interelementspace",
+    "//": "largerspace",
+    " ": "glyphspace"
+};
+// ctxt.neumeSpaceMultipliers' built-in defaults: a code whose multiplier
+// still has its default takes the named distance, so gregorio.changeDim()
+// reaches the gabc spaces; a customized multiplier keeps its old meaning
+const DefaultNeumeSpaceMultipliers = {
+    "/0": 0.5,
+    "/!": 1,
+    "/": 1,
+    "//": 2,
+    " ": 2
+};
+// whether ctxt.neumeSpaceMultipliers still has all its built-in defaults:
+// then the spaces take GregorioTeX's named distances, so
+// gregorio.changeDim() reaches them; once any multiplier is customized the
+// whole table keeps its old relative meaning
+const defaultNeumeSpaceMultipliers = (ctxt) => {
+    var multipliers = ctxt.neumeSpaceMultipliers;
+    return Object.keys(DefaultNeumeSpaceMultipliers).every((code) => multipliers[code] === DefaultNeumeSpaceMultipliers[code]);
+};
+// a space between neumes, times factor: the named distance while the
+// multipliers are the defaults, else the multiplier of intraNeumeSpacing
+const NeumeSpace = (code, factor = 1) => (ctxt) => {
+    var distance = defaultNeumeSpaceMultipliers(ctxt)
+        ? ctxt.gregorio.distance(NeumeSpaceDistance[code])
+        : undefined;
+    return distance !== undefined
+        ? ctxt.staffInterval * distance * factor
+        : ctxt.intraNeumeSpacing * ctxt.neumeSpaceMultipliers[code] * factor;
+};
 // GregorioTeX's bound distances, in staff intervals (see Exsurge.Distances)
 const TrailingSpaceForClefChange = (ctxt) => ctxt.staffInterval * ctxt.clefChangeSpace;
 const TrailingSpaceForNoteBar = (ctxt) => ctxt.staffInterval * ctxt.noteBarSpace;
@@ -2831,7 +2870,7 @@ export class Gabc {
                     joinsNextElement = true;
                     break;
                 case " ":
-                    // (by default the same width as //, see ctxt.neumeSpaceMultipliers)
+                    // (the glyphspace distance, see NeumeSpaceDistance)
                     addSpace(atom, NeumeSpace(" "), true);
                     break;
                 case "/0":

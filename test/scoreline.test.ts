@@ -84,6 +84,63 @@ describe("changeNextScoreLineDim (P8)", function() {
     assert.equal(score2.lineDims, undefined);
     assert.equal(score2.lines[0].spaceAboveLines, undefined);
   });
+
+  it("global changeDim reaches the layout of every line", function() {
+    // a single note on the staff: nothing above it absorbs the top margin
+    // (minSpaceAboveStaff is a minimum, like TeX's space above the lines)
+    var base = layout(undefined, "(c1) a", 400);
+    var si = base.ctxt.staffInterval;
+    var h0 = base.score.lines[0].bounds.height;
+    var lyric0 = base.score.lines[0].lyricLineBaseline;
+
+    // spaceabovelines: the margin above the staff grows
+    var above = layout(function(c) {
+      c.gregorio.changeDim("spaceabovelines", 4); // default 2
+    }, "(c1) a", 400);
+    assert(
+      Math.abs(above.score.lines[0].bounds.height - h0 - 2 * si) < 1e-6,
+      "spaceabovelines didn't grow the line by 2 staff intervals"
+    );
+
+    // spacelinestext: the lyrics baselines move down by the delta
+    var below = layout(function(c) {
+      c.gregorio.changeDim("spacelinestext", 3); // default 1
+    }, "(c1) a", 400);
+    assert(
+      Math.abs(below.score.lines[0].lyricLineBaseline - lyric0 - 2 * si) < 1e-6,
+      "spacelinestext didn't move the lyric baseline by 2 staff intervals"
+    );
+
+    // spacebeneathtext: a margin beneath the text below the staff
+    var beneath = layout(function(c) {
+      c.gregorio.changeDim("spacebeneathtext", 2); // default 0
+    }, "(c1) a", 400);
+    assert(
+      Math.abs(beneath.score.lines[0].bounds.height - h0 - 2 * si) < 1e-6,
+      "spacebeneathtext didn't grow the line by 2 staff intervals"
+    );
+  });
+
+  it("a per-line dim overrides the global distance for its line only", function() {
+    var globalOnly = layout(function(c) {
+      c.gregorio.changeDim("spaceabovelines", 1);
+    }, "(c1) a", 400);
+    var si = globalOnly.ctxt.staffInterval;
+    var mixed = layout(function(c) {
+      c.gregorio.changeDim("spaceabovelines", 1);
+      c.gregorio.changeNextScoreLineDim(1, "spaceabovelines", 5);
+    }, "(c1) a", 400);
+    assert.equal(mixed.score.lines[0].spaceAboveLines, 5);
+    // the line's top margin is 4 staff intervals larger than with the
+    // global value alone
+    assert(
+      Math.abs(
+        mixed.score.lines[0].bounds.height -
+          globalOnly.score.lines[0].bounds.height -
+          4 * si
+      ) < 1e-6
+    );
+  });
 });
 
 describe("neume space distances (P4c)", function() {
@@ -442,5 +499,29 @@ describe("slur shift distances (P11)", function() {
     var lDeltaSi =
       texLengthToStaffIntervals("0.25cm")! - texLengthToStaffIntervals("0.10938cm")!;
     assert(Math.abs(lShifted - lDefault - lDeltaSi * si) < 0.6);
+  });
+
+  it("clefflatspace sets the gap between a clef and its flat", function() {
+    var source = "(fb3) a(ghd) b(dfd) (::)";
+    function flatX(setup?: (ctxt: Drawing.ChantContext) => void) {
+      var { score, ctxt } = layout(setup, source, 400);
+      var svg = score.createSvg(ctxt);
+      var m = svg.match(/<use[^>]*xlink:href="#Flat"[^>]*>/);
+      assert(m, "no Flat glyph in svg");
+      // \s before x=: source-index="…" also ends in x="…"
+      var x = m[0].match(/\sx="([-\d.eE+]+)"/);
+      assert(x, "Flat use has no x: " + m[0]);
+      return parseFloat(x[1]);
+    }
+    var xDefault = flatX();
+    var xShifted = flatX(function(c) {
+      c.gregorio.changeDim("clefflatspace", "0.15cm"); // TeX default 0.05469cm
+    });
+    var ctxt = new Drawing.ChantContext();
+    var deltaSi =
+      texLengthToStaffIntervals("0.15cm")! - texLengthToStaffIntervals("0.05469cm")!;
+    var si = ctxt.staffInterval;
+    // a bigger clef-flat space pushes the flat right
+    assert(Math.abs(xShifted - xDefault - deltaSi * si) < 0.6);
   });
 });

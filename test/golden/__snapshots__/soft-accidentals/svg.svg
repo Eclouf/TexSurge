@@ -540,13 +540,13 @@
 <g class="Notations" >
 <use xlink:href="#DoClef" class="" source-index="219" element-index="85" x="0" y="-31.25" >
 </use>
-<use xlink:href="#Flat" class="" source-index="219" element-index="85" x="9.440125" y="-24.999999999999996" >
+<use xlink:href="#Flat" class="" source-index="219" element-index="85" x="8.695595094885197" y="-24.999999999999996" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Accidental" transform="translate(242.42925,0)" >
+<g class="ChantNotationElement Accidental" transform="translate(241.6847200948852,0)" >
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(242.42925,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(241.6847200948852,0)" >
 <text source-index="224" x="-0.23019999999999996" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >i</tspan>
 </text>
@@ -555,13 +555,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Accidental" transform="translate(256.49175,0)" >
+<g class="ChantNotationElement Accidental" transform="translate(255.74722009488517,0)" >
 <g class="Notations" >
 <use xlink:href="#Flat" class="" source-index="233" element-index="88" x="0.065125" y="-18.75" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(268.86156250000005,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(268.1170325948852,0)" >
 <text source-index="231" x="-0.49659999999999993" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >j</tspan>
 </text>
@@ -570,7 +570,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(286.04906250000005,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(285.3045325948852,0)" >
 <text source-index="238" x="-0.7629999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >k</tspan>
 </text>
@@ -583,9 +583,9 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Accidental" transform="translate(301.67406250000005,0)" >
+<g class="ChantNotationElement Accidental" transform="translate(300.9295325948852,0)" >
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(301.67406250000005,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(300.9295325948852,0)" >
 <g class="Notations" >
 <use xlink:href="#PodatusLowerShort" class=" note" source-index="244" element-index="93" id="note-70" x="3.125" y="-25" >
 </use>
@@ -593,7 +593,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(315.73656250000005,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(314.9920325948852,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="249" element-index="95" source="[object Object]" >
 </rect>

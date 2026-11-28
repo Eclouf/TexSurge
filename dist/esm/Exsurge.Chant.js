@@ -25,6 +25,7 @@
 import { ChantLine } from "./Exsurge.Chant.ChantLine.js";
 import { isReadUpToDate, layoutSettings, LineBreaker, readFrom } from "./Exsurge.Chant.LineBreaking.js";
 import { Custos, InsertionCursor } from "./Exsurge.Chant.Signs.js";
+import { gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Pitch, Rect, Step } from "./Exsurge.Core.js";
 import { Annotation, CavumGlyphCode, ChantLayoutElement, ChantNotationElement, GlyphCode, GlyphVisualizer, Lyric, LyricType, newLayoutId, QuickSvg, TextLeftRight, TextMeasuringStrategy, TextSpan } from "./Exsurge.Drawing.js";
 import { Gabc } from "./Exsurge.Gabc.js";
@@ -189,11 +190,13 @@ export class Clef extends ChantNotationElement {
         return new Pitch(step, this.octave + octaveOffset);
     }
     finishLayout(ctxt) {
+        var _a;
         // if we have a default accidental, then add a glyph for it now
         if (this.defaultAccidental) {
             var accidentalGlyph = this.defaultAccidental.createGlyphVisualizer(ctxt);
             accidentalGlyph.bounds.x +=
-                this.visualizers[0].bounds.right() + ctxt.intraNeumeSpacing;
+                this.visualizers[0].bounds.right() +
+                    ((_a = ctxt.gregorio.distance("clefflatspace")) !== null && _a !== void 0 ? _a : 0) * ctxt.staffInterval;
             this.addVisualizer(accidentalGlyph);
         }
         if (this.secondClef)
@@ -981,10 +984,17 @@ export class ChantScore {
      * line out between these edges.)
      */
     lineExtent(ctxt, lineIndex, width) {
+        var _a;
         var left = 0, textLeft = 0;
         if (lineIndex === 0 || lineIndex < this.linesBesideDropCap()) {
-            if (this.dropCap)
-                left = this.dropCap.bounds.width + this.dropCap.padding * 2;
+            if (this.dropCap) {
+                var manualInitialWidth = (_a = ctxt.gregorio.distance("manualinitialwidth")) !== null && _a !== void 0 ? _a : 0;
+                left =
+                    (manualInitialWidth > 0
+                        ? manualInitialWidth * ctxt.staffInterval
+                        : this.dropCap.bounds.width) +
+                        this.dropCap.padding * 2;
+            }
             if (this.annotation && (!ctxt.mergeAnnotationWithTextLeft || this.dropCap))
                 left = Math.max(left, this.annotation.bounds.width + this.annotation.padding * 2);
             if (this.dropCap && !this.dropCapOnFirstLine(ctxt))
@@ -1017,7 +1027,8 @@ export class ChantScore {
             this.annotation.bounds.height -
             this.annotation.padding -
             this.dropCap.origin.y;
-        return lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
+        var top = lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
+        return (top - gregorioShiftDelta(ctxt, "annotationraise", "0cm") * ctxt.staffInterval);
     }
     // a drop cap starts at its text style's size, beside ctxt.dropCapLines
     // lines, when the lines are laid out, rather than as they were last laid

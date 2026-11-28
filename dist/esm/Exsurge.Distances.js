@@ -8,6 +8,7 @@
 // ChantContext field (see GregorioSpaceDef.field) is read and written through
 // that field's accessors, so the store is the one place its value lives.
 import { texLengthToStaffIntervals } from "./texLengths.js";
+import { gregorioFontTables } from "./gregorioFonts/index.js";
 import { resolveColor } from "./colors.js";
 // the bound distances, with the fields that hold them today
 const space = (name, tex, value, field, scalable) => ({ name, tex, value, field, scalable });
@@ -33,10 +34,11 @@ export const GREGORIO_SPACES = [
         name: "accidentalSpaceMultiplier",
         unit: "intraNeumeSpacing"
     }),
-    // (spaceabovelines is bound to spaceBetweenSystems, the gap between two
-    // systems; minSpaceAboveStaff is only a minimum margin)
-    space("spaceabovelines", "0.45576cm plus 0.36461cm minus 0.09114cm", 1.5, {
-        name: "spaceBetweenSystems",
+    // (spaceabovelines is the margin above a line's staff, the \vskip inside
+    // each system's box in TeX; the gap between two systems has no TeX
+    // distance of its own, it's paragraph glue)
+    space("spaceabovelines", "0.45576cm plus 0.36461cm minus 0.09114cm", 2, {
+        name: "minSpaceAboveStaff",
         unit: "staffIntervals"
     }),
     // the rest of gsp-default.tex's distances, for changedim() to accept
@@ -102,8 +104,16 @@ export const GREGORIO_SPACES = [
     space("choralsigndownshift", "0.00911cm", undefined, undefined),
     space("choralsignupshift", "0.04556cm", undefined, undefined),
     space("translationheight", "0.5cm", undefined, undefined),
-    space("spacelinestext", "0.60617cm", undefined, undefined),
-    space("spacebeneathtext", "0cm", undefined, undefined),
+    // (TeX's spacelinestext is a fixed distance; exsurge's minSpaceBelowStaff
+    // stays in staff intervals like its other spacings)
+    space("spacelinestext", "0.60617cm", 1, {
+        name: "minSpaceBelowStaff",
+        unit: "staffIntervals"
+    }),
+    space("spacebeneathtext", "0cm", 0, {
+        name: "spaceBeneathText",
+        unit: "staffIntervals"
+    }),
     space("abovelinestextraise", "-0.1cm", undefined, undefined),
     space("abovelinestextheight", "0.3cm", undefined, undefined),
     space("braceshift", "0cm", undefined, undefined),
@@ -138,7 +148,103 @@ export const GREGORIO_SPACES = [
     space("parskip", "0pt plus 1pt", undefined, undefined, false),
     space("lineskip", "1pt", undefined, undefined, false),
     space("baselineskip", "14.5pt", undefined, undefined, false),
-    space("lineskiplimit", "0pt", undefined, undefined, false)
+    space("lineskiplimit", "0pt", undefined, undefined, false),
+    // the rest of gsp-default.tex v6.2.0's distances, registered so that
+    // changedim()/createDim() accept Gregorio's names; none is bound to a
+    // layout field yet (see docs/commandes.md for what consumes what)
+    // TeX paragraph parameter (its TeX default is the \emergencystretch
+    // register, 0pt here), like parskip & co above
+    space("emergencystretch", "0pt", undefined, undefined, false),
+    // horizontal shifts of composite punctum/inclinatum glyphs (TeX assembles them; JS draws fixed SVG paths)
+    space("punctuminclinatumshift", "-0.03918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("punctuminclinatumunisonshift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
+    space("beforepunctainclinatashift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
+    space("punctuminclinatumanddebilisshift", "-0.02278cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("punctuminclinatumdebilisshift", "-0.00728cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("punctuminclinatumbigshift", "0.07565cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("punctuminclinatummaxshift", "0.17865cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("ascendingpunctuminclinatumshift", "-0.03918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("ascendingpunctuminclinatumanddebilisshift", "-0.02278cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("ascendingpunctuminclinatumbigshift", "0.07565cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("ascendingpunctuminclinatummaxshift", "0.17865cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("descendinginclinatumtonobarshift", "-0.00073cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("descendinginclinatumtonobarbigshift", "0.10927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("descendinginclinatumtonobarmaxshift", "0.23927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("ascendinginclinatumtonobarshift", "-0.02473cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("ascendinginclinatumtonobarbigshift", "0.04427cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("ascendinginclinatumtonobarmaxshift", "0.12927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
+    space("descendingpunctuminclinatumascendingshift", "-0.07918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("ascendingpunctuminclinatumdescendingshift", "-0.07918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
+    space("uprightpunctuminclinatumshift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
+    // bar spacing of TeX's \gresetbarspacing algorithm (no JS equivalent)
+    space("bar@virgula", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@virgula@short", "0.13cm plus 0.05cm minus 0.00469cm", undefined, undefined),
+    space("bar@virgulaparen", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@virgulaparen@short", "0.13cm plus 0.05cm minus 0.00469cm", undefined, undefined),
+    space("bar@minimis", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@minimis@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
+    space("bar@minima", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@minima@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
+    space("bar@minimaparen", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@minimaparen@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
+    space("bar@minor", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@dominican", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@maior", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@finalis", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
+    space("bar@finalfinalis", "0.29169cm plus 0.07292cm minus 0.27345cm", undefined, undefined),
+    space("bar@virgula@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@virgula@standalone@text@short", "0.19cm", undefined, undefined),
+    space("bar@minimis@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@minimis@standalone@text@short", "0.19cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@text@short", "0.19cm", undefined, undefined),
+    space("bar@minima@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@minima@standalone@text@short", "0.19cm", undefined, undefined),
+    space("bar@minor@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@dominican@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@maior@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@finalis@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@minimaparen@standalone@text", "0.2323cm", undefined, undefined),
+    space("bar@minimaparen@standalone@text@short", "0.19cm", undefined, undefined),
+    space("bar@finalfinalis@standalone@text", "0.29169cm", undefined, undefined),
+    space("bar@virgula@standalone@notext", "0.2cm", undefined, undefined),
+    space("bar@virgula@standalone@notext@short", "0.19cm", undefined, undefined),
+    space("bar@minimis@standalone@notext", "0.2cm", undefined, undefined),
+    space("bar@minimis@standalone@notext@short", "0.19cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@notext", "0.2cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@notext@short", "0.19cm", undefined, undefined),
+    space("bar@minima@standalone@notext", "0.2cm", undefined, undefined),
+    space("bar@minima@standalone@notext@short", "0.19cm", undefined, undefined),
+    space("bar@minor@standalone@notext", "0.2323cm", undefined, undefined),
+    space("bar@dominican@standalone@notext", "0.2323cm", undefined, undefined),
+    space("bar@maior@standalone@notext", "0.2323cm", undefined, undefined),
+    space("bar@finalis@standalone@notext", "0.2323cm", undefined, undefined),
+    space("bar@minimaparen@standalone@notext", "0.2cm", undefined, undefined),
+    space("bar@minimaparen@standalone@notext@short", "0.19cm", undefined, undefined),
+    space("bar@finalfinalis@standalone@notext", "0.29169cm", undefined, undefined),
+    // word spacing around bars
+    space("interwordspacetext@bars", "0.18cm", undefined, undefined),
+    space("interwordspacetext@bars@euouae", "0.18cm", undefined, undefined),
+    space("interwordspacetext@bars@notext", "0.19cm", undefined, undefined),
+    space("interwordspacetext@bars@notext@euouae", "0.18cm", undefined, undefined),
+    // bar/text offset limits of the same algorithm
+    space("maxbaroffsettextleft@nobar", "12cm", undefined, undefined),
+    space("maxbaroffsettextright@nobar", "12cm", undefined, undefined),
+    space("maxbaroffsettextleft@eol", "0cm", undefined, undefined),
+    space("maxbaroffsettextright@eol", "0cm", undefined, undefined),
+    // remaining gsp-default distances: NABC line metrics, initial widths, mora/bracket shifts
+    space("minimalinitialwidth", "0cm", undefined, undefined),
+    space("noteadditionalspacelinestext", "0.14413cm", undefined, undefined),
+    space("belowlinesnabcheight", "0.6cm", undefined, undefined),
+    space("abovelinesnabcraise", "0.17351cm", undefined, undefined),
+    space("abovelinesnabcheight", "0.3cm", undefined, undefined),
+    space("linepunctummorashift", "-0.06314cm", undefined, undefined),
+    space("spacepunctummorashift", "-0.02013cm", undefined, undefined),
+    space("spaceamonepespunctummorashift", "0.00183cm", undefined, undefined),
+    space("lineporrectuspunctummorashift", "0.04575cm", undefined, undefined),
+    space("spaceporrectuspunctummorashift", "0.00000cm", undefined, undefined),
+    space("bracketupshift", "0.03000cm", undefined, undefined),
+    space("bracketdownshift", "0.04000cm", undefined, undefined),
 ];
 const defsByName = new Map(GREGORIO_SPACES.map((def) => [def.name, def]));
 // staffInterval with the default glyph scaling (1/16), which is Gregorio's
@@ -172,6 +278,20 @@ export function distanceSi(ctxt, name) {
     if (!spec.scalable && spec.fixedAbs !== undefined)
         return spec.fixedAbs / staffIntervalOf(ctxt);
     return spec.value;
+}
+/**
+ * how far a registered *shift distance is from its TeX default, in staff
+ * intervals; 0 when the distance isn't registered.  Layout code whose
+ * constants already fold in the TeX default (slur, choral sign and brace
+ * attach offsets) adds this delta so that gregorio.changeDim() moves the
+ * element while the default rendering is unchanged.
+ */
+export function gregorioShiftDelta(ctxt, name, texDefault) {
+    var _a;
+    const current = distanceSi(ctxt, name);
+    if (current === undefined)
+        return 0;
+    return current - ((_a = texLengthToStaffIntervals(texDefault)) !== null && _a !== void 0 ? _a : 0);
 }
 /**
  * the value of the ChantContext field bound to the distance `name`, in the
@@ -505,6 +625,23 @@ export class GregorioControls {
     /** \greresetglyph{glyphe}: forgets a glyph substitution */
     resetGlyph(glyph) {
         delete this.ctxt.glyphSubstitutions[glyph];
+        this.ctxt.invalidateNotationLayout();
+    }
+    /**
+     * \\gresetgregoriofont[variant]{name}: the active GregorioTeX font spec —
+     * "greciliae" (TeX's default), "gregorio", "granapadano", each with an
+     * optional "-op" variant suffix (e.g. "gregorio-op").  When unset (the
+     * default), the built-in JS glyphs are used.  Only glyphs with a TeX
+     * equivalent come from the font; the rest keep the JS outlines, and the
+     * staff metrics are unchanged.
+     */
+    get gregorioFont() {
+        return this.ctxt.gregorioFont;
+    }
+    set gregorioFont(spec) {
+        if (spec !== undefined && !(spec in gregorioFontTables))
+            throw new Error(`exsurge: unknown Gregorio font "${spec}" (expected one of: ${Object.keys(gregorioFontTables).join(", ")})`);
+        this.ctxt.gregorioFont = spec;
         this.ctxt.invalidateNotationLayout();
     }
     /** \grechangecount{nom}{entier}: sets a Gregorio count or penalty */

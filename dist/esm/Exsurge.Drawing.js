@@ -28,12 +28,14 @@ import { language } from "./Exsurge.Text.js";
 import { addAccent } from "./addAccent.js";
 import { escapedSource, restoreEscapes, unescapeText } from "./gabcEscapes.js";
 import { greextraGlyphs } from "./greextraGlyphs.js";
+import { gregorioFontTables } from "./gregorioFonts/index.js";
+import { greextraFontUrl } from "./greextraFont.js";
 import { stemQueue, StemQueue } from "./ledgerLines.js";
 import { makeLigature } from "./makeLigature.js";
 import { glyphNameOfNabc, layoutNabc, parseNabc } from "./Exsurge.Nabc.js";
 import { texLengthToStaffIntervals } from "./texLengths.js";
 import { resolveColor } from "./colors.js";
-import { boundFieldGet, boundFieldSet, DistanceStore, GREGORIO_SPACES, GregorioControls } from "./Exsurge.Distances.js";
+import { boundFieldGet, boundFieldSet, DistanceStore, GREGORIO_SPACES, GregorioControls, gregorioShiftDelta } from "./Exsurge.Distances.js";
 function getFontFilenameForProperties(properties = {}, url = "{}") {
     var italic = properties["font-style"] === "italic" ? "Italic" : "", bold = properties["font-weight"] === "bold" ? "Bold" : "";
     return url.replace("{}", `${italic || bold ? `${bold}${italic}` : `Regular`}`);
@@ -332,6 +334,30 @@ function porrectusGlyph(glyphId, interval, glyphMultiplier, hollow) {
     return (Glyphs[glyphId] ||
         porrectusGlyphs[glyphId] ||
         (porrectusGlyphs[glyphId] = porrectusSwash((100 * interval) / glyphMultiplier, porrectusSwashWidth(interval), hollow)));
+}
+/**
+ * the glyph to draw for a glyph code: the active GregorioTeX font's table
+ * (ctxt.gregorioFont) when it has an equivalent, else the built-in JS glyph.
+ * Like TeX's font switching, *Cavum codes resolve in the -hole table (by
+ * their base code) and *Liquescent codes in the -hollow table.
+ */
+export function gregorioGlyph(ctxt, glyphCode) {
+    const spec = ctxt.gregorioFont && gregorioFontTables[ctxt.gregorioFont];
+    if (spec) {
+        let table = spec.glyphs;
+        let key = glyphCode;
+        if (glyphCode.endsWith("Cavum")) {
+            table = spec.holeGlyphs;
+            key = glyphCode.slice(0, -"Cavum".length);
+        }
+        else if (glyphCode.endsWith("Liquescent")) {
+            table = spec.hollowGlyphs;
+        }
+        const glyph = table[key] || table[glyphCode] || spec.glyphs[glyphCode];
+        if (glyph)
+            return glyph;
+    }
+    return Glyphs[glyphCode];
 }
 /** the hollow form of each note glyph, for a note with a cavum (gabc r) */
 export const CavumGlyphCode = {
@@ -651,14 +677,35 @@ export class ChantContext {
         this._rubricColor = resolveColor(value);
     }
     /**
-     * the gap between two systems, in staff intervals; bound to GregorioTeX's
-     * spaceabovelines
+     * the margin above a line's staff kept free for what sits above the
+     * lines, in staff intervals; bound to GregorioTeX's spaceabovelines (its
+     * \vskip inside each system's box)
      */
-    get spaceBetweenSystems() {
+    get minSpaceAboveStaff() {
         return boundFieldGet(this, "spaceabovelines");
     }
-    set spaceBetweenSystems(value) {
+    set minSpaceAboveStaff(value) {
         boundFieldSet(this, "spaceabovelines", value);
+    }
+    /**
+     * the space below a line's staff down to the text under it, in staff
+     * intervals; bound to GregorioTeX's spacelinestext
+     */
+    get minSpaceBelowStaff() {
+        return boundFieldGet(this, "spacelinestext");
+    }
+    set minSpaceBelowStaff(value) {
+        boundFieldSet(this, "spacelinestext", value);
+    }
+    /**
+     * the margin beneath the text below the staff, in staff intervals;
+     * bound to GregorioTeX's spacebeneathtext
+     */
+    get spaceBeneathText() {
+        return boundFieldGet(this, "spacebeneathtext");
+    }
+    set spaceBeneathText(value) {
+        boundFieldSet(this, "spacebeneathtext", value);
     }
     /**
      * the separation of the two bars of a divisio finalis (gabc ::), in
@@ -839,6 +886,7 @@ export class ChantContext {
         this.distances = new DistanceStore(GREGORIO_SPACES, () => this.invalidateNotationLayout());
         this.elementStyles = {};
         this.glyphSubstitutions = {};
+        this.gregorioFont = undefined;
         this.textMeasuringStrategy = textMeasuringStrategy;
         this.getFontFilenameForProperties = getFontFilenameForProperties;
         this.defs = {};
@@ -908,6 +956,7 @@ export class ChantContext {
         this.minSpaceAboveStaff = 2; // multiple of staffInterval
         this.minSpaceBelowStaff = 1; // multiple of staffInterval
         this.spaceBetweenSystems = 1.5; // multiple of staffInterval
+        this.spaceBeneathText = 0; // multiple of staffInterval
         this.divisioFinalisSeparation = 2; // multiple of intraNeumeSpacing
         this.ledgerLineOverhang = 1.0157; // multiple of staffInterval
         this.custosLedgerLineOverhang = 0.6347; // multiple of staffInterval
@@ -1385,16 +1434,22 @@ export class ChantContext {
         return -staffPosition * this.staffInterval;
     }
     insertFontsInDoc() {
-        if (!canAccessDOM)
+        if (!canAccessDOM || typeof FontFace === "undefined" || !document.fonts)
             return;
-        var styleElement = document.getElementById("exsurge-fonts");
-        if (styleElement === null) {
-            // create it since it doesn't exist yet.
-            styleElement = document.createElement("style");
-            styleElement.id = "exsurge-fonts";
-            // styleElement.appendChild(document.createTextNode("@font-face{font-family: 'Exsurge Characters';font-weight: normal;font-style: normal;src: url(" + __exsurgeCharactersFont + ") format('opentype');}"));
-            document.head.appendChild(styleElement);
-        }
+        // Gregorio's greextra font, for the symbols \greextra{…} and the \gre*
+        // commands of gregoriotex-symbols.tex drawn in verbatim TeX (<v>)
+        var present = false;
+        document.fonts.forEach(function (face) {
+            if (face.family === "greextra")
+                present = true;
+        });
+        if (present)
+            return;
+        new FontFace("greextra", 'url("' + greextraFontUrl + '")')
+            .load()
+            .then(function (font) {
+            document.fonts.add(font);
+        }, function () { });
     }
     // returns the next neume starting at this.currNotationIndex, or null
     // if there isn't a neume after this one...
@@ -1768,7 +1823,9 @@ export class GlyphVisualizer extends ChantLayoutElement {
             this.glyphId = glyphId;
             let glyph = (this.glyph =
                 ownGlyph ||
-                    (swash ? porrectusGlyph(glyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2]) : Glyphs[glyphCode]));
+                    (swash
+                        ? porrectusGlyph(glyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2])
+                        : gregorioGlyph(ctxt, glyphCode)));
             this.porrectusNoteDiff = swash ? Number(swash[1]) : 0;
             // if this glyph hasn't been used yet, then load it up in the defs section for sharing
             if (!ctxt.defs.hasOwnProperty(glyphId)) {
@@ -1946,8 +2003,14 @@ export class NabcNeumes extends ChantLayoutElement {
         this.phantom = phantom;
         let unit = (this.unit = (ctxt.nabcSize * ctxt.staffInterval) / font.unitsPerEm);
         let layout = (this.layout = layoutNabc(items, font, {
-            interElementSpace: (NabcDimensions.interElementSpace * ctxt.staffInterval) / unit,
-            largerSpace: (NabcDimensions.largerSpace * ctxt.staffInterval) / unit,
+            interElementSpace: ((NabcDimensions.interElementSpace +
+                gregorioShiftDelta(ctxt, "nabcinterelementspace", "0.06927cm")) *
+                ctxt.staffInterval) /
+                unit,
+            largerSpace: ((NabcDimensions.largerSpace +
+                gregorioShiftDelta(ctxt, "nabclargerspace", "0.10938cm")) *
+                ctxt.staffInterval) /
+                unit,
             alignment: ctxt.nabcAlignment,
             // (about as wide as ERR is, which is drawn so that it can be seen)
             errorWidth: font.unitsPerEm * NabcNeumes.errorSize * 2
@@ -2165,6 +2228,10 @@ export class CurlyBraceVisualizer extends BraceVisualizer {
             this.accent = new GlyphVisualizer(ctxt, GlyphCode.AcuteAccent);
             this.accent.bounds.x += bounds.x + (x2 - x1) / 2;
             this.accent.bounds.y += bounds.y - ctxt.staffInterval / 4;
+            // GregorioTeX raises the brace's accentus by curlybraceaccentusshift
+            // (-0.05cm by default, so it sits a little lower than the brace top)
+            this.accent.bounds.y -=
+                gregorioShiftDelta(ctxt, "curlybraceaccentusshift", "-0.05cm") * ctxt.staffInterval;
             bounds.union(this.accent.bounds);
         }
         this.bounds = bounds;
@@ -2339,9 +2406,53 @@ const __greextraCommands = {
     gredagger: "Dagger",
     greheightstar: "StarHeight",
     gresixstar: "StarSix",
+    // TeX's \let\GreStar\gresixstar
     grestar: "StarSix",
     gothrbar: "RWithBarGoth",
-    gothvbar: "VWithBarGoth"
+    gothvbar: "VWithBarGoth",
+    // the barred letters, as \gredefsizedsymbol names them in
+    // gregoriotex-symbols.tex (each takes a size argument in TeX, which is
+    // ignored here: the symbol is drawn at the surrounding text size)
+    greabar: "ABar",
+    grerbar: "RBar",
+    grevbar: "VBar",
+    greabarslant: "ABarSlant",
+    grerbarslant: "RBarSlant",
+    grevbarslant: "VBarSlant",
+    greabarsc: "ABarSC",
+    grerbarsc: "RBarSC",
+    grevbarsc: "VBarSC",
+    greabarsmall: "ABarSmall",
+    grerbarsmall: "RBarSmall",
+    grevbarsmall: "VBarSmall",
+    greabarsmallslant: "ABarSmallSlant",
+    grerbarsmallslant: "RBarSmallSlant",
+    grevbarsmallslant: "VBarSmallSlant",
+    greabarsmallsc: "ABarSmallSC",
+    grerbarsmallsc: "RBarSmallSC",
+    grevbarsmallsc: "VBarSmallSC",
+    greabarcaption: "ABarCaption",
+    grerbarcaption: "RBarCaption",
+    grevbarcaption: "VBarCaption",
+    greabarcaptionslant: "ABarCaptionSlant",
+    grerbarcaptionslant: "RBarCaptionSlant",
+    grevbarcaptionslant: "VBarCaptionSlant",
+    greabarcaptionsc: "ABarCaptionSC",
+    grerbarcaptionsc: "RBarCaptionSC",
+    grevbarcaptionsc: "VBarCaptionSC",
+    // TeX maps greABarAlt to RBar.alt as well (gregoriotex-symbols.tex)
+    greabaralt: "RBar.alt",
+    grerbaralt: "RBar.alt",
+    grevbaralt: "VBar.alt",
+    // separator lines, \greLineOne..\greLineFive{size}
+    grelineone: "Line1",
+    grelinetwo: "Line2",
+    grelinethree: "Line3",
+    grelinefour: "Line4",
+    grelinefive: "Line5",
+    // ornaments, \greOrnamentOne/Two{size}
+    greornamentone: "Drawing1",
+    greornamenttwo: "Drawing2"
 };
 // TeX commands whose arguments aren't text to show: spacing, colors and
 // labels, and Gregorio's own commands
@@ -2478,6 +2589,15 @@ export class TextElement extends ChantLayoutElement {
                             greextra = /^greextra$/i.test(command)
                                 ? (/\{([^{}]*)\}/.exec(args) || [])[1]
                                 : __greextraCommands[command.toLowerCase()];
+                            // \greseparator{n}{size} and \greornamentation{n}{size} pick
+                            // Line{n}/Drawing{n} by their first argument (the size is
+                            // ignored, as for the other sized symbols)
+                            if (!greextra && /^(?:greseparator|greornamentation)$/i.test(command)) {
+                                let n = /\{(\d)\}/.exec(args);
+                                if (n)
+                                    greextra =
+                                        (/^greseparator$/i.test(command) ? "Line" : "Drawing") + n[1];
+                            }
                             // any other command is left out, but the text of its {arguments}
                             // is read again (e.g. the x of \textit{x}), unless it has none
                             let braceIndex = args.indexOf("{");
@@ -3717,21 +3837,25 @@ export class ChoralSign extends TextElement {
             this.note.bounds.x +
                 Math.max(0, (ctxt.staffInterval - this.bounds.width) / 2); // center on the note itself
         this.bounds.y =
-            ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(this.note, this.positionHint)) + this.origin.y;
+            ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(ctxt, this.note, this.positionHint)) + this.origin.y;
     }
 }
 // the staff position of the baseline of a choral sign on note, above it or below it
-function choralSignStaffPosition(note, positionHint) {
+function choralSignStaffPosition(ctxt, note, positionHint) {
     let offset, staffPosition;
     if (positionHint === MarkingPositionHint.Below) {
         offset = -1;
         staffPosition = note.staffPosition + 2 * offset;
         staffPosition += staffPosition % 2 === 0 ? 0.3 : 1;
+        // GregorioTeX lowers a low choral sign by choralsigndownshift
+        staffPosition -= gregorioShiftDelta(ctxt, "choralsigndownshift", "0.00911cm");
     }
     else {
         offset = 1;
         staffPosition = note.staffPosition + 2 * offset;
         staffPosition += staffPosition % 2 === 0 ? 0.3 : -0.4;
+        // and raises a high one by choralsignupshift
+        staffPosition += gregorioShiftDelta(ctxt, "choralsignupshift", "0.04556cm");
     }
     // if (staffPosition % 2 === 0) staffPosition += offset;
     return staffPosition;
@@ -3760,7 +3884,7 @@ export class NabcChoralSign extends ChantLayoutElement {
         }
         // centered on the note, as a choral sign is
         neumes.moveBy(this.note.bounds.x + Math.max(0, (ctxt.staffInterval - neumes.bounds.width) / 2) - neumes.bounds.x);
-        neumes.setBaseline(ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(this.note, this.positionHint)));
+        neumes.setBaseline(ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(ctxt, this.note, this.positionHint)));
         this.bounds = neumes.bounds.clone();
     }
     draw(ctxt) {

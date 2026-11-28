@@ -1,7 +1,7 @@
 name: Pages
 
-# Publishes site/ (the live example, chant.html) to GitHub Pages, with the UMD
-# build of exsurge made here from master.
+# Publishes site/ (home, doc and test-bench pages) to GitHub Pages, with the
+# UMD build of exsurge made here from master.
 #
 # In the repository's Settings > Pages, the source must be "GitHub Actions".
 

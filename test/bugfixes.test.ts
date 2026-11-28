@@ -148,10 +148,18 @@ describe('Neume spacing', function() {
       neumes.map(function(neume) { return !!neume.keepWithNext && !neume.allowLineBreakBeforeNext; }),
       [true, true, true, false]
     );
-    assert.equal(
-      (neumes[1].trailingSpace as Drawing.TrailingSpaceFunction)(ctxt),
-      2 * (neumes[0].trailingSpace as Drawing.TrailingSpaceFunction)(ctxt)
-    );
+    // P4c: the spaces take GregorioTeX's named distances — "/" is
+    // interelementspace and "//" is largerspace, no longer a 2x ratio
+    var dElement = ctxt.gregorio.distance('interelementspace')!;
+    var dLarger = ctxt.gregorio.distance('largerspace')!;
+    assert(Math.abs(
+      (neumes[1].trailingSpace as Drawing.TrailingSpaceFunction)(ctxt) -
+        ctxt.staffInterval * dLarger
+    ) < 1e-9);
+    assert(Math.abs(
+      (neumes[0].trailingSpace as Drawing.TrailingSpaceFunction)(ctxt) -
+        ctxt.staffInterval * dElement
+    ) < 1e-9);
     assert.equal(neumes[2].trailingSpace, 0);
   });
 });

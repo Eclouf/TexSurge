@@ -32,6 +32,7 @@ import {
   type ReadNotations
 } from "./Exsurge.Chant.LineBreaking.js";
 import { Custos, InsertionCursor } from "./Exsurge.Chant.Signs.js";
+import { gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Pitch, Rect, Step } from "./Exsurge.Core.js";
 import {
   Annotation, CavumGlyphCode, ChantLayoutElement,
@@ -298,6 +299,9 @@ export class Note extends ChantLayoutElement {
     if (this.shapeModifiers & NoteShapeModifiers.Cavum) glyphCode = CavumGlyphCode[glyphCode] || glyphCode;
     if (this.glyphVisualizer) this.glyphVisualizer.setGlyph(ctxt, glyphCode);
     else this.glyphVisualizer = new GlyphVisualizer(ctxt, glyphCode);
+    // the note itself is the notation's visualizer (NeumeBuilder adds it),
+    // so the print group goes on it for ctxt.printNotes
+    this.printGroup = "note";
 
     this.glyphVisualizer.setStaffPosition(ctxt, this.staffPosition);
 
@@ -835,6 +839,12 @@ const lineLayoutInputs = new WeakMap<ChantLine, LineLayoutInputs>();
 export class ChantScore {
   mappings: ChantMapping[];
   lines: ChantLine[];
+  /**
+   * per-line distances in staff intervals for this score's lines, consumed
+   * from ChantContext.pendingScoreLineDims by the first layout
+   * (\grechangenextscorelinedim); line numbers are 1-based
+   */
+  lineDims?: { [line: number]: { [name: string]: number } };
   /**
    * Every element of the score, in order (the notes of each neume, plus the
    * other notations such as dividers and clefs).  Set by updateNotations().
@@ -1523,7 +1533,14 @@ export class ChantScore {
     var left = 0,
       textLeft = 0;
     if (lineIndex === 0 || lineIndex < this.linesBesideDropCap()) {
-      if (this.dropCap) left = this.dropCap.bounds.width + this.dropCap.padding * 2;
+      if (this.dropCap) {
+        var manualInitialWidth = ctxt.gregorio.distance("manualinitialwidth") ?? 0;
+        left =
+          (manualInitialWidth > 0
+            ? manualInitialWidth * ctxt.staffInterval
+            : this.dropCap.bounds.width) +
+          this.dropCap.padding * 2;
+      }
 
       if (this.annotation && (!ctxt.mergeAnnotationWithTextLeft || this.dropCap))
         left = Math.max(left, this.annotation.bounds.width + this.annotation.padding * 2);
@@ -1563,7 +1580,10 @@ export class ChantScore {
         this.annotation!.bounds.height -
         this.annotation!.padding -
         this.dropCap!.origin.y;
-    return lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
+    var top = lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
+    return (
+      top - gregorioShiftDelta(ctxt, "annotationraise", "0cm") * ctxt.staffInterval
+    );
   }
 
   // a drop cap starts at its text style's size, beside ctxt.dropCapLines
@@ -1680,6 +1700,13 @@ export class ChantScore {
   ) {
     var lastLines = this.lines;
     this.lines = [];
+
+    // (\grechangenextscorelinedim: the distances set for this score's lines,
+    // consumed once from the context)
+    if (ctxt.pendingScoreLineDims !== undefined) {
+      this.lineDims = ctxt.pendingScoreLineDims;
+      ctxt.pendingScoreLineDims = undefined;
+    }
     this.keptInAreas = null;
     ctxt.noticeFontChanges();
     this.startDropCapLayout(ctxt);
@@ -1720,7 +1747,11 @@ export class ChantScore {
     // (the lines at the start that the last layout laid out as this one
     // would, which this one uses again)
     var settings = this.lineLayoutSettings(ctxt, width, !!lineBreaker),
-      reusable = this.reusableLines(ctxt, width, lastLines, settings, lineBreaker);
+      // (a score with per-line distances can't reuse lines laid out
+      // without them)
+      reusable = this.lineDims
+        ? 0
+        : this.reusableLines(ctxt, width, lastLines, settings, lineBreaker);
 
     do {
       var line: ChantLine;
@@ -1729,6 +1760,15 @@ export class ChantScore {
         this.reuseLine(ctxt, line);
       } else {
         line = new ChantLine(this);
+        var dims = this.lineDims && this.lineDims[this.lines.length + 1];
+        if (dims) {
+          if (dims.spaceabovelines !== undefined)
+            line.spaceAboveLines = dims.spaceabovelines;
+          if (dims.spacelinestext !== undefined)
+            line.spaceLinesText = dims.spacelinestext;
+          if (dims.spacebeneathtext !== undefined)
+            line.spaceBeneathText = dims.spacebeneathtext;
+        }
         let start = currIndex,
           clef = ctxt.activeClef,
           extent = this.lineExtent(ctxt, this.lines.length, width);
@@ -2017,10 +2057,32 @@ export class ChantScore {
     };
   }
 
+  /** the rect that paints ctxt.backgroundColor behind the whole score, if any */
+  private backgroundRectProps(ctxt: ChantContext) {
+    return {
+      x: 0,
+      y: 0,
+      width: this.bounds.width,
+      height: this.bounds.height,
+      fill: ctxt.backgroundColor
+    };
+  }
+
+  private backgroundRectNode(ctxt: ChantContext): Node {
+    return QuickSvg.createNode("rect", this.backgroundRectProps(ctxt));
+  }
+
+  private backgroundRectTree(ctxt: ChantContext): SvgTreeNode {
+    return QuickSvg.createSvgTree("rect", this.backgroundRectProps(ctxt));
+  }
+
   createSvgNode(ctxt: ChantContext) {
     // create defs section
     var nodes: Node[] = [ctxt.defsNode!.cloneNode(true)];
     nodes[0].appendChild(ctxt.createStyleNode());
+
+    if (ctxt.backgroundColor)
+      nodes.push(this.backgroundRectNode(ctxt));
 
     if (this.titles) nodes.push(this.titles.createSvgNode(ctxt));
 
@@ -2047,6 +2109,8 @@ export class ChantScore {
         ctxt.createStyleTree()
       )
     ];
+
+    if (ctxt.backgroundColor) nodes.push(this.backgroundRectTree(ctxt));
 
     if (this.titles) nodes.push(this.titles.createSvgTree(ctxt));
 
@@ -2084,6 +2148,15 @@ export class ChantScore {
 
   createSvg(ctxt: ChantContext) {
     var fragment = this.createDefsFragment(ctxt);
+
+    if (ctxt.backgroundColor)
+      fragment += QuickSvg.createFragment("rect", {
+        x: 0,
+        y: 0,
+        width: this.bounds.width,
+        height: this.bounds.height,
+        fill: ctxt.backgroundColor
+      });
 
     if (this.titles) fragment += this.titles.createSvgFragment(ctxt);
 

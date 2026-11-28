@@ -36,14 +36,14 @@
 <line x1="0" y1="-6.25" x2="600" y2="-6.25" stroke="#222" stroke-width="0.8" class="staffLine" >
 </line>
 </g>
-<path d="M 14.06 -50.00 C 17.19 -59.38 29.69 -59.38 32.81 -50.00" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
+<path d="M 14.06 -50.00 C 17.73 -59.38 32.41 -59.38 36.08 -50.00" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
 </path>
-<path d="M 43.75 0.00 C 45.83 9.38 54.17 9.38 56.25 0.00" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
+<path d="M 47.02 0.00 C 49.11 9.38 57.44 9.38 59.52 0.00" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
 </path>
 <g class="accentedBrace" >
-<path d="M 67.19 -50.00 Q 67.19 -51.88 70.31 -51.25 T 73.44 -53.13 M 79.69 -50.00 Q 79.69 -51.88 76.56 -51.25 T 73.44 -53.13" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
+<path d="M 70.46 -50.00 Q 70.46 -51.88 73.58 -51.25 T 76.71 -53.13 M 82.96 -50.00 Q 82.96 -51.88 79.83 -51.25 T 76.71 -53.13" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
 </path>
-<use xlink:href="#AcuteAccent" class="" x="73.4876875" y="-54.6875" >
+<use xlink:href="#AcuteAccent" class="" x="76.76000314560314" y="-54.6875" >
 </use>
 </g>
 <g class="ChantNotationElement DoClef" transform="translate(0,0)" >
@@ -63,13 +63,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(26.5625,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(29.834815645603122,0)" >
 <g class="Notations" >
 <use xlink:href="#PunctumQuadratum" class=" note" source-index="17" element-index="2" id="note-3" x="3.125" y="-31.249999999999996" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Scandicus" transform="translate(43.75,0)" >
+<g class="ChantNotationElement Scandicus" transform="translate(47.02231564560312,0)" >
 <text source-index="27" x="-1.3894000000000002" y="26.136999999999993" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >b</tspan>
 </text>
@@ -82,7 +82,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Scandicus" transform="translate(67.1875,0)" >
+<g class="ChantNotationElement Scandicus" transform="translate(70.45981564560313,0)" >
 <text source-index="48" x="-1.6558000000000002" y="26.136999999999993" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >c</tspan>
 </text>
@@ -95,7 +95,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(90.625,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(93.89731564560313,0)" >
 <text source-index="73" x="1.1018" y="26.136999999999993" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >d</tspan>
 </text>
@@ -104,7 +104,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement QuarterBar" transform="translate(104.6875,0)" >
+<g class="ChantNotationElement QuarterBar" transform="translate(107.95981564560313,0)" >
 <g class="Notations" >
 <path d="M -9.38 -50.00 C -6.25 -59.38 6.25 -59.38 9.38 -50.00" stroke="#111" stroke-width="0.8px" fill="none" class="brace" >
 </path>
@@ -112,7 +112,7 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(113.3,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(116.57231564560313,0)" >
 <text source-index="83" x="0.8353999999999999" y="26.136999999999993" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >e</tspan>
 </text>
@@ -121,7 +121,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(127.3625,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(130.6348156456031,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="89" element-index="12" source="[object Object]" >
 </rect>

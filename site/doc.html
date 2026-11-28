@@ -1,0 +1,674 @@
+<!doctype html>
+
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>TexSurge-ts — référence des commandes</title>
+  <meta name="description" content="Référence complète des commandes et réglages de TexSurge-ts : distances nommées GregorioTeX, visibilité, couleurs, glyphes et API d'origine">
+  <style>
+    :root {
+      --bg: #0f1420; --panel: #171e2e; --panel-2: #1e2740;
+      --border: #2a3454; --text: #e6eaf5; --muted: #8b96b8;
+      --accent: #6ea8fe; --accent-2: #7ee0c2; --warn: #f0b860; --bad: #ff7b72;
+      --radius: 10px;
+      --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-ui); background: var(--bg); color: var(--text); }
+    a { color: var(--accent); }
+
+    header.top {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: var(--bg); z-index: 20;
+    }
+    header.top img { height: 24px; }
+    header.top .brand { font-weight: 700; }
+    header.top .spacer { flex: 1; }
+    header.top nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      padding: 5px 11px; border-radius: 6px;
+    }
+    header.top nav a:hover, header.top nav a.active { color: var(--text); background: var(--panel-2); }
+
+    #layout { display: flex; max-width: 1280px; margin: 0 auto; }
+
+    /* ---------- volet latéral ---------- */
+    #toc {
+      width: 240px; flex: 0 0 240px;
+      position: sticky; top: 49px; align-self: flex-start;
+      height: calc(100vh - 49px); overflow-y: auto;
+      padding: 20px 14px 40px 20px;
+      border-right: 1px solid var(--border);
+    }
+    #toc .toc-title {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;
+    }
+    #toc a {
+      display: block; color: var(--muted); text-decoration: none;
+      font-size: 0.82rem; padding: 5px 10px; border-radius: 6px;
+      border-left: 2px solid transparent;
+    }
+    #toc a:hover { color: var(--text); background: var(--panel-2); }
+    #toc a.sub { padding-left: 22px; font-size: 0.76rem; }
+    #toc a.active { color: var(--accent-2); border-left-color: var(--accent); background: var(--panel-2); }
+
+    /* ---------- contenu ---------- */
+    main { flex: 1; min-width: 0; padding: 26px 34px 80px; }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; }
+    h2 {
+      font-size: 1.25rem; margin: 46px 0 12px; padding-top: 14px;
+      border-top: 1px solid var(--border); scroll-margin-top: 60px;
+    }
+    h2 .num { color: var(--accent); font-family: var(--font-mono); font-size: 0.85em; margin-right: 8px; }
+    h3 { font-size: 1rem; margin: 26px 0 8px; color: var(--accent); scroll-margin-top: 60px; }
+    h4 { font-size: 0.88rem; margin: 20px 0 6px; color: var(--accent-2); }
+    p, li { font-size: 0.88rem; line-height: 1.65; color: #cfd6ea; }
+    ul, ol { padding-left: 22px; }
+    code { font-family: var(--font-mono); font-size: 0.8em; color: var(--accent-2); }
+    td code { font-size: 0.75rem; }
+    pre {
+      background: #0b0f1c; border: 1px solid var(--border); border-radius: 8px;
+      padding: 13px 15px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 0.76rem; line-height: 1.55; color: #c9d4f2; margin: 12px 0;
+    }
+    pre .c { color: var(--muted); }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.8rem;
+      margin: 10px 0 20px; display: block; overflow-x: auto;
+    }
+    th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+    .note {
+      border-left: 3px solid var(--accent); background: var(--panel);
+      padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.84rem; margin: 14px 0;
+    }
+    .warn-note { border-left-color: var(--warn); }
+    .fil { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .fil.greg { color: var(--accent-2); border: 1px solid var(--accent-2); }
+    .fil.ex { color: var(--muted); border: 1px solid var(--border); }
+    .tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+    @media (max-width: 900px) {
+      #layout { flex-direction: column; }
+      #toc { position: static; width: 100%; height: auto; border-right: none;
+        border-bottom: 1px solid var(--border); }
+      main { padding: 20px 18px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <img src="logo.svg" alt="logo TexSurge">
+  <span class="brand">TexSurge-ts</span>
+  <span class="spacer"></span>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="doc.html" class="active">Documentation</a>
+    <a href="test.html">Banc d'essai</a>
+  </nav>
+</header>
+
+<div id="layout">
+
+  <!-- ==================== VOLET LATÉRAL ==================== -->
+  <aside id="toc">
+    <div class="toc-title">Référence</div>
+    <a href="#unites">Unités &amp; calculs</a>
+    <a href="#s1">1. Distances nommées</a>
+    <a class="sub" href="#s1-commandes">Commandes du registre</a>
+    <a class="sub" href="#s1-compteurs">Compteurs</a>
+    <a class="sub" href="#s1-flags">Flags fixed/scalable/inherited</a>
+    <a class="sub" href="#s1-inventaire">Inventaire des 78 distances</a>
+    <a href="#s2">2. Dimensions &amp; compteurs</a>
+    <a href="#s3">3. Visibilité</a>
+    <a href="#s4">4. Couleurs &amp; styles</a>
+    <a href="#s5">5. Par ligne</a>
+    <a href="#s6">6. Glyphes</a>
+    <a href="#s7">7. API exsurge d'origine</a>
+    <a class="sub" href="#s7-contexte">Contexte &amp; fonte</a>
+    <a class="sub" href="#s7-espacement">Espacement &amp; mise en page</a>
+    <a class="sub" href="#s7-couleurs">Couleurs &amp; styles</a>
+    <a class="sub" href="#s7-portee">Portée, lignes &amp; NABC</a>
+    <a class="sub" href="#s7-score">Score &amp; rendu</a>
+    <a href="#s8">8. Sans équivalent TeX</a>
+  </aside>
+
+  <!-- ==================== CONTENU ==================== -->
+  <main>
+    <h1>Commandes et réglages de TexSurge-ts</h1>
+    <p>
+      Référence complète des commandes exposées par TexSurge (exsurge-ts),
+      regroupées par section — miroir de <code>docs/commandes.md</code>.
+      Chaque commande indique sa <strong>filiation</strong> :
+      <span class="fil greg">GregorioTeX</span> = commande calquée sur une
+      primitive TeX de Gregorio (via <code>ctxt.gregorio</code>) ;
+      <span class="fil ex">exsurge</span> = API JavaScript d'origine.
+    </p>
+    <p>
+      Les distances nommées forment un registre (<code>ctxt.distances</code>)
+      qui reprend <code>gsp-default.tex</code> de GregorioTeX (v6.2.0). Une
+      distance <strong>liée</strong> agit sur un champ de
+      <code>ChantContext</code> : la modifier par <code>changeDim</code>
+      modifie le layout, et inversement.
+    </p>
+
+    <!-- ============ UNITÉS ============ -->
+    <h2 id="unites">Unités et calculs</h2>
+
+    <h3>L'intervalle de portée (<code>staffInterval</code>)</h3>
+    <p>
+      Les distances sont stockées en <strong>intervalles de portée</strong>
+      (staff intervals, « si ») — la moitié de la distance entre deux lignes de
+      portée. Une distance « scalable » suit automatiquement la taille de la
+      portée.
+    </p>
+    <pre>staffInterval    = glyphPunctumWidth × glyphScaling   <span class="c">// 100 × 1/16 = 6,25 par défaut</span>
+intraNeumeSpacing = staffInterval / 2                  <span class="c">// 3,125</span></pre>
+
+    <h3>Taille de portée — <code>\grechangestaffsize{n}</code></h3>
+    <p>
+      GregorioTeX compte la taille en <strong>17 pour la taille par défaut</strong>.
+      <code>gregorio.staffSize = n</code> applique un facteur <code>n/17</code>
+      sur l'échelle des glyphes.
+    </p>
+    <pre><span class="c">// équivalent :</span>
+ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1,176</span></pre>
+
+    <h3>Formats de valeur acceptés</h3>
+    <table>
+      <tr><th>Entrée</th><th>Interprétation</th><th>Exemple</th></tr>
+      <tr><td>nombre</td><td>intervalles de portée (si)</td><td><code>changeDim("interglyphspace", 0.5)</code></td></tr>
+      <tr><td>chaîne TeX</td><td>longueur TeX → si (staff size 17), glue ignoré</td><td><code>"0.3cm"</code>, <code>"14.5pt"</code>, <code>"1ex"</code></td></tr>
+      <tr><td>chaîne px</td><td>taille absolue en px SVG (distances fixes)</td><td><code>"12px"</code></td></tr>
+      <tr><td>chaîne nombre</td><td>nombre d'intervalles de portée</td><td><code>"2"</code></td></tr>
+      <tr><td>drapeau</td><td><code>"fixed"</code> | <code>"scalable"</code> | <code>"inherited"</code></td><td>comportement d'échelle</td></tr>
+    </table>
+    <div class="note">
+      Pour les <strong>champs liés</strong>, un nombre nu est exprimé dans
+      l'unité du champ (<code>staffIntervals</code> ou
+      <code>intraNeumeSpacing</code>) — ex.
+      <code>ctxt.interSyllabicMultiplier = 4</code> = 4 × intraNeumeSpacing.
+    </div>
+
+    <h3>Conversion TeX → intervalles de portée</h3>
+    <p>
+      <code>texLengthToStaffIntervals()</code> convertit à la taille de portée
+      Gregorio par défaut (<code>\gre@factor 17</code>) ; le glue
+      <code>plus</code>/<code>minus</code> est ignoré (pas de justification
+      horizontale en exsurge).
+    </p>
+    <table>
+      <tr><th>Unité TeX</th><th>Points TeX (sp)</th><th>si</th></tr>
+      <tr><td>1 cm</td><td>1 864 567</td><td>6,9625</td></tr>
+      <tr><td>1 pt</td><td>65 536</td><td>0,2447</td></tr>
+      <tr><td>1 ex (cmr10)</td><td>282 215</td><td>1,0539</td></tr>
+      <tr><td>1 intervalle TeX</td><td>267 750</td><td>1</td></tr>
+    </table>
+
+    <h3>Scalable vs fixe</h3>
+    <ul>
+      <li><strong>scalable</strong> (défaut) : valeur en si → suit la taille de portée.</li>
+      <li><strong>fixed</strong> : taille absolue en px mémorisée → ne suit pas le redimensionnement.</li>
+      <li><strong>inherited</strong> : alias vers une autre distance (sa valeur courante).</li>
+      <li><code>scaleDim(nom, on)</code> = <code>\grescaledim</code> : bascule scalable ↔ fixe en conservant la taille actuelle.</li>
+    </ul>
+
+    <!-- ============ 1. DISTANCES ============ -->
+    <h2 id="s1"><span class="num">1.</span>Distances nommées (registre)</h2>
+
+    <h3 id="s1-commandes">1.1 Commandes du registre</h3>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.changeDim(nom, valeur, flag?)</code></td>
+        <td><code>\grechangedim{nom}{valeur}{flag}</code></td>
+        <td>Change la valeur d'une distance <strong>existante</strong>. <code>valeur</code> : nombre (si, ou px pour une distance <code>fixed</code>), chaîne TeX (<code>"0.24cm plus …"</code>, glue ignoré) ou <code>"Npx"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.createDim(nom, valeur, flag?)</code></td>
+        <td><code>\grecreatedim{nom}{valeur}{flag}</code></td>
+        <td>Crée une distance (ou change une existante) ; la valeur peut être le nom d'une autre distance pour en hériter.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.scaleDim(nom, on)</code></td>
+        <td><code>\grescaledim{nom}{on}</code></td>
+        <td>Bascule scalable ↔ taille fixe en px.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.distance(nom)</code></td>
+        <td>—</td>
+        <td>Valeur actuelle en intervalles de portée (<code>undefined</code> si inconnue).</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.distanceSpec(nom)</code></td>
+        <td>—</td>
+        <td><code>{ value, scalable, bound }</code> — valeur, mode, et si la distance est liée à un champ.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.distanceNames()</code></td>
+        <td>—</td>
+        <td>Liste triée des noms de distances connus.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.registerSpaceConf(id, dims)</code></td>
+        <td>—</td>
+        <td>Enregistre une configuration d'espacements pour <code>loadSpaceConf</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.loadSpaceConf(id)</code></td>
+        <td><code>\greloadspaceconf{id}</code></td>
+        <td>Applique une configuration enregistrée. <code>"gsp-default"</code> charge les défauts TeX — <strong>change le rendu</strong> là où les défauts JS différaient. Retourne <code>false</code> si inconnu.</td>
+      </tr>
+    </table>
+
+    <h3 id="s1-compteurs">1.2 Compteurs</h3>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.changeCount(nom, entier)</code></td>
+        <td><code>\grechangecount{nom}{entier}</code></td>
+        <td>Définit un compteur Gregorio. Les compteurs consommés par le layout sont ceux lus via <code>getCount</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.getCount(nom)</code></td>
+        <td>—</td>
+        <td>Valeur d'un compteur, ou <code>undefined</code>.</td>
+      </tr>
+    </table>
+
+    <h3 id="s1-flags">1.3 Flags des distances</h3>
+    <ul>
+      <li><strong><code>scalable</code></strong> (défaut) : en si, suit <code>staffSize</code>/<code>setStaffHeight</code> — comme les <code>\gre@dimen</code> scalables TeX.</li>
+      <li><strong><code>fixed</code></strong> : taille absolue en px (comme les distances fixes TeX, non multipliées par <code>\gre@factor</code>) ; <code>distance()</code> la redivise par l'intervalle courant pour comparaison.</li>
+      <li><strong><code>inherited</code></strong> : alias vers une autre distance — <code>createDim("b", "a", "inherited")</code> : <code>b</code> prend la valeur de <code>a</code>.</li>
+    </ul>
+
+    <h3 id="s1-inventaire">1.4 Inventaire des distances modifiables</h3>
+    <p>
+      Les <strong>78 distances</strong> du registre, avec la valeur TeX par défaut
+      (<code>gsp-default.tex</code>) et la liaison éventuelle.
+      « Consommée » indique où la distance agit ; « non consommée » =
+      enregistrée et modifiable mais pas encore lue par le layout (P11).
+    </p>
+
+    <h4>Espaces entre notes et syllabes</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
+      <tr><td><code>intersyllablespacenotes</code></td><td>0,24 cm</td><td>1,25 si</td><td>→ <code>interSyllabicMultiplier</code> — espace entre syllabes</td></tr>
+      <tr><td><code>interwordspacenotes</code></td><td>0,27 cm +</td><td>0,5 si</td><td>→ <code>interVerbalMultiplier</code> — espace entre mots</td></tr>
+      <tr><td><code>alterationspace</code></td><td>0,07747 cm</td><td>1,0 si</td><td>→ <code>accidentalSpaceMultiplier</code> — espace des altérations</td></tr>
+      <tr><td><code>intersyllablespacestretchhyphen</code></td><td>0 cm + 0,05 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>interwordspacetext</code></td><td>1ex + 0,15 cm − 0,05 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>intersyllablespacenotes@alteration</code></td><td>0,1 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>interwordspacenotes@alteration</code></td><td>0,1 cm + 0,07 cm − 0,01 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>interwordspacenotes@euouae</code></td><td>0,19 cm + 0,1 cm − 0,05 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>interwordspacetext@euouae</code></td><td>0,8ex + 0,1 cm − 0,05 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+    </table>
+
+    <h4>Espaces de neumes (codes gabc — P4c)</h4>
+    <p>
+      Consommées par <code>NeumeSpace</code> (<code>Exsurge.Gabc.ts</code>) :
+      <code>/0</code>, <code>/!</code>, <code>/</code>, <code>//</code>,
+      <code> </code>, <code>/[n]</code>, <code>///</code>…
+    </p>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Consommée par</th></tr>
+      <tr><td><code>halfspace</code></td><td>0,03463 cm</td><td><code>/0</code> (espace demi, dans le neume)</td></tr>
+      <tr><td><code>interglyphspace</code></td><td>0,06927 cm</td><td><code>/!</code> (inter-glyphes, sans coupure)</td></tr>
+      <tr><td><code>interelementspace</code></td><td>0,06927 cm</td><td><code>/</code>, <code>/[n]</code> (coupure de neume, ×n)</td></tr>
+      <tr><td><code>largerspace</code></td><td>0,10938 cm</td><td><code>//</code> et au-delà</td></tr>
+      <tr><td><code>glyphspace</code></td><td>0,21877 cm</td><td><code> </code> (espace gabc dans les parenthèses)</td></tr>
+      <tr><td><code>zerowidthspace</code></td><td>0 cm</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>bitrivirspace</code></td><td>0,06927 cm</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>bitristrospace</code></td><td>0,06927 cm</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>maximumspacewithoutdash</code></td><td>0 cm</td><td class="tag">non consommée</td></tr>
+    </table>
+
+    <h4>Clefs et custodes</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
+      <tr><td><code>spaceafterlineclef</code></td><td>0,27345 cm +</td><td>1,25 si</td><td>→ <code>spaceAfterLineClef</code> — après la clef de début de ligne</td></tr>
+      <tr><td><code>shortspaceafterlineclef</code></td><td>0,2 cm +</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>afterclefnospace</code></td><td>0 cm + 0,27345 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>noclefspace</code></td><td>0,1 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>clefchangespace</code></td><td>0,27345 cm +</td><td>1,25 si</td><td>→ <code>clefChangeSpace</code> — autour d'un changement de clef</td></tr>
+      <tr><td><code>clefflatspace</code></td><td>0,05469 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>spacebeforeinlinecustos</code></td><td>0,10938 cm +</td><td>1,25 si</td><td>→ <code>spaceBeforeInlineCustos</code></td></tr>
+      <tr><td><code>spacebeforeeolcustos</code></td><td>0,3 cm</td><td>0 si</td><td>→ <code>spaceBeforeEolCustos</code></td></tr>
+      <tr><td><code>additionallineswidth</code></td><td>0,14584 cm</td><td>1,0157 si</td><td>→ <code>ledgerLineOverhang</code></td></tr>
+      <tr><td><code>additionalcustoslineswidth</code></td><td>0,09114 cm</td><td>0,6347 si</td><td>→ <code>custosLedgerLineOverhang</code></td></tr>
+    </table>
+
+    <h4>Barres et séparations</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
+      <tr><td><code>divisiofinalissep</code></td><td>0,1094 cm</td><td>1,0 (×<code>intraNeumeSpacing</code>)</td><td>→ <code>divisioFinalisSeparation</code> — écart des deux traits du <code>::</code></td></tr>
+      <tr><td><code>notebarspace</code></td><td>0,31903 cm +</td><td>1,25 si</td><td>→ <code>noteBarSpace</code> — espace note↔barre</td></tr>
+      <tr><td><code>spacearoundclefbars</code></td><td>0,03645 cm +</td><td>—</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>bar@rubber</code></td><td>0 cm + 0,22787 cm − 0,02 cm</td><td>—</td><td class="tag">non consommée (rubber des barres)</td></tr>
+      <tr><td><code>textbartextspace</code></td><td>0,24611 cm +</td><td>—</td><td class="tag">non consommée (ancien algorithme)</td></tr>
+      <tr><td><code>maxbaroffsettextleft</code></td><td>0,6 cm</td><td>—</td><td class="tag">non consommée (nouvel algorithme)</td></tr>
+      <tr><td><code>maxbaroffsettextright</code></td><td>0 cm</td><td>—</td><td class="tag">non consommée</td></tr>
+    </table>
+
+    <h4>Signes et markings</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
+      <tr><td><code>spacebeforesigns</code></td><td>0,05 cm +</td><td class="tag">non consommée — kern interne à l'assemblage des glyphes <code>\GrePunctumMora</code></td></tr>
+      <tr><td><code>spaceaftersigns</code></td><td>0,08203 cm +</td><td class="tag">non consommée — cas 6 de <code>gre@get@spaceskip</code> (barres TeX)</td></tr>
+      <tr><td><code>moraadjustment</code></td><td>0,05 cm</td><td class="tag">non consommée — <code>gre@punctummoraadjustment</code></td></tr>
+      <tr><td><code>moraadjustmentbar</code></td><td>0 cm</td><td class="tag">non consommée — idem</td></tr>
+      <tr><td><code>alterationadjustmentbar</code></td><td>0,07 cm</td><td class="tag">non consommée — idem</td></tr>
+      <tr><td><code>beforealterationspace</code></td><td>0,1 cm</td><td class="tag">non consommée — espace minimal clef↔altération au changement de clef TeX</td></tr>
+      <tr><td><code>beforelowchoralsignspace</code></td><td>0,04556 cm</td><td class="tag">non consommée — skip TeX ; le signe JS est un overlay sans espacement propre</td></tr>
+      <tr><td><code>raresignshift</code></td><td>0,18302 cm</td><td class="tag">non consommée</td></tr>
+      <tr><td><code>choralsigndownshift</code></td><td>0,00911 cm</td><td>consommée — abaisse un choral sign sous la note (<code>choralSignStaffPosition</code>)</td></tr>
+      <tr><td><code>choralsignupshift</code></td><td>0,04556 cm</td><td>consommée — relève un choral sign au-dessus (<code>choralSignStaffPosition</code>)</td></tr>
+      <tr><td><code>overslurshift</code></td><td>0,05 cm</td><td>consommée — accent d'accroche du slur au-dessus (<code>Slur.pointOnNote</code>)</td></tr>
+      <tr><td><code>underslurshift</code></td><td>0,01 cm</td><td>consommée — idem pour le slur en dessous</td></tr>
+      <tr><td><code>braceshift</code></td><td>0 cm</td><td>consommée — abaisse l'accolade au-dessus des notes (<code>handleEndBrace</code>, seulement <code>isAbove</code>)</td></tr>
+      <tr><td><code>curlybraceaccentusshift</code></td><td>−0,05 cm</td><td>consommée — hausse de l'accent de l'accolade courbe (<code>CurlyBraceVisualizer</code>)</td></tr>
+      <tr><td><code>clivisalignmentmin</code></td><td>0,3 cm</td><td class="tag">non consommée — seuil de choix de glyphe clivis, pas de mécanisme JS équivalent</td></tr>
+    </table>
+
+    <h4>Épisèmes et moras (shifts TeX)</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
+      <tr><td><code>overhepisemalowshift</code></td><td>0,02287 cm</td><td>consommée — position <code>ol</code> de <code>HorizontalEpisema.tunedY</code> (<code>[oh:…]</code>/<code>[uh:…]</code>)</td></tr>
+      <tr><td><code>overhepisemahighshift</code></td><td>0,10066 cm</td><td>consommée — position <code>oh</code></td></tr>
+      <tr><td><code>underhepisemalowshift</code></td><td>0,02763 cm</td><td>consommée — position <code>ul</code></td></tr>
+      <tr><td><code>underhepisemahighshift</code></td><td>0,10981 cm</td><td>consommée — position <code>uh</code></td></tr>
+      <tr><td><code>hepisemamiddleshift</code></td><td>0,07206 cm</td><td>consommée — position <code>m</code></td></tr>
+      <tr><td><code>vepisemalowshift</code></td><td>−0,01262 cm</td><td class="tag">non consommée — épisème vertical (<code>Ictus</code>), algorithme de collision sans composite documenté</td></tr>
+      <tr><td><code>vepisemahighshift</code></td><td>0,06634 cm</td><td class="tag">non consommée — idem</td></tr>
+    </table>
+
+    <h4>Lignes, textes et annotations</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Liaison / consommation</th></tr>
+      <tr><td><code>spaceabovelines</code></td><td>0,45576 cm +</td><td>→ <code>spaceBetweenSystems</code> — marge au-dessus de la portée (aussi <code>spaceAboveLines</code> par ligne, §5)</td></tr>
+      <tr><td><code>spacelinestext</code></td><td>0,60617 cm</td><td class="tag">override par ligne via <code>changeNextScoreLineDim</code> (§5)</td></tr>
+      <tr><td><code>spacebeneathtext</code></td><td>0 cm</td><td class="tag">override par ligne (§5)</td></tr>
+      <tr><td><code>abovelinestextraise</code></td><td>−0,1 cm</td><td>consommée — delta sur le gap <code>0,5 si</code> portée↔texte <code>al</code> (<code>altLineBaseline</code>/<code>altLineTextRect</code>)</td></tr>
+      <tr><td><code>abovelinestextheight</code></td><td>0,3 cm</td><td class="tag">sans équivalent — TeX réserve une hauteur fixe, JS mesure la hauteur réelle des glypes</td></tr>
+      <tr><td><code>translationheight</code></td><td>0,5 cm</td><td class="tag">sans équivalent — même raison (hauteur mesurée)</td></tr>
+      <tr><td><code>annotationseparation</code></td><td>0,05 cm</td><td class="tag">sans équivalent — JS utilise <code>textStyles.annotation.separation</code> (en em)</td></tr>
+      <tr><td><code>annotationraise</code></td><td>0 cm</td><td>consommée — <code>annotationTop()</code> quand une annotation accompagne une lettrine</td></tr>
+      <tr><td><code>commentaryseparation</code></td><td>0,05 cm</td><td class="tag">sans équivalent — pas de type « commentary »</td></tr>
+      <tr><td><code>commentaryraise</code></td><td>0,2 cm</td><td class="tag">sans équivalent — idem</td></tr>
+      <tr><td><code>afterinitialshift</code></td><td>0,2457 cm</td><td class="tag">sans équivalent — kern TeX de lettrine ; JS positionne le drop cap via <code>dropCapPlacement</code></td></tr>
+      <tr><td><code>beforeinitialshift</code></td><td>0,2457 cm</td><td class="tag">sans équivalent — idem</td></tr>
+      <tr><td><code>manualinitialwidth</code></td><td>0 cm</td><td>consommée — si &gt; 0, remplace la largeur mesurée de la lettrine dans <code>lineExtent</code></td></tr>
+      <tr><td><code>minimalspaceatlinebeginning</code></td><td>0,05 cm</td><td class="tag">sans équivalent — sert <code>\gre@calculate@bolshift</code>, absent en JS</td></tr>
+      <tr><td><code>initialraise</code></td><td>0 cm</td><td class="tag">sans équivalent — positionnement TeX de l'initiale</td></tr>
+    </table>
+
+    <h4>NABC et paramètres de paragraphe</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
+      <tr><td><code>nabcinterelementspace</code></td><td>0,06927 cm +</td><td>consommée — <code>NabcDimensions.interElementSpace</code> dans <code>Exsurge.Drawing.ts</code> (delta via <code>gregorioShiftDelta</code>)</td></tr>
+      <tr><td><code>nabclargerspace</code></td><td>0,10938 cm +</td><td>consommée — idem pour <code>largerSpace</code></td></tr>
+      <tr><td><code>parskip</code></td><td>0pt + 1pt</td><td class="tag">paramètre TeX, non scalable — non consommé</td></tr>
+      <tr><td><code>lineskip</code></td><td>1pt</td><td class="tag">idem</td></tr>
+      <tr><td><code>baselineskip</code></td><td>14,5pt</td><td class="tag">idem</td></tr>
+      <tr><td><code>lineskiplimit</code></td><td>0pt</td><td class="tag">idem</td></tr>
+    </table>
+
+    <div class="note warn-note">
+      <strong>Registre incomplet</strong> : <code>gsp-default.tex</code> v6.2.0
+      déclare <strong>164 distances</strong> ; le registre n'en connaît que
+      <strong>78</strong>. Les 86 manquantes (44 <code>bar@*</code>, 30 shifts
+      <code>punctuminclinatum*</code>, <code>bracket*shift</code>,
+      <code>maxbaroffset*@nobar/@eol</code>…) sont listées dans
+      <code>comparaison-commandes-et-plan.md</code> §11bis — ajoutables sans
+      liaison.
+    </div>
+
+    <!-- ============ 2. DIMENSIONS ============ -->
+    <h2 id="s2"><span class="num">2.</span>Dimensions et compteurs</h2>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.staffSize</code> (get/set)</td>
+        <td><code>\grechangestaffsize{n}</code></td>
+        <td>Taille de la portée en « dix-septièmes » : <code>17</code> = défaut. Le setter recalcule <code>glyphScaling</code>/<code>staffInterval</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.setStaffSize(n)</code></td>
+        <td>idem</td>
+        <td>Variante qui fixe le rapport explicitement.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.staffLineThickness</code> (get/set)</td>
+        <td><code>\grechangestafflinethickness{n}</code></td>
+        <td>Facteur sur <code>staffLineWeight</code> (défaut 1). <strong>Persistant</strong> à travers <code>setGlyphScaling</code>/<code>setStaffHeight</code> ; <code>neumeLineWeight</code>, <code>dividerLineWeight</code>, <code>episemaLineWeight</code> en dérivent.</td>
+      </tr>
+    </table>
+
+    <!-- ============ 3. VISIBILITÉ ============ -->
+    <h2 id="s3"><span class="num">3.</span>Visibilité</h2>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.staffLineVisibility</code> (<code>"visible"</code>/<code>"invisible"</code>/<code>"phantom"</code>)</td>
+        <td><code>\gresetlines{…}</code></td>
+        <td>Visibilité des lignes de portée. <code>"invisible"</code>/<code>"phantom"</code> : non dessinées mais <strong>layout inchangé</strong> (<code>staffLineCount = 0</code> déconseillé).</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.printNotes</code> (booléen)</td>
+        <td><code>\gresetnotes{…}</code></td>
+        <td>Têtes de notes. <code>false</code> = sémantique « phantom » : les notes gardent place et espacement.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.printSigns</code> (booléen)</td>
+        <td><code>\greprintsigns{…}</code></td>
+        <td>Signes : accidentals, épisèmes, moras, ictus, accents, choral signs, barres (toutes), parenthèses de barres, épisème de barre. Les éléments masqués gardent leur place.</td>
+      </tr>
+    </table>
+    <p>
+      Couvert par <code>printSigns</code> : markings des notes,
+      <code>DividerLineVisualizer</code> (toutes les barres), parenthèses et
+      épisème de barre. <strong>Non couvert</strong> (toujours dessinés) :
+      clefs, custodes, slurs, NABC, textes.
+    </p>
+
+    <!-- ============ 4. COULEURS ============ -->
+    <h2 id="s4"><span class="num">4.</span>Couleurs &amp; styles</h2>
+    <p>
+      <code>resolveColor</code> (<code>src/colors.ts</code>) traduit les noms
+      xcolor TeX en CSS (<code>red</code>→<code>#ff0000</code>,
+      <code>darkgray</code>→<code>#a9a9a9</code>, ~25 noms épinglés) ;
+      <code>#hex</code>, <code>rgb()</code>, <code>hsl()</code> et les noms CSS
+      inconnus passent tels quels. Les champs couleur de
+      <code>ChantContext</code> (<code>neumeLineColor</code>,
+      <code>staffLineColor</code>, <code>dividerLineColor</code>,
+      <code>negativeFillColor</code>, <code>textColor</code>,
+      <code>rubricColor</code>, <code>backgroundColor</code>) acceptent donc les
+      noms TeX à l'affectation directe.
+    </p>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr><td><code>ctxt.gregorio.lineColor</code></td><td><code>\gresetlinecolor{couleur}</code></td><td>Couleur des lignes de portée → <code>staffLineColor</code>.</td></tr>
+      <tr><td><code>ctxt.gregorio.color</code></td><td><code>\gregoriocolor{couleur}</code></td><td>Couleur des traits de neumes → <code>neumeLineColor</code>.</td></tr>
+      <tr><td><code>ctxt.gregorio.textColor</code></td><td>—</td><td>Couleur des textes (paroles, rubriques…) → <code>textColor</code>.</td></tr>
+      <tr>
+        <td><code>ctxt.gregorio.backgroundColor</code></td>
+        <td><code>\grebackgroundcolor{couleur}</code></td>
+        <td>Fond. <strong>Défaut <code>""</code> = SVG transparent</strong> ; si défini, un <code>&lt;rect&gt;</code> de fond couvre tout le <code>viewBox</code> dans les 3 modes de sortie. <code>negativeFillColor</code> (<code>#fff</code>) reste l'équivalent fonctionnel pour le masquage des contre-espaces.</td>
+      </tr>
+      <tr><td><code>ctxt.gregorio.elementStyles</code> (get)</td><td>—</td><td>Styles par élément <code>{ staffLines, neumes, dividers } → { color? }</code>.</td></tr>
+      <tr>
+        <td><code>ctxt.gregorio.changeStyle(élément, style)</code></td>
+        <td><code>\grechangestyle{élément}{code}</code></td>
+        <td>Style d'une famille : <code>"red"</code> ou <code>{ color: "…" }</code>. <strong>Priorité</strong> : elementStyles &gt; champ historique &gt; défaut. Seule <code>color</code> est comprise.</td>
+      </tr>
+      <tr><td><code>ctxt.gregorio.resetStyle(élément)</code></td><td>—</td><td>Retire le style d'une famille.</td></tr>
+    </table>
+
+    <!-- ============ 5. PAR LIGNE ============ -->
+    <h2 id="s5"><span class="num">5.</span>Par ligne</h2>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.changeNextScoreLineDim(n, nom, valeur, flag?)</code></td>
+        <td><code>\grechangenextscorelinedim{n}{nom}{valeur}{flag}</code></td>
+        <td>Distance <strong>pour la n-ième ligne du prochain score</strong> (<code>n</code> 1-based). <code>nom</code> ∈ <code>spaceabovelines</code> / <code>spacelinestext</code> / <code>spacebeneathtext</code> — les seules que TeX accepte. <code>valeur</code> = si ou longueur TeX ; <code>flag</code> ignoré. Consommé <strong>une seule fois</strong> par le prochain <code>layoutChantLines</code> ; un score avec <code>lineDims</code> ne réutilise pas les lignes précédentes.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.resetNextScoreLineDims()</code></td>
+        <td>—</td>
+        <td>Annule les dims en attente.</td>
+      </tr>
+    </table>
+    <p>
+      Correspondances : <code>spaceabovelines</code>→marge haute
+      (<code>minSpaceAboveStaff</code>), <code>spacelinestext</code>→espace
+      portée↔texte, <code>spacebeneathtext</code>→marge sous le contenu.
+    </p>
+
+    <!-- ============ 6. GLYPHES ============ -->
+    <h2 id="s6"><span class="num">6.</span>Glyphes <span class="tag">(partiel)</span></h2>
+    <table>
+      <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
+      <tr>
+        <td><code>ctxt.gregorio.changeGlyph(glyphe, remplacement)</code></td>
+        <td><code>\grechangeglyph{glyphe}{remplacement}</code> (approché)</td>
+        <td>Substitue un <code>GlyphCode</code> par un autre dans <strong>tous</strong> les rendus (notes, neumes, signes) via <code>GlyphVisualizer.setGlyph</code> — le code substitué est aussi celui que le layout lit. Appelle <code>ctxt.invalidateNotationLayout()</code>.</td>
+      </tr>
+      <tr><td><code>ctxt.gregorio.resetGlyph(glyphe)</code></td><td>—</td><td>Oublie une substitution.</td></tr>
+      <tr><td><code>ctxt.gregorio.glyphSubstitutions</code> (get)</td><td>—</td><td>Table de substitution courante <code>{ GlyphCode: GlyphCode }</code>.</td></tr>
+    </table>
+    <p>
+      <strong>Limites</strong> : TeX nomme une <em>fonte</em> + un
+      <em>codepoint</em> ; les glyphes exsurge sont des chemins SVG — le
+      remplacement est un autre <code>GlyphCode</code> (les formes
+      « cavum » sont des codes séparés, ex. <code>PunctumCavum</code>).
+      <code>defsymbol</code>/<code>gregoriofont</code> n'ont pas d'équivalent.
+    </p>
+
+    <!-- ============ 7. API EXSURGE ============ -->
+    <h2 id="s7"><span class="num">7.</span>API exsurge d'origine</h2>
+    <p>
+      Commandes et champs qui existaient avant l'alignement GregorioTeX —
+      pas de commande TeX directe, ou seulement une correspondance
+      approximative.
+    </p>
+
+    <h3 id="s7-contexte">Contexte et fonte</h3>
+    <table>
+      <tr><th>Champ / méthode</th><th>Description</th></tr>
+      <tr><td><code>ctxt.setFont(famille, taille, styles?, fontes?)</code></td><td>Fonte des textes et taille de base ; recalcule <code>glyphScaling</code>/<code>staffInterval</code>. Accepte un objet <code>font</code> factice pour les tests.</td></tr>
+      <tr><td><code>ctxt.setGlyphScaling(échelle)</code></td><td>Échelle globale des glyphes et de l'espacement.</td></tr>
+      <tr><td><code>ctxt.setStaffHeight(px)</code></td><td>Hauteur de la portée en px ; réapplique <code>staffLineThickness</code>.</td></tr>
+      <tr><td><code>ctxt.textStyles</code> / styles par <code>TextType</code></td><td>Taille, fonte, couleur de chaque type de texte. <code>setFont</code> les réinitialise sauf <code>textStyles.dropCap.size</code>.</td></tr>
+      <tr><td><code>ctxt.fontStyleDictionary</code></td><td>Styles spéciaux (ex. <code>specialCharProperties</code>).</td></tr>
+    </table>
+
+    <h3 id="s7-espacement">Espacement et mise en page (champs non liés)</h3>
+    <table>
+      <tr><th>Champ</th><th>Défaut</th><th>Description</th></tr>
+      <tr><td><code>ctxt.intraNeumeSpacing</code></td><td><code>staffInterval / 2</code></td><td>Unité de base des micro-espacements (repli <code>neumeSpaceMultipliers</code>, <code>accidentalSpaceMultiplier</code>…)</td></tr>
+      <tr><td><code>ctxt.neumeSpaceMultipliers</code></td><td><code>{"/0":0.5,"/!":1,"/":1,"//":2," ":2}</code></td><td>Multiplicateurs de repli pour les codes espace — <strong>actifs seulement si la table est customisée</strong> (sinon distances nommées, §1.4)</td></tr>
+      <tr><td><code>ctxt.interSyllabicMultiplier</code></td><td>2,5</td><td><strong>Lié</strong> à <code>intersyllablespacenotes</code></td></tr>
+      <tr><td><code>ctxt.interVerbalMultiplier</code></td><td>1</td><td><strong>Lié</strong> à <code>interwordspacenotes</code></td></tr>
+      <tr><td><code>ctxt.accidentalSpaceMultiplier</code></td><td>2</td><td><strong>Lié</strong> à <code>alterationspace</code></td></tr>
+      <tr><td><code>ctxt.minSpaceAboveStaff</code></td><td>2 si</td><td>Marge au-dessus de la portée (aussi cible de <code>spaceabovelines</code> par ligne)</td></tr>
+      <tr><td><code>ctxt.minSpaceBelowStaff</code></td><td>1 si</td><td>Marge sous la portée</td></tr>
+      <tr><td><code>ctxt.spaceBetweenSystems</code></td><td>1,5 si</td><td><strong>Lié</strong> à <code>spaceabovelines</code></td></tr>
+      <tr><td><code>ctxt.maxExtraSpaceInStaffIntervals</code></td><td>0,5 si</td><td>Espace max condensable</td></tr>
+      <tr><td><code>ctxt.condensingTolerance</code></td><td>0,3</td><td>Tolérance de condensation des espaces</td></tr>
+      <tr><td><code>ctxt.hyphenWidth</code> / <code>ctxt.minLyricWordSpacing</code></td><td>—</td><td>Largeur de trait d'union et espacement minimal des mots</td></tr>
+      <tr><td><code>ctxt.finalHyphenDemerits</code></td><td>0</td><td>Démérites pour couper dans un mot en dernière ligne (<code>5000</code> = Gregorio)</td></tr>
+      <tr><td><code>ctxt.lineBreaking</code></td><td><code>"greedy"</code></td><td><code>"optimal"</code> = coupure par démerites (comme TeX/<code>LineBreaker</code>)</td></tr>
+    </table>
+
+    <h3 id="s7-couleurs">Couleurs et styles (champs historiques)</h3>
+    <table>
+      <tr><th>Champ</th><th>Défaut</th><th>Description</th></tr>
+      <tr><td><code>ctxt.neumeLineColor</code></td><td><code>"#000"</code></td><td>Traits de neumes — sous <code>elementStyles.neumes</code></td></tr>
+      <tr><td><code>ctxt.staffLineColor</code></td><td><code>"#000"</code></td><td>Lignes de portée — sous <code>elementStyles.staffLines</code></td></tr>
+      <tr><td><code>ctxt.dividerLineColor</code></td><td><code>"#000"</code></td><td>Barres — sous <code>elementStyles.dividers</code></td></tr>
+      <tr><td><code>ctxt.negativeFillColor</code></td><td><code>"#fff"</code></td><td>Remplissage des contre-espaces de glyphes (masquage)</td></tr>
+      <tr><td><code>ctxt.textColor</code></td><td><code>"#000"</code></td><td>Textes</td></tr>
+      <tr><td><code>ctxt.rubricColor</code></td><td><code>"#d00"</code></td><td>Rubriques (<code>#d00</code> conservé vs <code>#e5352c</code> TeX en attente)</td></tr>
+      <tr><td><code>ctxt.backgroundColor</code></td><td><code>""</code></td><td>Fond SVG — voir §4</td></tr>
+    </table>
+
+    <h3 id="s7-portee">Portée, lignes et NABC</h3>
+    <table>
+      <tr><th>Champ / méthode</th><th>Description</th></tr>
+      <tr><td><code>ctxt.staffLineCount</code></td><td>Nombre de lignes de portée (défaut 4) — <strong>ne pas</strong> mettre 0 pour masquer : utiliser <code>staffLineVisibility</code></td></tr>
+      <tr><td><code>ctxt.nabcFonts</code></td><td>Fonts NABC — <code>nabcFonts[0]</code> au-dessus, <code>[1]</code> en dessous</td></tr>
+      <tr><td><code>ctxt.nabcSize</code>, <code>ctxt.nabcAlignment</code>, <code>ctxt.nabcVisibility</code></td><td>Taille, alignement (<code>"full"</code>/<code>"neume"</code>), visibilité par voix — équivalents <code>\gresetnabcfont</code>, <code>\gresetnabcalignment</code>, <code>\gresetnabc</code></td></tr>
+      <tr><td><code>ctxt.drawGuides</code></td><td>Guides de debug</td></tr>
+      <tr><td><code>ctxt.drawDebuggingBounds</code></td><td>Boîtes de debug</td></tr>
+      <tr><td><code>ctxt.minLedgerSeparation</code></td><td>Séparation minimale des lignes supplémentaires (×<code>staffInterval</code>)</td></tr>
+      <tr><td><code>ctxt.custosLedgerLineOverhang</code></td><td><strong>Lié</strong> à <code>additionalcustoslineswidth</code></td></tr>
+      <tr><td><code>ctxt.ledgerLineOverhang</code></td><td><strong>Lié</strong> à <code>additionallineswidth</code></td></tr>
+    </table>
+
+    <h3 id="s7-score">Score et rendu</h3>
+    <table>
+      <tr><th>Méthode</th><th>Description</th></tr>
+      <tr><td><code>score.performLayout(ctxt)</code></td><td>Calcule glyphes, hauteurs, <code>trailingSpace</code></td></tr>
+      <tr><td><code>score.performLayoutAsync(ctxt, cb)</code></td><td>Version asynchrone (UI thread)</td></tr>
+      <tr><td><code>score.layoutChantLines(ctxt, largeur)</code></td><td>Découpe en <code>ChantLine</code> (consomme <code>pendingScoreLineDims</code> et <code>lineDims</code>)</td></tr>
+      <tr><td><code>score.createSvg(ctxt)</code> / <code>createSvgNode</code> / <code>createSvgTree</code></td><td>SVG chaîne / nœud DOM / arbre — avec <code>&lt;rect&gt;</code> de fond si <code>backgroundColor</code> défini</td></tr>
+      <tr><td><code>score.createDrawable(ctxt)</code></td><td>Fragment HTML pour insertion DOM</td></tr>
+      <tr><td><code>ctxt.invalidateNotationLayout()</code></td><td>Force le recalcul du layout des notations (appelé par <code>changeGlyph</code>, <code>changeDim</code>, <code>staffSize</code>…)</td></tr>
+      <tr><td><code>Gabc.applyHeader(score, ctxt, new GabcHeader(src), opts)</code></td><td>Applique l'en-tête gabc : <code>annotation</code>, <code>mode</code>, <code>staff-lines</code>, <code>language</code>, <code>legacy</code> (<code>initial-style</code>, <code>centering-scheme</code>)</td></tr>
+      <tr><td><code>score.titles.setTitle/setSupertitle/setSubtitle/setTextLeft/setTextRight</code></td><td>Titres et textes de la page</td></tr>
+    </table>
+
+    <!-- ============ 8. SANS ÉQUIVALENT ============ -->
+    <h2 id="s8"><span class="num">8.</span>Commandes GregorioTeX connues mais <strong>sans équivalent</strong></h2>
+    <ul>
+      <li><code>defsymbol</code>, <code>gregoriofont</code> — fontes de glyphes/symboles définissables.</li>
+      <li><code>\greprintsigns</code> complet — clefs, custodes, slurs, NABC et textes restent toujours dessinés.</li>
+      <li>Variantes no-break des codes espace (<code>/0!</code>, <code>//!</code>…) — le parseur gabc n'expose pas les préfixes <code>!</code> de <code>gregorio_space</code>.</li>
+      <li>Les 86 distances de <code>gsp-default.tex</code> absentes du registre (§1.4) — ajoutables sans liaison.</li>
+      <li><code>\gresetbarspacing{new|old}</code> — les deux algorithmes de barres TeX (<code>bar@*</code> vs <code>bar@*standalone*</code> + <code>maxbaroffset*</code>) ne sont pas couverts.</li>
+      <li><code>\definecolor</code> / <code>\color{nom}</code> — couleurs custom non résolues.</li>
+    </ul>
+
+    <hr>
+    <p class="tag">
+      Sources : <code>docs/commandes.md</code>, <code>src/Exsurge.Distances.ts</code>,
+      <code>src/Exsurge.Drawing.ts</code>, <code>src/texLengths.ts</code>,
+      <code>avancement.md</code>.
+    </p>
+  </main>
+</div>
+
+<script>
+  // surligne la section visible dans le volet latéral
+  (function() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var byId = {};
+    links.forEach(function(a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id) byId[id] = a;
+    });
+    var sections = Object.keys(byId).map(function(id) { return document.getElementById(id); }).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !sections.length) return;
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          links.forEach(function(a) { a.classList.remove('active'); });
+          var a = byId[e.target.id];
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-10% 0px -75% 0px' });
+    sections.forEach(function(s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>

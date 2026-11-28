@@ -1,13 +1,189 @@
 <!doctype html>
 
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>exsurge</title>
-  <meta http-equiv="refresh" content="0; url=chant.html">
-</head>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>TexSurge-ts — chant grégorien en notation carrée</title>
+  <meta name="description" content="TexSurge-ts : bibliothèque JavaScript/TypeScript de rendu de chant grégorien, alignée sur GregorioTeX">
+  <style>
+    :root {
+      --bg: #0f1420; --panel: #171e2e; --panel-2: #1e2740;
+      --border: #2a3454; --text: #e6eaf5; --muted: #8b96b8;
+      --accent: #6ea8fe; --accent-2: #7ee0c2; --warn: #f0b860;
+      --radius: 10px;
+      --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font-ui); background: var(--bg); color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
 
+    nav {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+    }
+    nav img { height: 26px; }
+    nav .brand { font-weight: 700; font-size: 1.05rem; }
+    nav .spacer { flex: 1; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      padding: 6px 12px; border-radius: 6px;
+    }
+    nav a:hover, nav a.active { color: var(--text); background: var(--panel-2); }
+
+    .hero { text-align: center; padding: 20px 0 10px; }
+    .hero-logo {
+      height: 160px; width: 160px; margin-bottom: 18px;
+      filter: drop-shadow(0 6px 24px rgba(110,168,254,.25));
+    }
+    .hero h1 { font-size: 2.2rem; margin: 0 0 10px; }
+    .hero h1 .sub { display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); margin-top: 4px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 22px; line-height: 1.6; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.8rem;
+      border: 1px solid var(--warn); color: var(--warn);
+      border-radius: 999px; padding: 5px 14px; margin-bottom: 26px;
+      background: rgba(240,184,96,.08);
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 40px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+    .card code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); }
+
+    h2 { font-size: 1.15rem; margin: 34px 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .04em; }
+    td code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); }
+    .st { font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+    .st.ok { color: var(--accent-2); }
+    .st.part { color: var(--warn); }
+    .st.todo { color: var(--muted); }
+
+    .progress-wrap { margin: 18px 0 6px; }
+    .progress-label {
+      display: flex; justify-content: space-between; font-size: 0.8rem;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .progress-label b { color: var(--accent-2); font-family: var(--font-mono); }
+    .progress {
+      height: 10px; border-radius: 999px; background: var(--panel-2);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .progress > div {
+      height: 100%; width: 72%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      padding: 11px 22px; border-radius: 8px;
+    }
+    .btn.primary { background: var(--accent); color: #0b1020; }
+    .btn.ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn.ghost:hover { border-color: var(--accent); }
+
+    footer { margin-top: 50px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+  </style>
+</head>
 <body>
-  <p><a href="chant.html">exsurge Live Example</a> · <a href="https://github.com/bbloomf/exsurge/">exsurge on GitHub</a></p>
+<div class="wrap">
+
+  <nav>
+    <img src="logo.svg" alt="logo TexSurge">
+    <span class="brand">TexSurge-ts</span>
+    <span class="spacer"></span>
+    <a href="index.html" class="active">Accueil</a>
+    <a href="doc.html">Documentation</a>
+    <a href="test.html">Banc d'essai</a>
+  </nav>
+
+  <div class="hero">
+    <img class="hero-logo" src="logo.svg" alt="neume TexSurge">
+    <h1>TexSurge-ts<span class="sub">chant grégorien en notation carrée — JS/TypeScript</span></h1>
+    <p>
+      <strong>TexSurge</strong> est la contraction de <strong>GregorioTeX</strong> et
+      <strong>exsurge</strong> — le TeX et l'existant JS réunis dans une seule
+      bibliothèque. Ce projet, <strong>TexSurge-ts</strong>, est le fork TypeScript
+      d'<strong>exsurge</strong> (bbloomf/exsurge) : rendu du <strong>chant grégorien
+      en notation carrée</strong> (neumes, clefs, custodes, paroles, traductions),
+      avec une API d'alignement sur GregorioTeX — distances nommées, commandes
+      <code>\grechange…</code>, couleurs, visibilité et glyphes.
+    </p>
+    <span class="badge">Bêta — alignement GregorioTeX en cours</span>
+    <div class="links">
+      <a class="btn primary" href="test.html">Ouvrir le banc d'essai</a>
+      <a class="btn ghost" href="doc.html">Lire la documentation</a>
+      <a class="btn ghost" href="https://github.com/bbloomf/exsurge/">GitHub</a>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Rendu</h3>
+      <p>Code <strong>gabc</strong> → SVG (ou canvas) : portées, neumes, épisses, moras,
+      ictus, lyriques, traductions, NABC, pagination.</p>
+    </div>
+    <div class="card">
+      <h3>API GregorioTeX</h3>
+      <p><code>ctxt.gregorio</code> expose ~70 distances nommées, l'échelle de portée,
+      les couleurs, la visibilité et les substitutions de glyphes.</p>
+    </div>
+    <div class="card">
+      <h3>Banc d'essai</h3>
+      <p>Chaque commande est testable en direct, une par une, avec aperçu SVG
+      immédiat et journal des résultats.</p>
+    </div>
+  </div>
+
+  <h2>État d'avancement</h2>
+  <p style="color:var(--muted);font-size:.88rem">
+    Alignement sur GregorioTeX (suivi détaillé dans <code>avancement.md</code>).
+    Statut global : <strong>Bêta</strong> — P0–P10 livrés et vérifiés par
+    ~2000 tests ; P4 et P9 restent partiels, P11 (distances dormantes) en cours
+    (14 distances consommées sur ~50).
+  </p>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Alignement GregorioTeX (estimation)</span>
+      <b>≈ 72 %</b>
+    </div>
+    <div class="progress"><div></div></div>
+  </div>
+  <table>
+    <tr><th>Phase</th><th>Contenu</th><th>Statut</th></tr>
+    <tr><td>P0</td><td>Table numérique TeX ↔ JS des distances</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P1</td><td>Registre <code>DistanceStore</code> + <code>GREGORIO_SPACES</code></td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P2</td><td>API <code>ctxt.gregorio</code> (changeDim, staffSize, couleurs…)</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P3</td><td>Unités d'entrée : longueurs TeX, px, intervalles de portée</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P4</td><td>Distances nommées liées au layout (12 liées ; P4c codes espace implémenté via <code>NeumeSpace</code> ; reste shifts de signes, <code>episemaTuningShifts</code>, distances de barres)</td><td class="st part">🟡 partiel</td></tr>
+    <tr><td>P5</td><td>Échelle et épaisseur (<code>staffSize</code>, <code>staffLineThickness</code>)</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P6</td><td>Visibilité (<code>staffLineVisibility</code>, <code>printNotes</code>, <code>printSigns</code>)</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P7</td><td>Couleurs (<code>resolveColor</code>, <code>elementStyles</code>, fond SVG)</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P8</td><td>Distances par ligne de portée (<code>changeNextScoreLineDim</code>)</td><td class="st ok">✅ fait</td></tr>
+    <tr><td>P9</td><td>Glyphes (<code>changeGlyph</code> ; <code>defsymbol</code>/<code>gregoriofont</code> sans équivalent)</td><td class="st part">🟡 partiel</td></tr>
+    <tr><td>P10</td><td>Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st part">🟡 partiel</td></tr>
+    <tr><td>P11</td><td>Distances dormantes : consommer les ~50 distances du registre pas encore lues par le layout (14 faites : shifts de slur, choral signs, accolades, épisémas tunés, lignes/textes, NABC)</td><td class="st part">🟡 partiel</td></tr>
+  </table>
+
+  <footer>
+    TexSurge-ts — fork de <a href="https://github.com/bbloomf/exsurge/" style="color:var(--accent)">bbloomf/exsurge</a>
+    (exsurge-ts est le nom de la bibliothèque d'origine)
+    · licence MIT / OFL-1.1
+  </footer>
+</div>
 </body>
 </html>

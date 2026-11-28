@@ -657,11 +657,13 @@ export class Neume extends ChantNotationElement {
 
       for (j = 0; j < note.episemata.length; j++) {
         note.episemata[j].performLayout(ctxt);
+        note.episemata[j].printGroup = "sign";
         this.addVisualizer(note.episemata[j]);
       }
 
       for (j = 0; j < note.morae.length; j++) {
         note.morae[j].performLayout(ctxt);
+        note.morae[j].printGroup = "sign";
         this.addVisualizer(note.morae[j]);
         rightBracketX = Math.max(rightBracketX, note.morae[j].bounds.right());
       }
@@ -669,23 +671,29 @@ export class Neume extends ChantNotationElement {
       // if the note has an ictus, then add it here
       if (note.ictus) {
         note.ictus.performLayout(ctxt);
+        note.ictus.printGroup = "sign";
         this.addVisualizer(note.ictus);
       }
 
       if (note.accent) {
         note.accent.performLayout(ctxt);
+        note.accent.printGroup = "sign";
         this.addVisualizer(note.accent);
       }
 
       if (note.choralSign) {
         note.choralSign.performLayout(ctxt);
+        note.choralSign.printGroup = "sign";
         this.addVisualizer(note.choralSign);
       }
 
       // (which is drawn only when there's a NABC font to draw it with)
       if (note.choralNabc) {
         note.choralNabc.performLayout(ctxt);
-        if (note.choralNabc.neumes) this.addVisualizer(note.choralNabc);
+        if (note.choralNabc.neumes) {
+          note.choralNabc.printGroup = "sign";
+          this.addVisualizer(note.choralNabc);
+        }
       }
 
       // braces are handled by the chant line, so we don't mess with them here

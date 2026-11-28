@@ -373,6 +373,16 @@ export declare class ChantScore {
     mappings: ChantMapping[];
     lines: ChantLine[];
     /**
+     * per-line distances in staff intervals for this score's lines, consumed
+     * from ChantContext.pendingScoreLineDims by the first layout
+     * (\grechangenextscorelinedim); line numbers are 1-based
+     */
+    lineDims?: {
+        [line: number]: {
+            [name: string]: number;
+        };
+    };
+    /**
      * Every element of the score, in order (the notes of each neume, plus the
      * other notations such as dividers and clefs).  Set by updateNotations().
      */
@@ -622,6 +632,10 @@ export declare class ChantScore {
     getSvgProps(ctxt: ChantContext, zoom?: number | boolean): {
         [attribute: string]: string | number | undefined;
     };
+    /** the rect that paints ctxt.backgroundColor behind the whole score, if any */
+    private backgroundRectProps;
+    private backgroundRectNode;
+    private backgroundRectTree;
     createSvgNode(ctxt: ChantContext): SvgElementWithSource;
     createSvgTree(ctxt: ChantContext, zoom?: number | boolean): SvgTreeNode;
     /** the defs of an svg string: the glyphs used, and the styles */

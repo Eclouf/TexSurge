@@ -653,8 +653,11 @@ describe("Gregorio bars, line breaks and spacing codes", function() {
   const space = (notation: Exsurge.ChantNotationElement) => {
     const ctxt = new Exsurge.ChantContext();
     const trailingSpace = notation.trailingSpace;
-    return (typeof trailingSpace === "function" ? trailingSpace(ctxt) : trailingSpace) / ctxt.intraNeumeSpacing;
+    // the neume spaces take GregorioTeX's named distances in staff intervals
+    // (P4c), so the space is read back in staff intervals
+    return (typeof trailingSpace === "function" ? trailingSpace(ctxt) : trailingSpace) / ctxt.staffInterval;
   };
+  const si = (name: string) => new Exsurge.ChantContext().gregorio.distance(name)!;
 
   it("reads the bars, high and dotted, and their vertical episemata", function() {
     const dividers = parseNotations("(c4) a(f) (^) (^0) (`0) (,0) (:?) (:'_) (::') (;3')").filter(
@@ -729,18 +732,26 @@ describe("Gregorio bars, line breaks and spacing codes", function() {
   it("reads /0, /!, /[n] and ! before a space, and which of them the line can break at", function() {
     const notations = parseNotations("(c4) a(f/0g) b(f/!g) c(f/[2]g) d(f/[-1]g) e(f! g) f(f g) g(f///g)");
     const firsts = notations.filter((_, index) => index % 2 === 0);
-    assert.deepStrictEqual(
-      firsts.map((notation) => [space(notation), !!notation.keepWithNext, !!notation.allowLineBreakBeforeNext]),
-      [
-        [0.5, true, false],
-        [1, true, false],
-        [2, true, true],
-        [-1, true, false],
-        [2, true, false],
-        [2, true, true],
-        [3, true, true]
-      ]
-    );
+    const actual = firsts.map((notation) => [
+      space(notation),
+      !!notation.keepWithNext,
+      !!notation.allowLineBreakBeforeNext
+    ]);
+    const expected = [
+      [si("halfspace"), true, false],
+      [si("interglyphspace"), true, false],
+      [2 * si("interelementspace"), true, true],
+      [-si("interelementspace"), true, false],
+      [si("glyphspace"), true, false],
+      [si("glyphspace"), true, true],
+      [si("largerspace") + si("interelementspace"), true, true]
+    ];
+    assert.equal(actual.length, expected.length);
+    actual.forEach(([value, keep, brk], i) => {
+      assert(Math.abs((value as number) - (expected[i][0] as number)) < 1e-9, `${value} should be ${expected[i][0]}`);
+      assert.equal(keep, expected[i][1]);
+      assert.equal(brk, expected[i][2]);
+    });
   });
 
   it("keeps a space the line can't break at at the end of the notes, but not one it can", function() {

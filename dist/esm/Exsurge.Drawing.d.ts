@@ -7,6 +7,7 @@ import type { LineBreaking } from "./Exsurge.Chant.LineBreaking.js";
 import type { BracePoint, LedgerLineStart, SlurStart } from "./Exsurge.Chant.Markings.js";
 import type { Neume } from "./Exsurge.Chant.Neumes.js";
 import { type NabcFont, type NabcItem, type NabcLayout } from "./Exsurge.Nabc.js";
+import { DistanceStore, GregorioControls } from "./Exsurge.Distances.js";
 import type { Titles } from "./Exsurge.Titles.js";
 /** the css properties of text that choose which face of a font it is in */
 export interface FontStyleProperties {
@@ -445,6 +446,9 @@ export type MakeDef = (() => void) & {
     makeSvgTree(): SvgTreeNode;
     glyphCode: GlyphCode;
 };
+export type ElementStyle = {
+    color?: string;
+};
 export declare class ChantContext {
     /** the fonts to measure text in, with TextMeasuringStrategy.OpenTypeJS */
     fontDictionary?: FontDictionary;
@@ -467,9 +471,13 @@ export declare class ChantContext {
      */
     textStyles: TextTypeStyles;
     /** The color setFont() gives every text type; defaults to "#000" */
-    textColor: string;
+    get textColor(): string;
+    set textColor(value: string);
+    private _textColor;
     baseTextStyle: CssProperties;
-    rubricColor: string;
+    get rubricColor(): string;
+    set rubricColor(value: string);
+    private _rubricColor;
     specialCharProperties: CssProperties;
     specialCharText: (char: string) => string;
     textBeforeSpecialChar: string;
@@ -579,7 +587,62 @@ export declare class ChantContext {
     ledgerLineHeuristic: boolean;
     minSpaceAboveStaff: number;
     minSpaceBelowStaff: number;
-    spaceBetweenSystems: number;
+    /**
+     * the gap between two systems, in staff intervals; bound to GregorioTeX's
+     * spaceabovelines
+     */
+    get spaceBetweenSystems(): number;
+    set spaceBetweenSystems(value: number | string);
+    /**
+     * the separation of the two bars of a divisio finalis (gabc ::), in
+     * multiples of intraNeumeSpacing; bound to GregorioTeX's
+     * divisiofinalissep
+     */
+    get divisioFinalisSeparation(): number;
+    set divisioFinalisSeparation(value: number | string);
+    /**
+     * how far a ledger line goes beyond a note on each side, in staff
+     * intervals; bound to GregorioTeX's additionallineswidth
+     */
+    get ledgerLineOverhang(): number;
+    set ledgerLineOverhang(value: number | string);
+    /**
+     * the same beyond a custos; bound to GregorioTeX's
+     * additionalcustoslineswidth
+     */
+    get custosLedgerLineOverhang(): number;
+    set custosLedgerLineOverhang(value: number | string);
+    /**
+     * the space after the clef at the start of a line, in staff intervals;
+     * bound to GregorioTeX's spaceafterlineclef.  (exsurge's default is the
+     * intersyllabic space, 1.25 staff intervals, where TeX's is larger)
+     */
+    get spaceAfterLineClef(): number;
+    set spaceAfterLineClef(value: number | string);
+    /**
+     * the space around a change of clef in a line, in staff intervals; bound
+     * to GregorioTeX's clefchangespace
+     */
+    get clefChangeSpace(): number;
+    set clefChangeSpace(value: number | string);
+    /**
+     * the space before a custos at the end of a line, in staff intervals;
+     * bound to GregorioTeX's spacebeforeeolcustos
+     */
+    get spaceBeforeEolCustos(): number;
+    set spaceBeforeEolCustos(value: number | string);
+    /**
+     * the space before a custos in the middle of a line, in staff intervals;
+     * bound to GregorioTeX's spacebeforeinlinecustos
+     */
+    get spaceBeforeInlineCustos(): number;
+    set spaceBeforeInlineCustos(value: number | string);
+    /**
+     * the space between a note and a bar, in staff intervals; bound to
+     * GregorioTeX's notebarspace
+     */
+    get noteBarSpace(): number;
+    set noteBarSpace(value: number | string);
     minNotesLastLine: number;
     minSyllablesLastLine: number;
     glyphPunctumWidth: number;
@@ -594,6 +657,12 @@ export declare class ChantContext {
     glyphMultiplier: number;
     glyphScaling: number;
     staffInterval: number;
+    /**
+     * factor on the staff line weight, as GregorioTeX's
+     * \grechangestafflinethickness: 1 is the default weight for the staff
+     * size, and it stays in effect across setGlyphScaling()/setStaffHeight()
+     */
+    staffLineThickness: number;
     staffLineWeight: number;
     neumeLineWeight: number;
     dividerLineWeight: number;
@@ -625,10 +694,61 @@ export declare class ChantContext {
         above?: LedgerLineStart;
         below?: LedgerLineStart;
     };
-    neumeLineColor: string;
-    staffLineColor: string;
-    dividerLineColor: string;
-    negativeFillColor: string;
+    /**
+     * styles applied to one family of elements, as GregorioTeX's
+     * \grechangestyle{élément}{…} does: a style set here takes precedence over
+     * the historical fields (staffLineColor, neumeLineColor, dividerLineColor)
+     * for that family.  Recognized families: "staffLines", "neumes",
+     * "dividers".
+     */
+    elementStyles: {
+        [element: string]: ElementStyle;
+    };
+    /**
+     * per-line distances set for the next score laid out, as GregorioTeX's
+     * \grechangenextscorelinedim{n}{nom}{valeur}{flag} does: line numbers are
+     * 1-based, names are "spaceabovelines", "spacelinestext" or
+     * "spacebeneathtext", values are in staff intervals.  Consumed (and
+     * cleared) by the next ChantScore.layoutChantLines().
+     */
+    pendingScoreLineDims?: {
+        [line: number]: {
+            [name: string]: number;
+        };
+    };
+    /**
+     * glyph substitutions, as GregorioTeX's \grechangeglyph does: a glyph code
+     * mapped to the glyph code drawn in its place.  Applied in
+     * GlyphVisualizer.setGlyph(), so it also affects the glyph code that
+     * glyph-code-driven layout reads (inclinatum turns, stropha handling).
+     */
+    glyphSubstitutions: {
+        [glyphCode: string]: GlyphCode;
+    };
+    /** the color of the neume lines and signs (GregorioTeX's \gregoriocolor) */
+    get neumeLineColor(): string;
+    set neumeLineColor(value: string);
+    private _neumeLineColor;
+    /** the color of the staff lines (GregorioTeX's \gresetlinecolor) */
+    get staffLineColor(): string;
+    set staffLineColor(value: string);
+    private _staffLineColor;
+    /** the color of the bar lines */
+    get dividerLineColor(): string;
+    set dividerLineColor(value: string);
+    private _dividerLineColor;
+    /** the color that fills the counter (negative) forms of glyphs */
+    get negativeFillColor(): string;
+    set negativeFillColor(value: string);
+    private _negativeFillColor;
+    /**
+     * the background color of the score (GregorioTeX's \grebackgroundcolor);
+     * empty means none, and the svg stays transparent — the default, since a
+     * score meant to be embedded should not paint a background unless asked
+     */
+    get backgroundColor(): string;
+    set backgroundColor(value: string);
+    private _backgroundColor;
     /**
      * whether the clef at the start of each line is drawn, as with Gregorio's
      * \gresetclef: "invisible" leaves it out, and "phantom" leaves its space
@@ -636,6 +756,22 @@ export declare class ChantContext {
      * "visible".
      */
     clefVisibility: ClefVisibility;
+    /**
+     * whether the staff lines are drawn (GregorioTeX's \gresetlines): the
+     * layout is the same either way.  Defaults to "visible"; "invisible" and
+     * "phantom" both leave the lines out.
+     */
+    staffLineVisibility: ClefVisibility;
+    /**
+     * whether note heads are drawn (GregorioTeX's \gresetnotes): they keep
+     * their room either way.  Defaults to true.
+     */
+    printNotes: boolean;
+    /**
+     * whether signs are drawn (GregorioTeX's \greprintsigns): accidentals,
+     * episemata, bars, dividers and the like.  Defaults to true.
+     */
+    printSigns: boolean;
     /**
      * how Gabc.applyHeader() writes the number of the mode header (1 to 8), as
      * with Gregorio's \gresetmodenumbersystem: "roman-majuscule" (VIII), the
@@ -747,9 +883,36 @@ export declare class ChantContext {
      */
     fontLoadTimeout: number;
     scaleDefs: boolean;
-    interSyllabicMultiplier: number;
-    accidentalSpaceMultiplier: number;
-    interVerbalMultiplier: number;
+    /**
+     * GregorioTeX's named distances (tex/gregoriotex-gsp-default.tex), in
+     * staff intervals, with the \grechange… controls as gregorio below.
+     */
+    distances: DistanceStore;
+    private gregorioControls?;
+    /**
+     * GregorioTeX's \grechange… controls for the named distances: changeDim,
+     * createDim, scaleDim, changeCount, loadSpaceConf and staffSize, as in
+     * tex/gregoriotex-spaces.tex (see Exsurge.Distances.ts)
+     */
+    get gregorio(): GregorioControls;
+    /**
+     * minimum space between puncta of different syllables, in multiples of
+     * intraNeumeSpacing; bound to GregorioTeX's intersyllablespacenotes
+     */
+    get interSyllabicMultiplier(): number;
+    set interSyllabicMultiplier(value: number | string);
+    /**
+     * space between an accidental and the following note, in multiples of
+     * intraNeumeSpacing; bound to GregorioTeX's alterationspace
+     */
+    get accidentalSpaceMultiplier(): number;
+    set accidentalSpaceMultiplier(value: number | string);
+    /**
+     * space added between puncta of different words, in multiples of
+     * intraNeumeSpacing; bound to GregorioTeX's interwordspacenotes
+     */
+    get interVerbalMultiplier(): number;
+    set interVerbalMultiplier(value: number | string);
     /**
      * the width of each space between neumes that the gabc gives, in multiples
      * of this.intraNeumeSpacing.  /[n] is n times "/", and three or more
@@ -919,6 +1082,15 @@ export declare class ChantContext {
     updateHyphenWidth(): void;
     setStaffHeight(staffHeight: number, glyphMultiplier?: number): void;
     setGlyphScaling(glyphScaling: number, glyphMultiplier?: number): void;
+    /**
+     * marks the notations of the score being laid out (ctxt.notations), and
+     * their score, as needing layout again, for a change to the context that
+     * their layout depends on — the staff size, a named distance, a glyph
+     * substitution — that doesn't go through the score itself.  Without it,
+     * performLayout() would keep the bounds the notations were laid out with
+     * while they are drawn at the new scale.
+     */
+    invalidateNotationLayout(): void;
     calculateHeightFromStaffPosition(staffPosition: number): number;
     insertFontsInDoc(): void;
     findNextNeume(): Neume | null;
@@ -941,6 +1113,12 @@ export declare class ChantLayoutElement {
     highlighted: boolean;
     /** leaves the element out of the bounds of the notation it's added to */
     ignoreBounds?: boolean;
+    /**
+     * which kind of element it is for ChantContext.printNotes/printSigns:
+     * "note" for note heads, "sign" for accidentals, episemata, bars and the
+     * like; unset elements are always drawn
+     */
+    printGroup?: "note" | "sign";
     constructor();
     draw(ctxt: ChantContext, ...args: any[]): void;
     createSvgNode(ctxt: ChantContext, ...args: any[]): SvgElementWithSource | SvgElementWithSource[];

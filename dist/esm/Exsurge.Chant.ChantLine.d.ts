@@ -101,6 +101,16 @@ export declare class ChantLine extends ChantLayoutElement {
      * takes all of, or undefined to fill the line greedily
      */
     plannedEnd?: number;
+    /**
+     * per-line distances in staff intervals, set from
+     * ChantScore.lineDims (\grechangenextscorelinedim): spaceAboveLines
+     * replaces minSpaceAboveStaff, spaceLinesText the gap between the staff
+     * and the text below it, spaceBeneathText adds a margin beneath the
+     * line's content (staff and text)
+     */
+    spaceAboveLines?: number;
+    spaceLinesText?: number;
+    spaceBeneathText?: number;
     notationBounds: Rect | null;
     staffLeft: number;
     staffRight: number;

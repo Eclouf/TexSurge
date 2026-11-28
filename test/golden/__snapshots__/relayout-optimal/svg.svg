@@ -104,7 +104,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement TextOnly" transform="translate(85.1107125,0)" >
+<g class="ChantNotationElement TextOnly" transform="translate(85.1217036986237,0)" >
 <text source-index="17" x="-4.716" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
 <tspan source-index="0" style="" >*</tspan>
 </text>
@@ -113,7 +113,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(105.88402500000002,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(105.90600739724742,0)" >
 <text source-index="21" x="-10.497399999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >na</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -127,7 +127,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(132.446525,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(132.4685073972474,0)" >
 <text source-index="28" x="-6.9262" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >tus</tspan>
 </text>
@@ -136,7 +136,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Tristropha" transform="translate(150.21153750000002,0)" >
+<g class="ChantNotationElement Tristropha" transform="translate(150.24451109587113,0)" >
 <text source-index="35" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >est</tspan>
 </text>
@@ -149,7 +149,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(186.72655000000003,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(186.77051479449483,0)" >
 <text source-index="44" x="-8.178999999999998" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >no</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -163,7 +163,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(202.35155000000003,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(202.2856028082578,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine" >
 </rect>
@@ -173,7 +173,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(222.66405000000003,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(222.5981028082578,0)" >
 <text source-index="53" x="-9.259" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >bis,</tspan>
 </text>
@@ -182,13 +182,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement HalfBar" transform="translate(237.30406250000004,0)" >
+<g class="ChantNotationElement HalfBar" transform="translate(237.24910650688153,0)" >
 <g class="Notations" >
 <rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="62" element-index="16" source="[object Object]" >
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(246.49407500000007,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(246.45011020550527,0)" >
 <text source-index="65" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >et</tspan>
 </text>
@@ -201,7 +201,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(268.21078750000004,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(268.1778139041289,0)" >
 <text source-index="73" x="-4.219" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >fí</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -215,7 +215,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(294.77328750000004,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(294.7403139041289,0)" >
 <text source-index="80" x="-8.539" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >li</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -229,7 +229,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(315.08578750000004,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(315.0528139041289,0)" >
 <text source-index="86" x="-0.403" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >us</tspan>
 </text>
@@ -238,7 +238,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Apostropha" transform="translate(338.4585,0)" >
+<g class="ChantNotationElement Apostropha" transform="translate(338.4365176027526,0)" >
 <text source-index="92" x="-5.1693999999999996" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >da</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -248,7 +248,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(347.8335,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(347.8115176027526,0)" >
 <g class="Notations" >
 <use xlink:href="#PodatusLowerShort" class=" note" source-index="96" element-index="26" id="note-25" x="3.125" y="-31.25" >
 </use>
@@ -256,7 +256,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(361.896,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(361.8740176027526,0)" >
 <text source-index="99" x="-6.9262" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >tus</tspan>
 </text>
@@ -265,7 +265,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(379.6610125,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(379.65002130137634,0)" >
 <text source-index="106" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >est</tspan>
 </text>
@@ -318,7 +318,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Torculus" transform="translate(13.674712156815792,0)" >
+<g class="ChantNotationElement Torculus" transform="translate(13.805147769705131,0)" >
 <text source-index="121" x="-9.259" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >bis:</tspan>
 </text>
@@ -331,13 +331,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FullBar" transform="translate(40.08031009316072,0)" >
+<g class="ChantNotationElement FullBar" transform="translate(40.26352099850998,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="132" element-index="37" source="[object Object]" >
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(48.53590802950564,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(48.77189422731484,0)" >
 <text source-index="135" x="-9.9646" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >cu</tspan>
 </text>
@@ -346,7 +346,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(62.83510802950563,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(63.07109422731483,0)" >
 <text source-index="140" x="-7.6462" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >jus</tspan>
 </text>
@@ -355,7 +355,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(80.69110802950561,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(80.92709422731481,0)" >
 <text source-index="147" x="-0.23019999999999996" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >im</tspan>
 </text>
@@ -364,7 +364,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(101.47030802950562,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(101.70629422731481,0)" >
 <text source-index="152" x="-5.4574" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >pé</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -378,7 +378,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(107.72030802950562,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(107.95629422731481,0)" >
 <g class="Notations" >
 <use xlink:href="#PodatusLowerShort" class=" note" source-index="158" element-index="43" id="note-41" x="3.125" y="-43.75" >
 </use>
@@ -386,7 +386,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(121.39780812238868,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(121.76329218798762,0)" >
 <text source-index="161" x="-5.687799999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >ri</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -400,7 +400,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(141.3225202792045,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(141.81843995769276,0)" >
 <text source-index="167" x="-0.403" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >um</tspan>
 </text>
@@ -409,13 +409,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement QuarterBar" transform="translate(157.4827202792045,0)" >
+<g class="ChantNotationElement QuarterBar" transform="translate(157.97863995769276,0)" >
 <g class="Notations" >
 <rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="174" element-index="48" source="[object Object]" >
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(168.19292027920451,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(168.68883995769278,0)" >
 <text source-index="177" x="-6.3934" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >su</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -425,7 +425,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(183.38492027920452,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(183.88083995769279,0)" >
 <text source-index="182" x="-3.5565999999999995" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >per</tspan>
 </text>
@@ -434,7 +434,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(204.96332027920454,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(205.4592399576928,0)" >
 <text source-index="189" x="-5.723800000000001" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >hú</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -448,7 +448,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(220.43320514193084,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(220.8750076994715,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine" >
 </rect>
@@ -458,7 +458,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(240.35791729874663,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(240.93015546917664,0)" >
 <text source-index="198" x="-8.0062" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >me</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -472,7 +472,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Tristropha" transform="translate(260.28262945556247,0)" >
+<g class="ChantNotationElement Tristropha" transform="translate(260.9853032388817,0)" >
 <text source-index="204" x="-5.8606" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >rum</tspan>
 </text>
@@ -485,7 +485,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(295.6772264751046,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(296.5625101164689,0)" >
 <text source-index="213" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >e</tspan>
 <tspan source-index="0" style="" >-</tspan>
@@ -501,7 +501,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(313.3169962005572,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(312.86661976849365,0)" >
 <g class="Notations" >
 <rect x="0" y="-31.25" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine" >
 </rect>
@@ -511,7 +511,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Climacus" transform="translate(328.7868810632835,0)" >
+<g class="ChantNotationElement Climacus" transform="translate(328.3886788763757,0)" >
 <g class="Notations" >
 <use xlink:href="#PunctumQuadratum" class=" note" source-index="221" element-index="64" id="note-61" x="3.125" y="-31.249999999999996" >
 </use>
@@ -523,7 +523,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(356.22361320291054,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(355.95584662889206,0)" >
 <text source-index="226" x="-7.6462" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >jus:</tspan>
 </text>
@@ -536,13 +536,13 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FullBar" transform="translate(376.14832535972636,0)" >
+<g class="ChantNotationElement FullBar" transform="translate(376.01099439859723,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="236" element-index="69" source="[object Object]" >
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(384.3730375165421,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(384.36614216830236,0)" >
 <text source-index="239" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >et</tspan>
 </text>

@@ -29,17 +29,6 @@ export var LedgerLineSpecificity;
     /** Gregorio's [oll:0/1] or [ull:0/1] (LEDGER_EXPLICITLY_DRAWN) */
     LedgerLineSpecificity[LedgerLineSpecificity["ExplicitlyDrawn"] = 3] = "ExplicitlyDrawn";
 })(LedgerLineSpecificity || (LedgerLineSpecificity = {}));
-/**
- * How far a ledger line goes beyond a note on each side, in staff intervals:
- * Gregorio's additionallineswidth, 0.14584 cm at its default staff size
- * (tex/gregoriotex-gsp-default.tex)
- */
-export const ledgerLineOverhang = 1.0157;
-/**
- * the same beyond a custos: additionalcustoslineswidth, 0.09114 cm (on the
- * left only, at the end of a line)
- */
-export const custosLedgerLineOverhang = 0.6347;
 /** whether a state draws a ledger line */
 export function drawsLedgerLine(state) {
     return !!state && state.line && (state.specificity & LedgerLineSpecificity.Drawn) !== 0;

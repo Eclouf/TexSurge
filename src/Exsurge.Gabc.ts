@@ -526,9 +526,57 @@ const TrailingSpaceForAccidental = (ctxt: ChantContext) =>
   ctxt.intraNeumeSpacing * ctxt.accidentalSpaceMultiplier;
 const TrailingSpaceMultiple = (multiplier: number) => (ctxt: ChantContext) =>
   ctxt.intraNeumeSpacing * multiplier;
-// a space between neumes, from ctxt.neumeSpaceMultipliers, times factor
-const NeumeSpace = (code: NeumeSpaceCode, factor = 1) => (ctxt: ChantContext) =>
-  ctxt.intraNeumeSpacing * ctxt.neumeSpaceMultipliers[code] * factor;
+// the GregorioTeX distance each space between neumes stands for (P4c; see
+// tex/gregoriotex-main.tex's \GreEndOfElement and \gre@get@spaceskip, fed by
+// src/gabc/gabc-notes-determination.l)
+const NeumeSpaceDistance: { [code in NeumeSpaceCode]: string } = {
+  "/0": "halfspace",
+  "/!": "interglyphspace",
+  "/": "interelementspace",
+  "//": "largerspace",
+  " ": "glyphspace"
+};
+// ctxt.neumeSpaceMultipliers' built-in defaults: a code whose multiplier
+// still has its default takes the named distance, so gregorio.changeDim()
+// reaches the gabc spaces; a customized multiplier keeps its old meaning
+const DefaultNeumeSpaceMultipliers: { [code in NeumeSpaceCode]: number } = {
+  "/0": 0.5,
+  "/!": 1,
+  "/": 1,
+  "//": 2,
+  " ": 2
+};
+// whether ctxt.neumeSpaceMultipliers still has all its built-in defaults:
+// then the spaces take GregorioTeX's named distances, so
+// gregorio.changeDim() reaches them; once any multiplier is customized the
+// whole table keeps its old relative meaning
+const defaultNeumeSpaceMultipliers = (ctxt: ChantContext) => {
+  var multipliers = ctxt.neumeSpaceMultipliers;
+  return (Object.keys(DefaultNeumeSpaceMultipliers) as NeumeSpaceCode[]).every(
+    (code) => multipliers[code] === DefaultNeumeSpaceMultipliers[code]
+  );
+};
+// a space between neumes, times factor: the named distance while the
+// multipliers are the defaults, else the multiplier of intraNeumeSpacing
+const NeumeSpace = (code: NeumeSpaceCode, factor = 1) => (ctxt: ChantContext) => {
+  var distance = defaultNeumeSpaceMultipliers(ctxt)
+    ? ctxt.gregorio.distance(NeumeSpaceDistance[code])
+    : undefined;
+  return distance !== undefined
+    ? ctxt.staffInterval * distance * factor
+    : ctxt.intraNeumeSpacing * ctxt.neumeSpaceMultipliers[code] * factor;
+};
+// GregorioTeX's bound distances, in staff intervals (see Exsurge.Distances)
+const TrailingSpaceForClefChange = (ctxt: ChantContext) =>
+  ctxt.staffInterval * ctxt.clefChangeSpace;
+const TrailingSpaceForNoteBar = (ctxt: ChantContext) =>
+  ctxt.staffInterval * ctxt.noteBarSpace;
+const TrailingSpaceBeforeInlineCustos = (ctxt: ChantContext) =>
+  ctxt.staffInterval * ctxt.spaceBeforeInlineCustos;
+// whether a notation's trailing space is still the default one, so a bound
+// distance can take its place without overriding an explicit gabc space
+const hasDefaultTrailingSpace = (notation: ChantNotationElement) =>
+  (notation.trailingSpace as TrailingSpaceFunction).isDefault === true;
 
 // the line that ends the header: two or more %s, as Gregorio allows (after
 // any spaces, which it warns about), and the blank lines after it, which
@@ -3115,6 +3163,15 @@ export class Gabc {
         if (notation.isClef) {
           ctxt.activeClef = notation as Clef;
           if (secondClef) (notation as Clef).secondClef = secondClef;
+          // GregorioTeX's clefchangespace goes around the change: after the
+          // clef, and before it when the space before was the default one
+          notation.trailingSpace = TrailingSpaceForClefChange;
+          if (
+            prevNotation &&
+            hasDefaultTrailingSpace(prevNotation) &&
+            !prevNotation.isDivider
+          )
+            prevNotation.trailingSpace = TrailingSpaceForClefChange;
           if (
             prevNotation &&
             (prevNotation.trailingSpace as TrailingSpaceFunction).isDefault &&
@@ -3129,8 +3186,21 @@ export class Gabc {
           notation instanceof Signs.Custos
         ) {
           notation.trailingSpace = TrailingSpaceForAccidental;
+          // spacebeforeinlinecustos: the space before a custos in the line,
+          // when the space before it was the default one
+          if (prevNotation && hasDefaultTrailingSpace(prevNotation))
+            prevNotation.trailingSpace = TrailingSpaceBeforeInlineCustos;
         } else if (notation.resetsAccidentals)
           ctxt.activeClef.resetAccidentals();
+
+        // notebarspace: the space between a note and a bar, when the space
+        // before the bar was the default one
+        if (
+          notation.isDivider &&
+          prevNotation &&
+          hasDefaultTrailingSpace(prevNotation)
+        )
+          prevNotation.trailingSpace = TrailingSpaceForNoteBar;
 
         // a no-line-break area that starts before a notation that isn't a note starts at it
         if (nextNoteMarks.includes(markNoLineBreakStart)) {
@@ -3351,7 +3421,7 @@ export class Gabc {
           joinsNextElement = true;
           break;
         case " ":
-          // (by default the same width as //, see ctxt.neumeSpaceMultipliers)
+          // (the glyphspace distance, see NeumeSpaceDistance)
           addSpace(atom, NeumeSpace(" "), true);
           break;
         case "/0":

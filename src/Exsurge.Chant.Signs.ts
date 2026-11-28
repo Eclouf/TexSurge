@@ -57,6 +57,7 @@ function addInParentheses(
     parenthesis.bounds.y = middle - parenthesis.bounds.height / 2;
     return parenthesis;
   });
+  open.printGroup = close.printGroup = "sign";
   open.bounds.x = sign.bounds.x + drawnOffset;
   sign.bounds.x = open.bounds.right() + gap - drawnOffset;
   close.bounds.x = sign.bounds.right() + drawnOffset + gap;
@@ -70,6 +71,7 @@ function addInParentheses(
 // addInParentheses() adds them, and where its ledger line goes (see
 // Divider.ledgerLineExtent)
 function addHighBar(ctxt: ChantContext, divider: Divider, sign: ChantLayoutElement, drawnOffset = 0) {
+  sign.printGroup = "sign";
   var extent = { x1: sign.bounds.x + drawnOffset, x2: sign.bounds.right() + drawnOffset };
   if (divider.parenthesized) extent = addInParentheses(ctxt, divider, sign, drawnOffset);
   else divider.addVisualizer(sign);
@@ -213,6 +215,7 @@ export class Divider extends ChantNotationElement {
       episema.setStaffPosition(ctxt, 0);
       episema.bounds.x = this.origin.x - episema.origin.x;
       episema.bounds.y -= ctxt.staffInterval * 0.2;
+      episema.printGroup = "sign";
       this.addVisualizer(episema);
     }
 
@@ -358,7 +361,7 @@ export class DoubleBar extends Divider {
     this.addVisualizer(line0);
 
     var line1 = new DividerLineVisualizer(ctxt, 1, top, this);
-    line1.bounds.x = ctxt.intraNeumeSpacing * 2 - line1.bounds.width;
+    line1.bounds.x = ctxt.intraNeumeSpacing * ctxt.divisioFinalisSeparation - line1.bounds.width;
     this.addVisualizer(line1);
 
     this.origin.x = this.bounds.width / 2;
@@ -451,6 +454,7 @@ export class Accidental extends ChantNotationElement {
 
     var glyph = new GlyphVisualizer(ctxt, glyphCode);
     glyph.setStaffPosition(ctxt, this.staffPosition);
+    glyph.printGroup = "sign";
 
     return glyph;
   }

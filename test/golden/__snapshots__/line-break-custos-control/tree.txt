@@ -288,34 +288,34 @@
             "son."
         <g className="Notations">
           <use source-index=192 element-index=34 id="note-27" x=3.125 y=-18.75 source=<Note sourceIndex=192 elementIndex=34 noteIndex=26> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(84.23487499999999,0)" source=<QuarterBar sourceIndex=196 elementIndex=35> className="ChantNotationElement QuarterBar" source-gabc=",">
+      <g transform="translate(83.41679608859921,0)" source=<QuarterBar sourceIndex=196 elementIndex=35> className="ChantNotationElement QuarterBar" source-gabc=",">
         <g className="Notations">
           <rect x=0 y=-50 width=0.8 height=12.5 fill="#000" source-index=196 element-index=35 source=<QuarterBar sourceIndex=196 elementIndex=35> className="dividerLine" source-gabc=",">
-      <g transform="translate(103.84835,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(102.21219217719843,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=199 x=-16.473399999999998 y=13.012000000000008 style={} source=<Lyric sourceIndex=199> className="lyric" textAnchor="start" source-gabc="Chri">
           <tspan source-index=0 style={} className=undefined>
             "Chri"
         <g className="Notations">
           <use source-index=204 element-index=36 id="note-28" x=3.125 y=-18.75 source=<Note sourceIndex=204 elementIndex=36 noteIndex=27> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(122.00675,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(120.37059217719843,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=206 x=-11.6782 y=13.012000000000008 style={} source=<Lyric sourceIndex=206> className="lyric" textAnchor="start" source-gabc="ste">
           <tspan source-index=0 style={} className=undefined>
             "ste"
         <g className="Notations">
           <use source-index=210 element-index=37 id="note-29" x=3.125 y=-25 source=<Note sourceIndex=210 elementIndex=37 noteIndex=28> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(150.515625,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(148.06138826579766,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=213 x=-16.473399999999998 y=13.012000000000008 style={} source=<Lyric sourceIndex=213> className="lyric" textAnchor="start" source-gabc="Chri">
           <tspan source-index=0 style={} className=undefined>
             "Chri"
         <g className="Notations">
           <use source-index=218 element-index=38 id="note-30" x=3.125 y=-18.75 source=<Note sourceIndex=218 elementIndex=38 noteIndex=29> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(168.674025,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(166.21978826579766,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=220 x=-11.6782 y=13.012000000000008 style={} source=<Lyric sourceIndex=220> className="lyric" textAnchor="start" source-gabc="ste">
           <tspan source-index=0 style={} className=undefined>
             "ste"
         <g className="Notations">
           <use source-index=224 element-index=39 id="note-31" x=3.125 y=-25 source=<Note sourceIndex=224 elementIndex=39 noteIndex=30> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(187.5,0)" source=<Punctum> className="ChantNotationElement Punctum">
+      <g transform="translate(184.22768435439687,0)" source=<Punctum> className="ChantNotationElement Punctum">
         <text source-index=227 x=0.8353999999999999 y=13.012000000000008 style={} source=<Lyric sourceIndex=227> className="lyric" textAnchor="start" source-gabc="e">
           <tspan source-index=0 style={} className=undefined>
             "e"

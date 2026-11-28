@@ -107,6 +107,9 @@ export class Note extends ChantLayoutElement {
             this.glyphVisualizer.setGlyph(ctxt, glyphCode);
         else
             this.glyphVisualizer = new GlyphVisualizer(ctxt, glyphCode);
+        // the note itself is the notation's visualizer (NeumeBuilder adds it),
+        // so the print group goes on it for ctxt.printNotes
+        this.printGroup = "note";
         this.glyphVisualizer.setStaffPosition(ctxt, this.staffPosition);
         // assign glyphvisualizer metrics to this note
         this.bounds.x = this.glyphVisualizer.bounds.x;
@@ -1108,6 +1111,12 @@ export class ChantScore {
     layoutChantLines(ctxt, width, finishedCallback) {
         var lastLines = this.lines;
         this.lines = [];
+        // (\grechangenextscorelinedim: the distances set for this score's lines,
+        // consumed once from the context)
+        if (ctxt.pendingScoreLineDims !== undefined) {
+            this.lineDims = ctxt.pendingScoreLineDims;
+            ctxt.pendingScoreLineDims = undefined;
+        }
         this.keptInAreas = null;
         ctxt.noticeFontChanges();
         this.startDropCapLayout(ctxt);
@@ -1140,7 +1149,12 @@ export class ChantScore {
             lineBreaker.plannedEnd(0, 0);
         // (the lines at the start that the last layout laid out as this one
         // would, which this one uses again)
-        var settings = this.lineLayoutSettings(ctxt, width, !!lineBreaker), reusable = this.reusableLines(ctxt, width, lastLines, settings, lineBreaker);
+        var settings = this.lineLayoutSettings(ctxt, width, !!lineBreaker), 
+        // (a score with per-line distances can't reuse lines laid out
+        // without them)
+        reusable = this.lineDims
+            ? 0
+            : this.reusableLines(ctxt, width, lastLines, settings, lineBreaker);
         do {
             var line;
             if (this.lines.length < reusable) {
@@ -1149,6 +1163,15 @@ export class ChantScore {
             }
             else {
                 line = new ChantLine(this);
+                var dims = this.lineDims && this.lineDims[this.lines.length + 1];
+                if (dims) {
+                    if (dims.spaceabovelines !== undefined)
+                        line.spaceAboveLines = dims.spaceabovelines;
+                    if (dims.spacelinestext !== undefined)
+                        line.spaceLinesText = dims.spacelinestext;
+                    if (dims.spacebeneathtext !== undefined)
+                        line.spaceBeneathText = dims.spacebeneathtext;
+                }
                 let start = currIndex, clef = ctxt.activeClef, extent = this.lineExtent(ctxt, this.lines.length, width);
                 if (lineBreaker)
                     line.plannedEnd = lineBreaker.plannedEnd(this.lines.length, currIndex);
@@ -1392,10 +1415,28 @@ export class ChantScore {
             viewBox: [0, 0, this.bounds.width, this.bounds.height].join(" ")
         };
     }
+    /** the rect that paints ctxt.backgroundColor behind the whole score, if any */
+    backgroundRectProps(ctxt) {
+        return {
+            x: 0,
+            y: 0,
+            width: this.bounds.width,
+            height: this.bounds.height,
+            fill: ctxt.backgroundColor
+        };
+    }
+    backgroundRectNode(ctxt) {
+        return QuickSvg.createNode("rect", this.backgroundRectProps(ctxt));
+    }
+    backgroundRectTree(ctxt) {
+        return QuickSvg.createSvgTree("rect", this.backgroundRectProps(ctxt));
+    }
     createSvgNode(ctxt) {
         // create defs section
         var nodes = [ctxt.defsNode.cloneNode(true)];
         nodes[0].appendChild(ctxt.createStyleNode());
+        if (ctxt.backgroundColor)
+            nodes.push(this.backgroundRectNode(ctxt));
         if (this.titles)
             nodes.push(this.titles.createSvgNode(ctxt));
         for (var i = 0; i < this.lines.length; i++)
@@ -1411,6 +1452,8 @@ export class ChantScore {
         var nodes = [
             QuickSvg.createSvgTree("defs", {}, ...ctxt.makeDefs.map((makeDef) => makeDef.makeSvgTree()), ctxt.createStyleTree())
         ];
+        if (ctxt.backgroundColor)
+            nodes.push(this.backgroundRectTree(ctxt));
         if (this.titles)
             nodes.push(this.titles.createSvgTree(ctxt));
         for (var i = 0; i < this.lines.length; i++)
@@ -1443,6 +1486,14 @@ export class ChantScore {
     }
     createSvg(ctxt) {
         var fragment = this.createDefsFragment(ctxt);
+        if (ctxt.backgroundColor)
+            fragment += QuickSvg.createFragment("rect", {
+                x: 0,
+                y: 0,
+                width: this.bounds.width,
+                height: this.bounds.height,
+                fill: ctxt.backgroundColor
+            });
         if (this.titles)
             fragment += this.titles.createSvgFragment(ctxt);
         // (each line's svg is kept, for the next svg to use again where the line

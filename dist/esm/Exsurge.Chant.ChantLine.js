@@ -25,7 +25,7 @@
 import { ChantLineBreak, NoteShape, TextOnly } from "./Exsurge.Chant.js";
 import { BraceAttachment, BracePoint, BraceShape, HorizontalEpisemaAlignment, Slur, ledgerLinePosition } from "./Exsurge.Chant.Markings.js";
 import { AccidentalType, Custos, DoubleBar, FullBar } from "./Exsurge.Chant.Signs.js";
-import { custosLedgerLineOverhang, hasDrawnLedgerLine, ledgerLineOverhang } from "./ledgerLines.js";
+import { hasDrawnLedgerLine } from "./ledgerLines.js";
 import { Point, Rect } from "./Exsurge.Core.js";
 import { ChantLayoutElement, CurlyBraceVisualizer, GlyphCode, joinFragments, Lyric, LyricArray, LyricType, MarkingPositionHint, NabcDimensions, RoundBraceVisualizer, SvgOutputs } from "./Exsurge.Drawing.js";
 import { Glyphs } from "./Exsurge.Glyphs.js";
@@ -324,8 +324,12 @@ export class ChantLine extends ChantLayoutElement {
         // start off with a rectangle that holds at least the four staff lines
         const staffSpaces = this.staffSpaces;
         const staffLineCount = this.score.staffLineCount;
-        this.notationBounds = new Rect(this.staffLeft, -(ctxt.staffLineWeight / 2 + staffLineCount * 2 - 1 + ctxt.minSpaceAboveStaff) *
-            ctxt.staffInterval, this.staffRight - this.staffLeft, (ctxt.staffLineWeight + (staffSpaces * 2) + ctxt.minSpaceAboveStaff) * ctxt.staffInterval);
+        const spaceAboveStaff = this.spaceAboveLines !== undefined
+            ? this.spaceAboveLines
+            : ctxt.minSpaceAboveStaff;
+        this.notationBounds = new Rect(this.staffLeft, -(ctxt.staffLineWeight / 2 + staffLineCount * 2 - 1 + spaceAboveStaff) *
+            ctxt.staffInterval, this.staffRight - this.staffLeft, (ctxt.staffLineWeight + (staffSpaces * 2) + spaceAboveStaff) *
+            ctxt.staffInterval);
         // run through all the elements of the line and calculate the bounds of the notations,
         // as well as the bounds of each text track we will use
         var i;
@@ -399,8 +403,10 @@ export class ChantLine extends ChantLayoutElement {
         // and Gregorio's NABC, above and below the staff
         layoutNabcLines(ctxt, this, notations.slice(this.notationsStartIndex, lastNeumeIndex));
         // finalize the lyrics placement
-        var notationBoundsOffset = this.notationBounds.bottom() +
-            ctxt.minSpaceBelowStaff * ctxt.staffInterval;
+        var spaceLinesText = this.spaceLinesText !== undefined
+            ? this.spaceLinesText
+            : ctxt.minSpaceBelowStaff;
+        var notationBoundsOffset = this.notationBounds.bottom() + spaceLinesText * ctxt.staffInterval;
         this.lyricLineBaseline += notationBoundsOffset;
         this.translationLineBaseline += notationBoundsOffset;
         this.altLineBaseline +=
@@ -531,6 +537,10 @@ export class ChantLine extends ChantLayoutElement {
                     this.notationBounds.union(new Rect(lyric.getRight(), this.notationBounds.y, 0, 0));
             }
         }
+        // space beneath the text below the staff
+        // (\grechangenextscorelinedim{…}{spacebeneathtext}{…})
+        if (this.spaceBeneathText !== undefined)
+            this.notationBounds.union(new Rect(0, this.notationBounds.bottom(), 0, this.spaceBeneathText * ctxt.staffInterval));
         var totalHeight = this.notationBounds.height;
         this.bounds.x = 0;
         this.bounds.y = this.notationBounds.y;
@@ -574,7 +584,7 @@ export class ChantLine extends ChantLayoutElement {
         var i, x1 = this.staffLeft, x2 = this.staffRight, y;
         canvasCtxt.lineWidth = ctxt.staffLineWeight;
         canvasCtxt.strokeStyle = ctxt.staffLineColor;
-        for (i = this.score.staffLineCount * -2 + 1; i < 0; i += 2) {
+        for (i = this.score.staffLineCount * -2 + 1; ctxt.staffLineVisibility === "visible" && i < 0; i += 2) {
             y = ctxt.staffInterval * i;
             canvasCtxt.beginPath();
             canvasCtxt.moveTo(x1, y);
@@ -640,7 +650,7 @@ export class ChantLine extends ChantLayoutElement {
             }));
         }
         // create the staff lines
-        for (i = this.score.staffLineCount * -2 + 1; i < 0; i += 2) {
+        for (i = this.score.staffLineCount * -2 + 1; ctxt.staffLineVisibility === "visible" && i < 0; i += 2) {
             inner.push(output.element("line", {
                 key: i,
                 x1: x1,
@@ -790,6 +800,7 @@ export class ChantLine extends ChantLayoutElement {
         }
         // make a copy for this line to use at the beginning
         this.startingClef = ctxt.activeClef.clone();
+        this.startingClef.trailingSpace = (c) => c.staffInterval * c.spaceAfterLineClef;
         this.startingClef.performLayout(ctxt);
         // (a change of clef is drawn even when the clefs at the start of lines aren't)
         if (ctxt.clefVisibility !== "visible" && !startsWithClefChange)
@@ -1169,7 +1180,7 @@ export class ChantLine extends ChantLayoutElement {
                     this.custos.bounds.x =
                         this.staffRight -
                             this.custos.bounds.width -
-                            this.custos.leadingSpace;
+                            ctxt.staffInterval * ctxt.spaceBeforeEolCustos;
                 }
                 // we are at the end of the line!
                 break;
@@ -1238,7 +1249,7 @@ export class ChantLine extends ChantLayoutElement {
                         this.custos.bounds.x =
                             this.staffRight -
                                 this.custos.bounds.width -
-                                this.custos.leadingSpace;
+                                ctxt.staffInterval * ctxt.spaceBeforeEolCustos;
                     }
                     else {
                         this.custos.bounds.x =
@@ -1559,7 +1570,9 @@ export class ChantLine extends ChantLayoutElement {
             ? LyricArray.getRight(lastLyrics, false, true)
             : 0;
         if (this.custos) {
-            lastRightNeume += this.custos.bounds.width + this.custos.leadingSpace;
+            lastRightNeume +=
+                this.custos.bounds.width +
+                    (ctxt ? ctxt.staffInterval * ctxt.spaceBeforeEolCustos : 0);
             if (this.custos.hasLyrics()) {
                 lastRightLyric = LyricArray.getRight(this.custos.lyrics, false, true);
             }
@@ -1891,10 +1904,10 @@ export class ChantLine extends ChantLayoutElement {
         };
         // a ledger line under notes from element to endElem of a neume (see
         // Neume.drawnLedgerLines()), as far beyond them on each side as Gregorio's
-        // reaches (see ledgerLineOverhang)
+        // reaches (see ctxt.ledgerLineOverhang)
         var processElementForLedgerLine = (line) => {
             var offsetX = line.element.neume.bounds.x;
-            var overhang = ctxt.staffInterval * ledgerLineOverhang;
+            var overhang = ctxt.staffInterval * ctxt.ledgerLineOverhang;
             var x1 = line.x1 === undefined ? line.element.bounds.x : line.x1;
             var x2 = line.x2 === undefined ? line.endElem.bounds.right() : line.x2;
             addLedgerLine(offsetX + x1 - overhang, offsetX + x2 + overhang, line.staffPosition);
@@ -1904,14 +1917,14 @@ export class ChantLine extends ChantLayoutElement {
         // its right at the end of a line), or a high bar (gabc `0, ,0 or ^0)
         var processSignForLedgerLine = (notation) => {
             var lines = [];
-            var overhang = ctxt.staffInterval * ledgerLineOverhang;
+            var overhang = ctxt.staffInterval * ctxt.ledgerLineOverhang;
             if (notation.isAccidental && !notation.hidden) {
                 for (let isAbove of [false, true])
                     if (hasDrawnLedgerLine(notation, isAbove))
                         lines.push({ x1: notation.bounds.x - overhang, x2: notation.bounds.right() + overhang, isAbove });
             }
             else if (notation instanceof Custos) {
-                let custosOverhang = ctxt.staffInterval * custosLedgerLineOverhang;
+                let custosOverhang = ctxt.staffInterval * ctxt.custosLedgerLineOverhang;
                 let isAbove = notation.staffPosition >= ledgerLinePosition(ctxt, true);
                 if (isAbove || notation.staffPosition <= ledgerLinePosition(ctxt, false))
                     lines.push({
@@ -2151,7 +2164,7 @@ export class ChantLine extends ChantLayoutElement {
     // one, is ignored.
     handleCustomLedgerLines(ctxt, note, customLedgerLines) {
         var openLedgerLines = (ctxt.openLedgerLines = ctxt.openLedgerLines || {});
-        var extent = (e) => (e === "overhang" ? ledgerLineOverhang : e) * ctxt.staffInterval;
+        var extent = (e) => (e === "overhang" ? ctxt.ledgerLineOverhang : e) * ctxt.staffInterval;
         for (let line of note.customLedgerLines) {
             let side = line.isAbove ? "above" : "below";
             let staffPosition = ledgerLinePosition(ctxt, line.isAbove);

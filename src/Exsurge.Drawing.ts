@@ -41,6 +41,10 @@ import type { BracePoint, LedgerLineStart, SlurStart } from "./Exsurge.Chant.Mar
 import type { Neume } from "./Exsurge.Chant.Neumes.js";
 import { glyphNameOfNabc, layoutNabc, type NabcFont, type NabcItem, type NabcLayout, parseNabc } from "./Exsurge.Nabc.js";
 import { texLengthToStaffIntervals } from "./texLengths.js";
+import { resolveColor } from "./colors.js";
+import {
+  boundFieldGet, boundFieldSet, DistanceStore, GREGORIO_SPACES, GregorioControls, gregorioShiftDelta
+} from "./Exsurge.Distances.js";
 import type { Titles } from "./Exsurge.Titles.js";
 
 /** the css properties of text that choose which face of a font it is in */
@@ -422,6 +426,18 @@ export const NabcDimensions = {
 export const DefaultTrailingSpace: TrailingSpaceFunction = (ctxt: ChantContext) =>
   ctxt.intraNeumeSpacing * ctxt.interSyllabicMultiplier;
 DefaultTrailingSpace.isDefault = true;
+
+/**
+ * whether a notation's visualizer is drawn under ctxt.printNotes and
+ * ctxt.printSigns; visualizers without a printGroup always are
+ */
+function visualizerPrinted(visualizer: ChantLayoutElement, ctxt: ChantContext) {
+  return visualizer.printGroup === "note"
+    ? ctxt.printNotes
+    : visualizer.printGroup === "sign"
+      ? ctxt.printSigns
+      : true;
+}
 
 /**
  * the gabc for a space between neumes: half a space within the neume ("/0"),
@@ -1066,6 +1082,15 @@ export type MakeDef = (() => void) & {
 };
 
 /*
+ * a style applied to one family of chant elements, on top of the historical
+ * fields (see ChantContext.elementStyles); properties not set fall back to
+ * the historical field, then to the default
+ */
+export type ElementStyle = {
+  color?: string;
+};
+
+/*
  * ChantContext
  */
 export class ChantContext {
@@ -1091,10 +1116,22 @@ export class ChantContext {
    */
   textStyles: TextTypeStyles;
   /** The color setFont() gives every text type; defaults to "#000" */
-  textColor: string;
+  get textColor(): string {
+    return this._textColor;
+  }
+  set textColor(value: string) {
+    this._textColor = resolveColor(value);
+  }
+  private _textColor!: string;
   baseTextStyle!: CssProperties;
 
-  rubricColor: string;
+  get rubricColor(): string {
+    return this._rubricColor;
+  }
+  set rubricColor(value: string) {
+    this._rubricColor = resolveColor(value);
+  }
+  private _rubricColor!: string;
   specialCharProperties: CssProperties;
   specialCharText: (char: string) => string;
   textBeforeSpecialChar: string;
@@ -1199,7 +1236,107 @@ export class ChantContext {
   ledgerLineHeuristic: boolean;
   minSpaceAboveStaff: number;
   minSpaceBelowStaff: number;
-  spaceBetweenSystems: number;
+
+  /**
+   * the gap between two systems, in staff intervals; bound to GregorioTeX's
+   * spaceabovelines
+   */
+  get spaceBetweenSystems(): number {
+    return boundFieldGet(this, "spaceabovelines");
+  }
+  set spaceBetweenSystems(value: number | string) {
+    boundFieldSet(this, "spaceabovelines", value);
+  }
+
+  /**
+   * the separation of the two bars of a divisio finalis (gabc ::), in
+   * multiples of intraNeumeSpacing; bound to GregorioTeX's
+   * divisiofinalissep
+   */
+  get divisioFinalisSeparation(): number {
+    return boundFieldGet(this, "divisiofinalissep");
+  }
+  set divisioFinalisSeparation(value: number | string) {
+    boundFieldSet(this, "divisiofinalissep", value);
+  }
+
+  /**
+   * how far a ledger line goes beyond a note on each side, in staff
+   * intervals; bound to GregorioTeX's additionallineswidth
+   */
+  get ledgerLineOverhang(): number {
+    return boundFieldGet(this, "additionallineswidth");
+  }
+  set ledgerLineOverhang(value: number | string) {
+    boundFieldSet(this, "additionallineswidth", value);
+  }
+
+  /**
+   * the same beyond a custos; bound to GregorioTeX's
+   * additionalcustoslineswidth
+   */
+  get custosLedgerLineOverhang(): number {
+    return boundFieldGet(this, "additionalcustoslineswidth");
+  }
+  set custosLedgerLineOverhang(value: number | string) {
+    boundFieldSet(this, "additionalcustoslineswidth", value);
+  }
+
+  /**
+   * the space after the clef at the start of a line, in staff intervals;
+   * bound to GregorioTeX's spaceafterlineclef.  (exsurge's default is the
+   * intersyllabic space, 1.25 staff intervals, where TeX's is larger)
+   */
+  get spaceAfterLineClef(): number {
+    return boundFieldGet(this, "spaceafterlineclef");
+  }
+  set spaceAfterLineClef(value: number | string) {
+    boundFieldSet(this, "spaceafterlineclef", value);
+  }
+
+  /**
+   * the space around a change of clef in a line, in staff intervals; bound
+   * to GregorioTeX's clefchangespace
+   */
+  get clefChangeSpace(): number {
+    return boundFieldGet(this, "clefchangespace");
+  }
+  set clefChangeSpace(value: number | string) {
+    boundFieldSet(this, "clefchangespace", value);
+  }
+
+  /**
+   * the space before a custos at the end of a line, in staff intervals;
+   * bound to GregorioTeX's spacebeforeeolcustos
+   */
+  get spaceBeforeEolCustos(): number {
+    return boundFieldGet(this, "spacebeforeeolcustos");
+  }
+  set spaceBeforeEolCustos(value: number | string) {
+    boundFieldSet(this, "spacebeforeeolcustos", value);
+  }
+
+  /**
+   * the space before a custos in the middle of a line, in staff intervals;
+   * bound to GregorioTeX's spacebeforeinlinecustos
+   */
+  get spaceBeforeInlineCustos(): number {
+    return boundFieldGet(this, "spacebeforeinlinecustos");
+  }
+  set spaceBeforeInlineCustos(value: number | string) {
+    boundFieldSet(this, "spacebeforeinlinecustos", value);
+  }
+
+  /**
+   * the space between a note and a bar, in staff intervals; bound to
+   * GregorioTeX's notebarspace
+   */
+  get noteBarSpace(): number {
+    return boundFieldGet(this, "notebarspace");
+  }
+  set noteBarSpace(value: number | string) {
+    boundFieldSet(this, "notebarspace", value);
+  }
 
   minNotesLastLine: number;
   minSyllablesLastLine: number;
@@ -1218,6 +1355,12 @@ export class ChantContext {
   glyphMultiplier!: number;
   glyphScaling!: number;
   staffInterval!: number;
+  /**
+   * factor on the staff line weight, as GregorioTeX's
+   * \grechangestafflinethickness: 1 is the default weight for the staff
+   * size, and it stays in effect across setGlyphScaling()/setStaffHeight()
+   */
+  staffLineThickness: number;
   staffLineWeight!: number;
   neumeLineWeight!: number;
   dividerLineWeight!: number;
@@ -1248,10 +1391,85 @@ export class ChantContext {
   /** Gregorio's custom ledger lines from note to note that have started, but not yet ended, in the score being laid out */
   openLedgerLines?: { above?: LedgerLineStart; below?: LedgerLineStart };
 
-  neumeLineColor: string;
-  staffLineColor: string;
-  dividerLineColor: string;
-  negativeFillColor: string;
+  /**
+   * styles applied to one family of elements, as GregorioTeX's
+   * \grechangestyle{élément}{…} does: a style set here takes precedence over
+   * the historical fields (staffLineColor, neumeLineColor, dividerLineColor)
+   * for that family.  Recognized families: "staffLines", "neumes",
+   * "dividers".
+   */
+  elementStyles: { [element: string]: ElementStyle };
+
+  /**
+   * per-line distances set for the next score laid out, as GregorioTeX's
+   * \grechangenextscorelinedim{n}{nom}{valeur}{flag} does: line numbers are
+   * 1-based, names are "spaceabovelines", "spacelinestext" or
+   * "spacebeneathtext", values are in staff intervals.  Consumed (and
+   * cleared) by the next ChantScore.layoutChantLines().
+   */
+  pendingScoreLineDims?: {
+    [line: number]: { [name: string]: number };
+  };
+
+  /**
+   * glyph substitutions, as GregorioTeX's \grechangeglyph does: a glyph code
+   * mapped to the glyph code drawn in its place.  Applied in
+   * GlyphVisualizer.setGlyph(), so it also affects the glyph code that
+   * glyph-code-driven layout reads (inclinatum turns, stropha handling).
+   */
+  glyphSubstitutions: { [glyphCode: string]: GlyphCode };
+
+  /** the color of the neume lines and signs (GregorioTeX's \gregoriocolor) */
+  get neumeLineColor(): string {
+    var styled = this.elementStyles.neumes && this.elementStyles.neumes.color;
+    return styled !== undefined ? styled : this._neumeLineColor;
+  }
+  set neumeLineColor(value: string) {
+    this._neumeLineColor = resolveColor(value);
+  }
+  private _neumeLineColor!: string;
+
+  /** the color of the staff lines (GregorioTeX's \gresetlinecolor) */
+  get staffLineColor(): string {
+    var styled = this.elementStyles.staffLines && this.elementStyles.staffLines.color;
+    return styled !== undefined ? styled : this._staffLineColor;
+  }
+  set staffLineColor(value: string) {
+    this._staffLineColor = resolveColor(value);
+  }
+  private _staffLineColor!: string;
+
+  /** the color of the bar lines */
+  get dividerLineColor(): string {
+    var styled = this.elementStyles.dividers && this.elementStyles.dividers.color;
+    return styled !== undefined ? styled : this._dividerLineColor;
+  }
+  set dividerLineColor(value: string) {
+    this._dividerLineColor = resolveColor(value);
+  }
+  private _dividerLineColor!: string;
+
+  /** the color that fills the counter (negative) forms of glyphs */
+  get negativeFillColor(): string {
+    return this._negativeFillColor;
+  }
+  set negativeFillColor(value: string) {
+    this._negativeFillColor = resolveColor(value);
+  }
+  private _negativeFillColor!: string;
+
+  /**
+   * the background color of the score (GregorioTeX's \grebackgroundcolor);
+   * empty means none, and the svg stays transparent — the default, since a
+   * score meant to be embedded should not paint a background unless asked
+   */
+  get backgroundColor(): string {
+    return this._backgroundColor;
+  }
+  set backgroundColor(value: string) {
+    this._backgroundColor = resolveColor(value);
+  }
+  private _backgroundColor!: string;
 
   /**
    * whether the clef at the start of each line is drawn, as with Gregorio's
@@ -1260,6 +1478,25 @@ export class ChantContext {
    * "visible".
    */
   clefVisibility: ClefVisibility;
+
+  /**
+   * whether the staff lines are drawn (GregorioTeX's \gresetlines): the
+   * layout is the same either way.  Defaults to "visible"; "invisible" and
+   * "phantom" both leave the lines out.
+   */
+  staffLineVisibility: ClefVisibility;
+
+  /**
+   * whether note heads are drawn (GregorioTeX's \gresetnotes): they keep
+   * their room either way.  Defaults to true.
+   */
+  printNotes: boolean;
+
+  /**
+   * whether signs are drawn (GregorioTeX's \greprintsigns): accidentals,
+   * episemata, bars, dividers and the like.  Defaults to true.
+   */
+  printSigns: boolean;
 
   /**
    * how Gabc.applyHeader() writes the number of the mode header (1 to 8), as
@@ -1381,18 +1618,69 @@ export class ChantContext {
 
   scaleDefs: boolean;
 
-  interSyllabicMultiplier: number;
+  /**
+   * GregorioTeX's named distances (tex/gregoriotex-gsp-default.tex), in
+   * staff intervals, with the \grechange… controls as gregorio below.
+   */
+  distances: DistanceStore;
+  private gregorioControls?: GregorioControls;
 
-  accidentalSpaceMultiplier: number;
+  /**
+   * GregorioTeX's \grechange… controls for the named distances: changeDim,
+   * createDim, scaleDim, changeCount, loadSpaceConf and staffSize, as in
+   * tex/gregoriotex-spaces.tex (see Exsurge.Distances.ts)
+   */
+  get gregorio(): GregorioControls {
+    if (!this.gregorioControls) this.gregorioControls = new GregorioControls(this);
+    return this.gregorioControls;
+  }
 
-  interVerbalMultiplier: number;
+  /**
+   * minimum space between puncta of different syllables, in multiples of
+   * intraNeumeSpacing; bound to GregorioTeX's intersyllablespacenotes
+   */
+  get interSyllabicMultiplier(): number {
+    return boundFieldGet(this, "intersyllablespacenotes");
+  }
+  set interSyllabicMultiplier(value: number | string) {
+    boundFieldSet(this, "intersyllablespacenotes", value);
+  }
+
+  /**
+   * space between an accidental and the following note, in multiples of
+   * intraNeumeSpacing; bound to GregorioTeX's alterationspace
+   */
+  get accidentalSpaceMultiplier(): number {
+    return boundFieldGet(this, "alterationspace");
+  }
+  set accidentalSpaceMultiplier(value: number | string) {
+    boundFieldSet(this, "alterationspace", value);
+  }
+
+  /**
+   * space added between puncta of different words, in multiples of
+   * intraNeumeSpacing; bound to GregorioTeX's interwordspacenotes
+   */
+  get interVerbalMultiplier(): number {
+    return boundFieldGet(this, "interwordspacenotes");
+  }
+  set interVerbalMultiplier(value: number | string) {
+    boundFieldSet(this, "interwordspacenotes", value);
+  }
 
   /**
    * the width of each space between neumes that the gabc gives, in multiples
    * of this.intraNeumeSpacing.  /[n] is n times "/", and three or more
-   * slashes are "//" and then "/" for each slash after the second.  The
-   * defaults make a large space (" ") the same as "//"; Gregorio's own widths
-   * are about { "/0": 0.5, "/!": 1, "/": 1, "//": 1.58, " ": 3.16 }.
+   * slashes are "//" and then "/" for each slash after the second.
+   *
+   * While the whole table still has its defaults below, the spaces take
+   * GregorioTeX's named distances instead (see NeumeSpaceDistance in
+   * Exsurge.Gabc.ts — "/0"→halfspace, "/!"→interglyphspace,
+   * "/"→interelementspace, "//"→largerspace, " "→glyphspace), so
+   * gregorio.changeDim() reaches them.  Customize any multiplier and the
+   * whole table keeps its old relative behavior.  The defaults were
+   * approximations of Gregorio's own widths, about
+   * { "/0": 0.5, "/!": 1, "/": 1, "//": 1.58, " ": 3.16 }.
    */
   neumeSpaceMultipliers: { [code in NeumeSpaceCode]: number };
 
@@ -1466,6 +1754,11 @@ export class ChantContext {
     this.clearTextCache();
     listenForFontLoads();
     this.staffLineCount = 4;
+    this.distances = new DistanceStore(GREGORIO_SPACES, () =>
+      this.invalidateNotationLayout()
+    );
+    this.elementStyles = {};
+    this.glyphSubstitutions = {};
     this.textMeasuringStrategy = textMeasuringStrategy;
     this.getFontFilenameForProperties = getFontFilenameForProperties;
     this.defs = {};
@@ -1544,6 +1837,14 @@ export class ChantContext {
     this.minSpaceAboveStaff = 2; // multiple of staffInterval
     this.minSpaceBelowStaff = 1; // multiple of staffInterval
     this.spaceBetweenSystems = 1.5; // multiple of staffInterval
+    this.divisioFinalisSeparation = 2; // multiple of intraNeumeSpacing
+    this.ledgerLineOverhang = 1.0157; // multiple of staffInterval
+    this.custosLedgerLineOverhang = 0.6347; // multiple of staffInterval
+    this.spaceAfterLineClef = 1.25; // multiple of staffInterval
+    this.clefChangeSpace = 1.25; // multiple of staffInterval
+    this.spaceBeforeEolCustos = 0; // multiple of staffInterval
+    this.spaceBeforeInlineCustos = 1.25; // multiple of staffInterval
+    this.noteBarSpace = 1.25; // multiple of staffInterval
 
     // everything depends on the scale of the punctum
     this.glyphPunctumWidth = Glyphs.PunctumQuadratum.bounds.width;
@@ -1557,6 +1858,7 @@ export class ChantContext {
     this.activeClef = null as unknown as Clef;
 
     this.neumeLineColor = "#000";
+    this.staffLineThickness = 1;
     this.staffLineColor = "#000";
     this.dividerLineColor = "#000";
     // fill for the "negative" parts of a glyph (e.g. the hole of a punctum
@@ -1566,8 +1868,12 @@ export class ChantContext {
     // page theme needs to set this rather than style the paths from a
     // stylesheet.
     this.negativeFillColor = "#fff";
+    this.backgroundColor = "";
 
     this.clefVisibility = "visible";
+    this.staffLineVisibility = "visible";
+    this.printNotes = true;
+    this.printSigns = true;
     this.modeNumberSystem = "roman-majuscule";
     this.dropCapLines = 1;
     this.dropCapPosition = "lastbaseline";
@@ -1772,8 +2078,8 @@ export class ChantContext {
 
   setRubricColor(color: string) {
     this.rubricColor = color;
-    this.specialCharProperties.fill = color;
-    this.fontStyleDictionary.c.fill = color;
+    this.specialCharProperties.fill = this.rubricColor;
+    this.fontStyleDictionary.c.fill = this.rubricColor;
     this.clearTextCache();
   }
 
@@ -2030,7 +2336,8 @@ export class ChantContext {
     this.staffInterval = this.glyphPunctumWidth * glyphScaling;
 
     // setup the line weights for the various elements.
-    this.staffLineWeight = Math.ceil((5 * this.staffInterval) / 8) / 5;
+    this.staffLineWeight =
+      (Math.ceil((5 * this.staffInterval) / 8) / 5) * this.staffLineThickness;
     this.neumeLineWeight = this.staffLineWeight; // the weight of connecting lines in the glyphs.
     this.dividerLineWeight = this.neumeLineWeight; // of quarter bar, half bar, etc.
     this.episemaLineWeight = this.neumeLineWeight * 1.25; // of horizontal episemata
@@ -2053,6 +2360,25 @@ export class ChantContext {
     }
 
     this.updateHyphenWidth();
+
+    this.invalidateNotationLayout();
+  }
+
+  /**
+   * marks the notations of the score being laid out (ctxt.notations), and
+   * their score, as needing layout again, for a change to the context that
+   * their layout depends on — the staff size, a named distance, a glyph
+   * substitution — that doesn't go through the score itself.  Without it,
+   * performLayout() would keep the bounds the notations were laid out with
+   * while they are drawn at the new scale.
+   */
+  invalidateNotationLayout() {
+    var notations = this.notations;
+    if (!notations) return;
+    for (var notation of notations) {
+      notation.needsLayout = true;
+      if (notation.score) notation.score.needsLayout = true;
+    }
   }
 
   calculateHeightFromStaffPosition(staffPosition: number) {
@@ -2135,6 +2461,12 @@ export class ChantLayoutElement {
   highlighted: boolean;
   /** leaves the element out of the bounds of the notation it's added to */
   ignoreBounds?: boolean;
+  /**
+   * which kind of element it is for ChantContext.printNotes/printSigns:
+   * "note" for note heads, "sign" for accidentals, episemata, bars and the
+   * like; unset elements are always drawn
+   */
+  printGroup?: "note" | "sign";
 
   constructor() {
     this.bounds = new Rect();
@@ -2230,6 +2562,8 @@ export class DividerLineVisualizer extends VerticalLineVisualizer {
     super();
 
     this.divider = divider;
+    // divider lines are signs for ctxt.printSigns
+    this.printGroup = "sign";
 
     var y0 = ctxt.calculateHeightFromStaffPosition(staffPosition0);
     var y1 = ctxt.calculateHeightFromStaffPosition(staffPosition1);
@@ -2597,6 +2931,8 @@ export class GlyphVisualizer extends ChantLayoutElement {
   setGlyph(ctxt: ChantContext, glyphCode?: GlyphCode | null | "", ownGlyph?: Glyph) {
     if (typeof glyphCode === "undefined" || glyphCode === null || glyphCode === "")
       glyphCode = GlyphCode.None;
+    var substituted = ctxt.glyphSubstitutions[glyphCode];
+    if (substituted !== undefined) glyphCode = substituted;
     const swash = glyphCode.startsWith("Porrectus") ? __porrectusGlyphCodeRegex.exec(glyphCode) : null;
     const glyphId =
       swash && ctxt.glyphMultiplier !== 1
@@ -2836,8 +3172,16 @@ export class NabcNeumes extends ChantLayoutElement {
     this.phantom = phantom;
     let unit = (this.unit = (ctxt.nabcSize * ctxt.staffInterval) / font.unitsPerEm);
     let layout = (this.layout = layoutNabc(items, font, {
-      interElementSpace: (NabcDimensions.interElementSpace * ctxt.staffInterval) / unit,
-      largerSpace: (NabcDimensions.largerSpace * ctxt.staffInterval) / unit,
+      interElementSpace:
+        ((NabcDimensions.interElementSpace +
+          gregorioShiftDelta(ctxt, "nabcinterelementspace", "0.06927cm")) *
+          ctxt.staffInterval) /
+        unit,
+      largerSpace:
+        ((NabcDimensions.largerSpace +
+          gregorioShiftDelta(ctxt, "nabclargerspace", "0.10938cm")) *
+          ctxt.staffInterval) /
+        unit,
       alignment: ctxt.nabcAlignment,
       // (about as wide as ERR is, which is drawn so that it can be seen)
       errorWidth: font.unitsPerEm * NabcNeumes.errorSize * 2
@@ -3116,6 +3460,10 @@ export class CurlyBraceVisualizer extends BraceVisualizer {
       this.accent = new GlyphVisualizer(ctxt, GlyphCode.AcuteAccent);
       this.accent.bounds.x += bounds.x + (x2 - x1) / 2;
       this.accent.bounds.y += bounds.y - ctxt.staffInterval / 4;
+      // GregorioTeX raises the brace's accentus by curlybraceaccentusshift
+      // (-0.05cm by default, so it sits a little lower than the brace top)
+      this.accent.bounds.y -=
+        gregorioShiftDelta(ctxt, "curlybraceaccentusshift", "-0.05cm") * ctxt.staffInterval;
 
       bounds.union(this.accent.bounds);
     }
@@ -5210,21 +5558,25 @@ export class ChoralSign extends TextElement {
       Math.max(0, (ctxt.staffInterval - this.bounds.width) / 2); // center on the note itself
 
     this.bounds.y =
-      ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(this.note, this.positionHint)) + this.origin.y;
+      ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(ctxt, this.note, this.positionHint)) + this.origin.y;
   }
 }
 
 // the staff position of the baseline of a choral sign on note, above it or below it
-function choralSignStaffPosition(note: Note, positionHint: MarkingPositionHint) {
+function choralSignStaffPosition(ctxt: ChantContext, note: Note, positionHint: MarkingPositionHint) {
   let offset: number, staffPosition: number;
   if (positionHint === MarkingPositionHint.Below) {
     offset = -1;
     staffPosition = note.staffPosition + 2 * offset;
     staffPosition += staffPosition % 2 === 0 ? 0.3 : 1;
+    // GregorioTeX lowers a low choral sign by choralsigndownshift
+    staffPosition -= gregorioShiftDelta(ctxt, "choralsigndownshift", "0.00911cm");
   } else {
     offset = 1;
     staffPosition = note.staffPosition + 2 * offset;
     staffPosition += staffPosition % 2 === 0 ? 0.3 : -0.4;
+    // and raises a high one by choralsignupshift
+    staffPosition += gregorioShiftDelta(ctxt, "choralsignupshift", "0.04556cm");
   }
   // if (staffPosition % 2 === 0) staffPosition += offset;
   return staffPosition;
@@ -5265,7 +5617,7 @@ export class NabcChoralSign extends ChantLayoutElement {
     }
     // centered on the note, as a choral sign is
     neumes.moveBy(this.note.bounds.x + Math.max(0, (ctxt.staffInterval - neumes.bounds.width) / 2) - neumes.bounds.x);
-    neumes.setBaseline(ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(this.note, this.positionHint)));
+    neumes.setBaseline(ctxt.calculateHeightFromStaffPosition(choralSignStaffPosition(ctxt, this.note, this.positionHint)));
     this.bounds = neumes.bounds.clone();
   }
 
@@ -5993,7 +6345,7 @@ export class ChantNotationElement extends ChantLayoutElement {
     canvasCtxt.translate(this.bounds.x, 0);
 
     for (var i = 0; i < this.visualizers.length; i++)
-      this.visualizers[i].draw(ctxt);
+      if (visualizerPrinted(this.visualizers[i], ctxt)) this.visualizers[i].draw(ctxt);
 
     for (i = 0; i < this.lyrics.length; i++) {
       let verseNumber = this.lyrics[i].placeVerseNumber();
@@ -6040,9 +6392,10 @@ export class ChantNotationElement extends ChantLayoutElement {
       // (only annotations make more than one svg node)
       let visualizers: Array<SvgElementWithSource | SvgTreeNode> = [];
       for (var i = 0; i < this.visualizers.length; i++)
-        visualizers.push(
-          this.visualizers[i][functionName](ctxt, this) as SvgElementWithSource | SvgTreeNode
-        );
+        if (visualizerPrinted(this.visualizers[i], ctxt))
+          visualizers.push(
+            this.visualizers[i][functionName](ctxt, this) as SvgElementWithSource | SvgTreeNode
+          );
 
       if (functionName === "createSvgTree") {
         inner.push(
@@ -6105,7 +6458,8 @@ export class ChantNotationElement extends ChantLayoutElement {
     if (this.visualizers.length) {
       let visualizers = "";
       for (var i = 0; i < this.visualizers.length; i++)
-        visualizers += this.visualizers[i].createSvgFragment(ctxt, this);
+        if (visualizerPrinted(this.visualizers[i], ctxt))
+          visualizers += this.visualizers[i].createSvgFragment(ctxt, this);
       inner += QuickSvg.createFragment("g", { class: "Notations" }, visualizers);
     }
 

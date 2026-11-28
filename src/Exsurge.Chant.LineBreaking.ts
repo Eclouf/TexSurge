@@ -767,6 +767,7 @@ export class LineBreaker {
       line.notationsStartIndex = i;
     }
     line.startingClef = ctxt.activeClef.clone();
+    line.startingClef.trailingSpace = (c) => c.staffInterval * c.spaceAfterLineClef;
     line.startingClef.performLayout(ctxt);
     if (ctxt.clefVisibility !== "visible" && !startsWithClefChange) line.startingClef.hide(ctxt);
     line.startingClef.bounds.x = line.staffLeft;
@@ -1228,7 +1229,7 @@ export class LineBreaker {
     var custos: (typeof custosKinds)[number] = "never";
     if (line.custos) {
       custos = "own";
-      neumeRight += line.custos.bounds.width + line.custos.leadingSpace;
+      neumeRight += line.custos.bounds.width + ctxt.staffInterval * ctxt.spaceBeforeEolCustos;
       if (line.custos.hasLyrics()) lyricRight = LyricArray.getRight(line.custos.lyrics, false, true);
     } else if (end < notations.length) custos = line.eolCustos(ctxt);
     var right = Math.max(lyricRight, neumeRight);

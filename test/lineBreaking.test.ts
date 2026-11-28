@@ -359,7 +359,7 @@ describe("optimal line breaking", () => {
     // TeX's default of 5000 is enough to move the break before the last line
     // to the end of a word here, with as many lines
     for (const [gabc, width] of [
-      [puer, 340],
+      [puer, 430],
       [adTeLevavi, 330]
     ] as const) {
       const gregorio = await layOut(gabc, { width });

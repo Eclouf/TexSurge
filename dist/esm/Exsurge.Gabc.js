@@ -385,6 +385,13 @@ const TrailingSpaceForAccidental = (ctxt) => ctxt.intraNeumeSpacing * ctxt.accid
 const TrailingSpaceMultiple = (multiplier) => (ctxt) => ctxt.intraNeumeSpacing * multiplier;
 // a space between neumes, from ctxt.neumeSpaceMultipliers, times factor
 const NeumeSpace = (code, factor = 1) => (ctxt) => ctxt.intraNeumeSpacing * ctxt.neumeSpaceMultipliers[code] * factor;
+// GregorioTeX's bound distances, in staff intervals (see Exsurge.Distances)
+const TrailingSpaceForClefChange = (ctxt) => ctxt.staffInterval * ctxt.clefChangeSpace;
+const TrailingSpaceForNoteBar = (ctxt) => ctxt.staffInterval * ctxt.noteBarSpace;
+const TrailingSpaceBeforeInlineCustos = (ctxt) => ctxt.staffInterval * ctxt.spaceBeforeInlineCustos;
+// whether a notation's trailing space is still the default one, so a bound
+// distance can take its place without overriding an explicit gabc space
+const hasDefaultTrailingSpace = (notation) => notation.trailingSpace.isDefault === true;
 // the line that ends the header: two or more %s, as Gregorio allows (after
 // any spaces, which it warns about), and the blank lines after it, which
 // Gregorio also takes
@@ -2581,6 +2588,13 @@ export class Gabc {
                     ctxt.activeClef = notation;
                     if (secondClef)
                         notation.secondClef = secondClef;
+                    // GregorioTeX's clefchangespace goes around the change: after the
+                    // clef, and before it when the space before was the default one
+                    notation.trailingSpace = TrailingSpaceForClefChange;
+                    if (prevNotation &&
+                        hasDefaultTrailingSpace(prevNotation) &&
+                        !prevNotation.isDivider)
+                        prevNotation.trailingSpace = TrailingSpaceForClefChange;
                     if (prevNotation &&
                         prevNotation.trailingSpace.isDefault &&
                         prevNotation.isDivider) {
@@ -2593,9 +2607,19 @@ export class Gabc {
                 else if (notation.trailingSpace.isDefault &&
                     notation instanceof Signs.Custos) {
                     notation.trailingSpace = TrailingSpaceForAccidental;
+                    // spacebeforeinlinecustos: the space before a custos in the line,
+                    // when the space before it was the default one
+                    if (prevNotation && hasDefaultTrailingSpace(prevNotation))
+                        prevNotation.trailingSpace = TrailingSpaceBeforeInlineCustos;
                 }
                 else if (notation.resetsAccidentals)
                     ctxt.activeClef.resetAccidentals();
+                // notebarspace: the space between a note and a bar, when the space
+                // before the bar was the default one
+                if (notation.isDivider &&
+                    prevNotation &&
+                    hasDefaultTrailingSpace(prevNotation))
+                    prevNotation.trailingSpace = TrailingSpaceForNoteBar;
                 // a no-line-break area that starts before a notation that isn't a note starts at it
                 if (nextNoteMarks.includes(markNoLineBreakStart)) {
                     markNoLineBreakStart(notation);

@@ -465,7 +465,9 @@
       else if (f.kind === 'json') {
         try { v = JSON.parse(inp.value); }
         catch (e) { logGregorio('✗ JSON invalide — ' + e.message, 'err'); return; }
-      } else v = inp.value;
+      }
+      else if (f.kind === 'select' && f.num) v = Number(inp.value);
+      else v = inp.value;
       try {
         setPath(ctxt, f.path, v);
         if (ctxt.invalidateNotationLayout) ctxt.invalidateNotationLayout();
@@ -497,7 +499,7 @@
       return {
         label: 'ctxt.' + path,
         hint: hint || '',
-        field: { path: path, kind: opts.kind || 'number', options: opts.options, placeholder: opts.placeholder }
+        field: { path: path, kind: opts.kind || 'number', options: opts.options, placeholder: opts.placeholder, num: opts.num }
       };
     }
 
@@ -871,7 +873,15 @@
       fld('hyphenWidth', 'largeur du trait d\'union'),
       fld('minLyricWordSpacing', 'espacement minimal des mots'),
       fld('finalHyphenDemerits', 'coupure dans un mot en dernière ligne — 5000 = Gregorio'),
-      fld('lineBreaking', 'coupure des lignes de portée', { kind: 'select', options: ['greedy', 'optimal'] })
+      fld('lineBreaking', 'coupure des lignes de portée', { kind: 'select', options: ['greedy', 'optimal'] }),
+      fld('clefChangeSpace', 'lié à clefchangespace'),
+      fld('divisioFinalisSeparation', 'lié à divisiofinalissep — en × intraNeumeSpacing'),
+      fld('spaceAfterLineClef', 'lié'),
+      fld('spaceBeforeEolCustos', 'lié'),
+      fld('spaceBeforeInlineCustos', 'lié'),
+      fld('noteBarSpace', 'lié'),
+      fld('glyphPunctumWidth', 'largeur du glyphe de référence — staffInterval = × glyphScaling (via setGlyphScaling)'),
+      fld('glyphPunctumHeight', 'hauteur du glyphe de référence')
     ]);
 
     section('Portée, lignes & clefs', 'champs ctxt.* / score.*', [
@@ -887,7 +897,34 @@
       fld('clefVisibility', 'visibilité des clefs', { kind: 'select', options: ['visible', 'invisible', 'phantom'] }),
       fld('minLedgerSeparation', 'séparation min des lignes supplémentaires (× staffInterval)'),
       fld('ledgerLineOverhang', 'lié à additionallineswidth'),
-      fld('custosLedgerLineOverhang', 'lié à additionalcustoslineswidth')
+      fld('custosLedgerLineOverhang', 'lié à additionalcustoslineswidth'),
+      fld('ledgerLineHeuristic', 'heuristique des lignes supplémentaires', { kind: 'checkbox' }),
+      fld('staffLineWeight', 'épaisseur portée en px — recalculée par setStaffHeight/setGlyphScaling'),
+      fld('neumeLineWeight', 'poids des traits de neumes — idem'),
+      fld('dividerLineWeight', 'poids des barres — idem'),
+      fld('episemaLineWeight', 'poids des épisémas — idem')
+    ]);
+
+    section('Paroles, césure & mode', 'champs ctxt.*', [
+      fld('lyricCentering', 'centrage des paroles', { kind: 'select', options: ['vowel', 'syllable', 'firstletter'] }),
+      fld('lyricTie', 'liaison entre syllabes', { kind: 'select', options: ['space', 'undertie', 'overtie', 'doubletie'] }),
+      fld('translationCentering', 'centrage des traductions', { kind: 'select', options: ['left', 'center'] }),
+      fld('syllableConnector', 'connecteur de syllabe (trait d\'union)', { kind: 'text' }),
+      fld('eolCustos', 'custos en fin de ligne', { kind: 'select', options: ['auto', 'manual'] }),
+      fld('modeNumberSystem', 'chiffres du mode', { kind: 'select', options: ['roman-majuscule', 'roman-minuscule', 'arabic'] }),
+      fld('minNotesLastLine', 'minimum de notes en dernière ligne'),
+      fld('minSyllablesLastLine', 'minimum de syllabes en dernière ligne'),
+      fld('lyricLines', 'nombre de lignes de paroles réservées'),
+      fld('defaultProtrusionFactor', 'facteur de protrusion par défaut des glyphes'),
+      fld('repeatVerseNumbers', 'répéter les numéros de verset', { kind: 'checkbox' }),
+      fld('italicMeansElision', 'l\'italique marque une élision', { kind: 'checkbox' }),
+      fld('inclinatumLeaning', 'inclinaison des puncta inclinata', { kind: 'checkbox' })
+    ]);
+
+    section('Lettrine (drop cap)', 'champs ctxt.*', [
+      fld('dropCapLines', 'nombre de lignes occupées par la lettrine'),
+      fld('dropCapPosition', 'ancrage vertical', { kind: 'select', options: ['firsttop', 'firstbaseline', 'lastbaseline', 'lastbottom'] }),
+      fld('dropCapAnchor', 'point d\'ancrage', { kind: 'select', options: ['top', 'baseline', 'bottom'] })
     ]);
 
     section('Couleurs (champs historiques)', 'sous elementStyles — priorité : style > champ > défaut', [
@@ -901,9 +938,39 @@
     ]);
 
     section('NABC', 'champs ctxt.* — les fontes nabcFonts se chargent via nabc-*.min.js', [
+      fld('nabcLines', 'lignes NABC (0 = désactivé ; aussi lu depuis l\'en-tête nabc-lines:)'),
       fld('nabcSize', 'taille NABC'),
       fld('nabcAlignment', 'alignement', { kind: 'select', options: ['full', 'neume'] }),
       fld('nabcVisibility', 'visibilité par voix (tableau visible/invisible/phantom)', { kind: 'json' })
+    ]);
+
+    section('Texte & mesure', 'champs ctxt.*', [
+      fld('textMeasuringStrategy', 'mesure du texte', {
+        kind: 'select', num: true,
+        options: [{ value: 0, label: 'Svg' }, { value: 1, label: 'Canvas' }, { value: 2, label: 'OpenTypeJS' }]
+      }),
+      fld('fontLoadTimeout', 'attente max des fontes web (ms)'),
+      fld('pixelRatio', 'ratio de pixels pour le canvas'),
+      fld('scaleDefs', 'defs SVG à l\'échelle glyphScaling', { kind: 'checkbox' }),
+      fld('autoColor', 'couleur automatique des directives', { kind: 'checkbox' }),
+      fld('useExtraTextOnly', 'n\'utiliser que les textes supplémentaires', { kind: 'checkbox' }),
+      fld('startExtraTextOnlyFromFirst', 'textes supplémentaires dès la 1re ligne', { kind: 'checkbox' }),
+      fld('setFontFamilyAttributes', 'attributs de famille de fonte', { kind: 'checkbox' }),
+      {
+        label: 'ctxt.defaultLanguage', hint: 'langue par défaut (segmentation des voyelles, césure…)',
+        controls:
+          '<select id="p-lang">' +
+            ['english', 'latin', 'spanish', 'churchSlavonic', 'hungarian']
+              .map(function(v) { return '<option value="' + v + '">' + v + '</option>'; }).join('') +
+          '</select>',
+        actions: [{ label: 'appliquer', ctx: true, apply: function(c) {
+            var langs = (window.exsurge && exsurge.language) || {};
+            var l = langs[str('p-lang')];
+            if (!l) throw new Error('langue inconnue: ' + str('p-lang'));
+            c.defaultLanguage = l;
+            return 'defaultLanguage = ' + str('p-lang');
+          } }]
+      }
     ]);
 
     section('Rendu & debug', 'champs ctxt.*', [
@@ -913,7 +980,19 @@
 
     section('Avancé (JSON)', 'objets ctxt.* remplacés en entier — exporter la valeur avant d\'éditer', [
       fld('textStyles', 'tailles/fontes/couleurs de chaque type de texte', { kind: 'json' }),
-      fld('fontStyleDictionary', 'styles spéciaux (ex. specialCharProperties)', { kind: 'json' })
+      fld('fontStyleDictionary', 'styles spéciaux (ex. specialCharProperties)', { kind: 'json' }),
+      fld('firstWordStyle', 'style CSS du premier mot', { kind: 'json' }),
+      fld('firstSyllableStyle', 'style CSS de la première syllabe', { kind: 'json' }),
+      fld('firstSyllableInitialStyle', 'style CSS de l\'initiale de la 1re syllabe', { kind: 'json' }),
+      fld('baseTextStyle', 'style de base de tout le texte', { kind: 'json' }),
+      fld('specialCharProperties', 'style CSS des caractères spéciaux', { kind: 'json' }),
+      fld('asteriskProperties', 'style CSS des *', { kind: 'json' }),
+      fld('plusProperties', 'style CSS des +', { kind: 'json' }),
+      fld('specialCharMap', 'caractère → code de glyphe spécial', { kind: 'json' }),
+      fld('specials', 'nom → caractère spécial', { kind: 'json' }),
+      fld('markupSymbolDictionary', 'symbole de balisage → caractère', { kind: 'json' }),
+      fld('textBeforeSpecialChar', 'texte avant un caractère spécial', { kind: 'text' }),
+      fld('textAfterSpecialChar', 'texte après un caractère spécial', { kind: 'text' })
     ]);
 
     // ------------------------------------------------------------------

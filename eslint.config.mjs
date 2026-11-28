@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     // (src/nabc is made by tools/convert-nabc-font.mjs)
-    ignores: ["dist/", "coverage/", "test/.build/", "test/reference/.cache/", "src/nabc/"]
+    ignores: ["dist/", "site/", "coverage/", "test/.build/", "test/reference/.cache/", "src/nabc/"]
   },
   js.configs.recommended,
   tseslint.configs.recommended,

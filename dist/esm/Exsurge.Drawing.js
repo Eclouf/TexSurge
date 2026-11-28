@@ -1815,17 +1815,24 @@ export class GlyphVisualizer extends ChantLayoutElement {
         if (substituted !== undefined)
             glyphCode = substituted;
         const swash = glyphCode.startsWith("Porrectus") ? __porrectusGlyphCodeRegex.exec(glyphCode) : null;
-        const glyphId = swash && ctxt.glyphMultiplier !== 1
+        const baseGlyphId = swash && ctxt.glyphMultiplier !== 1
             ? `Porrectus${swash[1]}x${ctxt.glyphMultiplier}${swash[2] || ""}`
             : glyphCode;
+        const resolvedGlyph = ownGlyph ||
+            (swash
+                ? porrectusGlyph(baseGlyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2])
+                : gregorioGlyph(ctxt, glyphCode));
+        // a glyph drawn from a GregorioTeX font table gets the font spec in its
+        // id: defs are shared per glyphId, so without it switching gregorioFont
+        // would keep drawing (and laying out with) the previous font's outlines
+        const fontKey = !ownGlyph && !swash && ctxt.gregorioFont && resolvedGlyph !== Glyphs[glyphCode]
+            ? ctxt.gregorioFont + "|"
+            : "";
+        const glyphId = fontKey + baseGlyphId;
         if (this.glyphId !== glyphId) {
             this.glyphCode = glyphCode;
             this.glyphId = glyphId;
-            let glyph = (this.glyph =
-                ownGlyph ||
-                    (swash
-                        ? porrectusGlyph(glyphId, Number(swash[1]), ctxt.glyphMultiplier, !!swash[2])
-                        : gregorioGlyph(ctxt, glyphCode)));
+            let glyph = (this.glyph = resolvedGlyph);
             this.porrectusNoteDiff = swash ? Number(swash[1]) : 0;
             // if this glyph hasn't been used yet, then load it up in the defs section for sharing
             if (!ctxt.defs.hasOwnProperty(glyphId)) {

@@ -30,7 +30,8 @@ function layout(
 }
 
 function defPath(svg: string, id: string): string {
-  var m = svg.match(new RegExp('<g id="' + id + '"[^>]*>[\\s\\S]*?<path[^>]*d="([^"]+)"'));
+  // the def id may carry a GregorioTeX font prefix ("gregorio|Punctum…")
+  var m = svg.match(new RegExp('<g id="[^"]*' + id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"[^>]*>[\\s\\S]*?<path[^>]*d="([^"]+)"'));
   assert(m, "no def for " + id);
   return m![1];
 }
@@ -101,6 +102,40 @@ describe("gregorio.gregorioFont (P9)", function() {
     var dGran = defPath(s2.createSvg(c2), "PunctumQuadratum");
     assert.notEqual(dGran, dFont);
     assert.notEqual(dGran, dControl);
+  });
+
+  it("switching gregorioFont on a laid-out score redraws with the new font", function() {
+    // defs are shared per glyphId: the font spec must be part of it, or a
+    // font set after the first layout keeps the JS outlines forever
+    var ctxt = new Drawing.ChantContext();
+    ctxt.setFont("serif", 16, {}, { Regular: font });
+    var score = new Chant.ChantScore(ctxt, Gabc.createMappingsFromSource(ctxt, gabc));
+    score.performLayout(ctxt);
+    score.layoutChantLines(ctxt, 400);
+    var dJs = defPath(score.createSvg(ctxt), "PunctumQuadratum");
+
+    ctxt.gregorio.gregorioFont = "gregorio";
+    ctxt.invalidateNotationLayout();
+    score.performLayout(ctxt);
+    score.layoutChantLines(ctxt, 400);
+    // the font's outlines live under a font-prefixed def id
+    var svgFont = score.createSvg(ctxt);
+    var dFont = defPath(svgFont, "gregorio|PunctumQuadratum");
+    assert.notEqual(dFont, dJs);
+    assert(svgFont.indexOf('xlink:href="#gregorio|PunctumQuadratum"') >= 0 ||
+           svgFont.indexOf('href="#gregorio|PunctumQuadratum"') >= 0,
+           "notes should reference the font's def");
+
+    // and back to the JS outlines
+    ctxt.gregorio.gregorioFont = undefined;
+    ctxt.invalidateNotationLayout();
+    score.performLayout(ctxt);
+    score.layoutChantLines(ctxt, 400);
+    var svgBack = score.createSvg(ctxt);
+    assert.equal(defPath(svgBack, "PunctumQuadratum"), dJs);
+    // the font's def stays in defs (unused) but must not be referenced
+    assert(svgBack.indexOf('href="#gregorio|PunctumQuadratum"') < 0,
+           "the font's def should not be referenced anymore");
   });
 
   it("keeps unmapped glyphs on the JS outlines", function() {

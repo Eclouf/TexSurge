@@ -299,11 +299,19 @@ commande TeX directe, ou seulement une correspondance approximative.
 
 | Champ / méthode | Description |
 |---|---|
-| `ctxt.setFont(famille, taille, styles?, fontes?)` | Définit la fonte des textes et la taille de base ; recalcule `glyphScaling`/`staffInterval`. Accepte un objet `font` factice pour les tests. |
+| `ctxt.setFont(famille, taille=16, baseStyle?, fontDictionary?)` | Définit la fonte des textes et la taille de base ; recalcule `glyphScaling`/`staffInterval`. `baseStyle` → `ctxt.baseTextStyle` (propriétés CSS communes à tout le texte) ; `fontDictionary` → mesure OpenType JS (`textMeasuringStrategy = OpenTypeJS`). Accepte un objet `font` factice pour les tests. |
+| `ctxt.textStyles` / styles par `TextType` | Taille, fonte, couleur de chaque type de texte — **10 types** : `supertitle`, `title`, `subtitle`, `leftRight`, `annotation`, `dropCap`, `al` (above staff), `choralSign`, `lyric`, `translation`. `setFont` les réinitialise sauf `textStyles.dropCap.size`. |
+| `ctxt.fontStyleDictionary` | Styles CSS par tag de balisage : `b` (gras), `i` (italique), `u`/`ul` (souligné), `c` (rubrique), `sc` (**petites capitales**, `font-variant: small-caps`), `tt` (monospace), `v`, `e` (italique 90 %). |
+| `ctxt.markupSymbolDictionary` | Mappe un symbole de balisage vers un tag `fontStyleDictionary` : `*`→`b`, `_`→`i`, `^`→`c`, `%`→`sc` — le markup `%…%` du gabc donne du texte en petites capitales. |
+| `ctxt.specialCharMap` / `ctxt.specialCharText` / `ctxt.specialCharProperties` | Ce que `℣`, `℟`, `*` et `+` affichent, et leurs propriétés (ex. `℣`→`ut`). |
+| `ctxt.specials` / `ctxt.asteriskProperties` / `ctxt.plusProperties` / `ctxt.textBeforeSpecialChar` / `ctxt.textAfterSpecialChar` | Affichage des caractères spéciaux `<sp>…</sp>`, et propriétés du `*`/`+` des paroles. |
+| `ctxt.setRubricColor(couleur)` | Change la couleur des rubriques (`ctxt.rubricColor`, aussi `fontStyleDictionary.c`) — voir §4. |
+| `ctxt.clearTextCache()` | Oublie les mesures de texte et styles fusionnés ; à appeler après avoir modifié `fontStyleDictionary`, `specialCharProperties`, `asteriskProperties`, `plusProperties` ou `specials` directement. |
+| `ctxt.measureCanvasText` / `layoutFontkitText` / `measureOpenTypeText` | Mesure du texte (canvas, fontkit, OpenType) — `layoutFontkitText`/`measureOpenTypeText` prennent un paramètre `smallCaps` qui active la fonction OpenType `smcp`. |
+| `ctxt.setFontFamilyAttributes` | Flag : applique les attributs de famille de fonte aux `<text>` SVG (cf. `Drawing.ts` ~l.4929). |
 | `ctxt.setGlyphScaling(échelle)` | Échelle globale des glyphes et de l'espacement (`staffInterval` en découle). |
 | `ctxt.setStaffHeight(px)` | Hauteur de la portée en px ; réapplique `staffLineThickness` et `glyphScaling`. |
-| `ctxt.textStyles` / styles par `TextType` | Taille, fonte, couleur de chaque type de texte (paroles, rubriques, traductions, annotations…). `setFont` les réinitialise sauf `textStyles.dropCap.size`. |
-| `ctxt.fontStyleDictionary` | Styles spéciaux (ex. `specialCharProperties` pour les caractères rubriques). |
+| `ctxt.hasDefaultDropCapSize()` | `true` tant que `textStyles.dropCap.size` est la taille donnée par `setFont()` (×4 des paroles). |
 
 ### Espacement et mise en page (champs non liés)
 
@@ -324,7 +332,7 @@ commande TeX directe, ou seulement une correspondance approximative.
 | `ctxt.finalHyphenDemerits` | 0 | Démerites TeX pour couper dans un mot en dernière ligne (`5000` = comportement Gregorio) |
 | `ctxt.lineBreaking` | `"greedy"` | `"optimal"` = coupure de lignes par démerites (comme TeX/`LineBreaker`) |
 
-### Couleurs et styles (champs historiques)\n
+### Couleurs et styles (champs historiques)
 | Champ | Défaut | Description |
 |---|---|---|
 | `ctxt.neumeLineColor` | `"#000"` | Couleur des traits de neumes — prioritaire *sous* `elementStyles.neumes` |
@@ -334,6 +342,20 @@ commande TeX directe, ou seulement une correspondance approximative.
 | `ctxt.textColor` | `"#000"` | Couleur des textes |
 | `ctxt.rubricColor` | `"#d00"` | Couleur des rubriques (décision produit : `#d00` conservé vs `#e5352c` TeX en attente) |
 | `ctxt.backgroundColor` | `""` | Fond SVG — voir §4 |
+
+### Lettrines et premiers mots
+
+| Champ / méthode | Description |
+|---|---|
+| `new ChantScore(ctxt, mappings?, useDropCap?)` | `useDropCap` active la lettrine sur la première ligne ; le header gabc `initial-style` (valeurs `0`/`1`/`2`, legacy) le pilote aussi (`1`/`2` = lettrine, `0` = aucune). |
+| `ctxt.dropCapLines` | Nombre de lignes que couvre la lettrine (défaut `1`) ; une fraction compte pour une ligne entière inférieure ; `0` désactive la lettrine. |
+| `ctxt.dropCapPosition` | Où placer la lettrine : `"firsttop"` \| `"firstbaseline"` \| `"lastbaseline"` (défaut) \| `"lastbottom"` — équivalent de `\gresetinitialposition`. |
+| `ctxt.dropCapAnchor` | Quelle partie de la lettrine va à `dropCapPosition` : `"top"` \| `"baseline"` (défaut) \| `"bottom"` — équivalent de `\gresetinitialanchor`. |
+| `ctxt.textStyles.dropCap` | Style de la lettrine : taille ×4 des paroles par défaut (`defaultSize`), `padding` 1 si minimum de chaque côté ; `setFont()` n'écrase la taille que si elle n'a pas été fixée (`hasDefaultDropCapSize()`). |
+| `score.dropCap` / `score.dropCapOnFirstLine(ctxt)` / `score.linesBesideDropCap()` | L'élément `DropCap` généré (première lettre majuscule du premier mot, sauf si balisée `%…%` petites capitales), la condition de placement, et le nombre de lignes à côté de la lettrine. |
+| `ctxt.mergeAnnotationWithTextLeft` | Fonction optionnelle : fusionne l'annotation dans le texte de gauche/droite (sauf si une lettrine est présente). |
+| `ctxt.firstWordStyle` / `firstSyllableStyle` / `firstSyllableInitialStyle` | Propriétés CSS appliquées au **premier mot** des paroles, à la **première syllabe** (après la lettrine éventuelle) et à l'**initiale de la première syllabe** — équivalent JS des styles TeX `firstsyllable`/`initial` de `\grechangestyle`. |
+| `%…%` dans le gabc | Balisage exsurge de **petites capitales** (`fontStyleDictionary.sc`) — `Lyric.generateDropCap()` le détecte pour garder la lettrine en minuscules. |
 
 ### Portée, lignes et NABC
 

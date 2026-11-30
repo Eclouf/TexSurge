@@ -174,10 +174,11 @@
 
     .pv {
       border: 1px solid var(--border); border-radius: 8px;
-      background: #0d1220; min-height: 80px;
+      background: #ffffff; min-height: 80px;
       max-height: 480px; overflow: auto;
       display: flex; justify-content: center; padding: 12px;
     }
+    .pv svg { background: #ffffff; }
     .pv-hint { color: var(--muted); font-size: 0.8rem; align-self: center; }
     .err {
       color: var(--danger); font-family: var(--font-mono);
@@ -618,12 +619,38 @@
           return;
         }
 
+        // taille de fonte proportionnelle à l'intervalle de portée finale :
+        // la config peut changer glyphScaling (\grechangestaffsize), ce qui
+        // sinon laisse le texte minuscule devant une portée immense.
+        // sonde : apply() sur un contexte jetable pour connaître staffInterval
+        var baseCtxt = new exsurge.ChantContext();
+        var baseSI = baseCtxt.staffInterval || 1;
+        var probe = new exsurge.ChantContext();
+        mod.apply(probe);
+        var fontPx = 19.2 * ((probe.staffInterval || baseSI) / baseSI);
+
         var ctxt = new exsurge.ChantContext();
+        // setFont AVANT apply : il remet les tailles par défaut, apply() fait
+        // ensuite primer les textStyles de la config
+        ctxt.setFont("'Crimson Text', serif", fontPx);
+        ctxt.dropCapTextFont = ctxt.lyricTextFont;
+        ctxt.annotationTextFont = ctxt.lyricTextFont;
         mod.apply(ctxt);
         var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, gabcContent);
         var score = new exsurge.ChantScore(ctxt, mappings, true);
         mod.apply(ctxt, score); // annotation & specials
         if (ctxt.invalidateNotationLayout) ctxt.invalidateNotationLayout();
+
+        // même chaîne que distances.html : layout async → lignes → SVG
+        await new Promise(function (resolve, reject) {
+          try {
+            score.performLayoutAsync(ctxt, function () {
+              score.layoutChantLines(ctxt, Math.max(200, pv.clientWidth || 600), function () {
+                resolve();
+              });
+            });
+          } catch (e) { reject(e); }
+        });
 
         pv.innerHTML = "";
         pv.appendChild(score.createSvgNode(ctxt));

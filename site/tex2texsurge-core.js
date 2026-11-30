@@ -419,13 +419,15 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
     grechangestaffsize(args) {
       const n = parseFloat(args[0]?.text);
       if (Number.isNaN(n)) return warn("grechangestaffsize", "", "nombre attendu");
-      // TeX gre@factor (défaut 17) met à l'échelle toutes les dimensions
-      stmts.push(`ctxt.setGlyphScaling(${(n / 17).toFixed(6)}); // \grechangestaffsize : facteur TeX / 17`);
+      // staffSize = n applique le ratio n/17 (17 = taille par défaut) ;
+      // setGlyphScaling() attend le scaling brut (~1/16), pas ce facteur
+      stmts.push(`ctxt.gregorio.staffSize = ${n}; // \grechangestaffsize{${n}}`);
     },
     grechangestafflinethickness(args) {
       const n = parseFloat(args[0]?.text);
       if (Number.isNaN(n)) return warn("grechangestafflinethickness", "", "nombre attendu");
-      stmts.push(`ctxt.staffLineThickness = ${(n / 17).toFixed(6)}; // facteur TeX / 17`);
+      // via gregorio.* : le setter recalcule staffLineWeight & cie
+      stmts.push(`ctxt.gregorio.staffLineThickness = ${(n / 17).toFixed(6)}; // facteur TeX / 17`);
     },
     gresetlyriccentering(args) {
       const v = args[0]?.text.trim();

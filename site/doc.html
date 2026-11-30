@@ -112,6 +112,8 @@
     <a href="index.html">Accueil</a>
     <a href="doc.html" class="active">Documentation</a>
     <a href="test.html">Banc d'essai</a>
+    <a href="distances.html">Distances</a>
+    <a href="convert.html">Convertir</a>
   </nav>
 </header>
 
@@ -431,6 +433,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       30 shifts <code>punctuminclinatum*</code>/<code>inclinatumtonobar*</code>
       des glyphes composites, métriques NABC, <code>emergencystretch</code>…)
       restent enregistrées pour la compatibilité des noms.
+      Voir la page <a href="distances.html">Distances</a> pour une fiche
+      interactive par distance (description, équivalent TeX, aperçu SVG live).
     </div>
 
     <!-- ============ 2. DIMENSIONS ============ -->
@@ -661,9 +665,35 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <li><code>gregoriofont</code> — fontes de glyphes de neumes commutables (les glyphes exsurge sont des chemins SVG). <code>defsymbol</code> est partiellement couvert : les commandes greextra de <code>gregoriotex-symbols.tex</code> sont supportées dans <code>&lt;v&gt;</code> (§6), mais pas les définitions <code>\gredefsymbol</code> personnalisées.</li>
       <li><code>\greprintsigns</code> complet — clefs, custodes, slurs, NABC et textes restent toujours dessinés.</li>
       <li>Variantes no-break des codes espace (<code>/0!</code>, <code>//!</code>…) — le parseur gabc n'expose pas les préfixes <code>!</code> de <code>gregorio_space</code>.</li>
-      <li>Les distances de <code>gsp-default.tex</code> enregistrées mais sans site de consommation (§1.4) : 44 <code>bar@*</code>, 30 shifts <code>punctuminclinatum*</code>, métriques NABC, <code>emergencystretch</code>… — acceptées par <code>changeDim</code>/<code>createDim</code> mais sans effet sur le rendu.</li>
+      <li>Les distances de <code>gsp-default.tex</code> enregistrées mais sans site de consommation (§1.4, liste complète sur la page <a href="distances.html">Distances</a>) — acceptées par <code>changeDim</code>/<code>createDim</code> mais sans effet sur le rendu.</li>
       <li><code>\gresetbarspacing{new|old}</code> — les deux algorithmes de barres TeX (<code>bar@*</code> vs <code>bar@*standalone*</code> + <code>maxbaroffset*</code>) ne sont pas couverts.</li>
       <li><code>\definecolor</code> / <code>\color{nom}</code> — couleurs custom non résolues.</li>
+    </ul>
+
+    <h2 id="s9"><span class="num">9.</span>Convertisseur GregorioTeX → exsurge</h2>
+    <p>
+      L'outil <code>tools/tex2texsurge</code> traduit le préambule d'une
+      partition GregorioTeX (<code>.tex</code>) en module de configuration
+      exsurge (<code>config.js</code>) : distances (<code>\grechangedim</code>,
+      <code>\grecreatedim</code>, <code>\grescaledim</code>), réglages
+      (<code>\greset*</code>), styles (<code>\grechangestyle</code>), couleurs
+      (<code>\definecolor</code>, <code>\color</code>) et textes
+      (<code>\gresetspecial</code>, <code>\greannotation</code>).
+    </p>
+    <ul>
+      <li><strong>En ligne</strong> : la page <a href="convert.html">Convertir</a>
+        exécute le même moteur dans le navigateur — collez le <code>.tex</code>
+        et les <code>.gabc</code>, obtenez <code>config.js</code>,
+        <code>report.md</code> et un aperçu SVG du chant traduit.</li>
+      <li><strong>En ligne de commande</strong> :
+        <code>node tools/tex2texsurge/convert.mjs score.tex [--out dir]</code>.</li>
+      <li>Le moteur partagé vit dans <code>site/tex2texsurge-core.js</code>
+        (ESM pur) ; les commandes non couvertes sont listées dans
+        <code>report.md</code> et dans la page (avertissements groupés).</li>
+      <li>Limites : préambule lu ligne/commande (les <code>\g*</code> dans des
+        arguments de <code>\newcommand</code> ne sont pas vus), fontes
+        <code>\newfontfamily</code> = noms TeX (fournir les woff2 ou accepter le
+        fallback), <code>\greillumination</code> sans équivalent JS.</li>
     </ul>
 
     <hr>

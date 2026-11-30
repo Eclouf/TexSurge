@@ -20,7 +20,7 @@
 
 <p align="center">
   <strong>Statut : Bêta</strong> — le rendu est fonctionnel et vérifié par
-  ~2000 tests ; l'alignement sur GregorioTeX est en cours (voir
+  ~2100 tests ; l'alignement sur GregorioTeX est en cours (voir
   <a href="avancement.md">avancement.md</a>).
 </p>
 
@@ -33,9 +33,11 @@ dans le navigateur (aucune installation) :
 
 | Page | Contenu |
 |---|---|
-| [`site/index.html`](site/index.html) | Présentation du projet et état d'avancement par phase (P0–P11) |
-| [`site/doc.html`](site/doc.html) | Référence des commandes : distances nommées, visibilité, couleurs, glyphes, API d'origine — avec volet latéral |
+| [`site/index.html`](site/index.html) | Présentation du projet et état d'avancement par phase (P0–P11, P12/P13 proposées) |
+| [`site/doc.html`](site/doc.html) | Référence des commandes : distances nommées, visibilité, couleurs, glyphes, convertisseur TeX→exsurge, API d'origine — avec volet latéral |
 | [`site/test.html`](site/test.html) | Banc d'essai : chaque commande `ctxt.gregorio` testable en direct, une par une, avec aperçu SVG immédiat |
+| [`site/distances.html`](site/distances.html) | Les 164 distances nommées : description, commande TeX, héritage exsurge, plage conseillée et aperçu SVG live par distance — régénérer les données avec `node tools/build-distances-data.mjs` |
+| [`site/convert.html`](site/convert.html) | Convertisseur GregorioTeX → exsurge en ligne : collez le `.tex` et les `.gabc`, obtenez `config.js`, `report.md` et un aperçu SVG |
 
 Pour le lancer : `npx serve site` (ou n'importe quel serveur statique) puis
 ouvrir `index.html`. `site/exsurge.min.js` est une copie du build UMD —
@@ -47,16 +49,25 @@ son `.map` dans `site/`.
 - **Rendu gabc → SVG** (ou canvas, ou nœud DOM) : portées, neumes, épisses,
   moras, ictus, lyriques, traductions, NABC, pagination, custodes, clefs.
 - **API `ctxt.gregorio`** : alignement sur les commandes GregorioTeX —
-  ~78 distances nommées (`\grechangedim`, `\grecreatedim`, `\grescaledim`,
+  **164 distances nommées** (`\grechangedim`, `\grecreatedim`, `\grescaledim`,
   `\greloadspaceconf`), échelle de portée (`\grechangestaffsize`),
   épaisseur et visibilité des lignes, `printNotes`/`printSigns`, couleurs
   (`\gresetlinecolor`, `\gregoriocolor`, `\grebackgroundcolor`), styles par
   élément, dimensions par ligne (`\grechangenextscorelinedim`), compteurs et
   substitutions de glyphes.
-- **Distances liées** : les distances consommées par le layout agissent sur
+- **Distances liées** : les ~20 distances consommées par le layout agissent sur
   les champs de `ChantContext` (`interSyllabicMultiplier`,
   `spaceAfterLineClef`, `divisioFinalisSeparation`…) — les modifier par
-  `changeDim` modifie le rendu, et inversement.
+  `changeDim` modifie le rendu, et inversement. Les autres distances restent
+  enregistrées pour compatibilité des noms (voir `docs/commandes.md` §8).
+- **Fontes de neumes** : `gregorio.gregorioFont` commute les 6 specs TeX
+  (`greciliae`/`gregorio`/`granapadano` × `-op`) pour les glyphes simples —
+  extraites des TTF GregorioTeX par `tools/gregorio-fonts/` ; la fonte
+  `greextra` (ornements `<v>`) est embarquée en data URI.
+- **Convertisseur TeX → exsurge** : `tools/tex2texsurge` traduit le préambule
+  `.tex` d'une partition GregorioTeX en `config.js` (distances, styles,
+  couleurs, `\gresetspecial`…) et copie le `.gabc` ; le même moteur tourne
+  dans le navigateur sur `site/convert.html`.
 - **NABC** : neumes de Saint-Gall et de Laon (gregall, gresgmodern, grelaon)
   convertis depuis les fontes de Gregorio.
 
@@ -163,9 +174,13 @@ sur GregorioTeX, la référence.
 - **ESLint** + **typescript-eslint** — lint.
 - **fontkit** / **opentype.js** — mesure des largeurs de texte et conversion
   des fontes NABC (`tools/convert-nabc-font.mjs`).
+- **Python + fontTools** — extraction des glyphes des fontes GregorioTeX
+  (`tools/gregorio-fonts/`) et conversion TTF → modules TS.
 - **tslib**, **conventional-changelog-cli** — runtime helpers et génération
   du CHANGELOG.
-- Site statique (`site/`) sans framework : HTML/CSS/JS vanilla.
+- Site statique (`site/`) sans framework : HTML/CSS/JS vanilla, dont le
+  moteur de conversion `site/tex2texsurge-core.js` partagé avec
+  `tools/tex2texsurge`.
 
 ## Installation développeur
 
@@ -201,7 +216,7 @@ moderne (recommandé).
 La référence complète des commandes et réglages — l'API JavaScript
 d'origine et les commandes alignées GregorioTeX (`\grechangedim`,
 `\gresetlines`, couleurs, dimensions par ligne, glyphes…) — est dans
-[docs/commandes.md](docs/commandes.md), avec la table complète des 78
+[docs/commandes.md](docs/commandes.md), avec la table complète des 164
 distances nommées modifiables, et résumée dans
 [site/doc.html](site/doc.html).
 
@@ -284,6 +299,13 @@ licence SIL Open Font License 1.1, pas sous licence MIT : voir
 [le fichier `LICENSE-OFL.txt`](LICENSE-OFL.txt). Le texte complet de l'OFL est
 aussi en en-tête de chaque fichier `src/nabc/*.ts`, et `package.json` déclare
 `"license": "MIT AND OFL-1.1"`.
+
+Même régime pour `src/gregorioFonts/` : les contours de glyphes des modules
+`greciliae`, `gregorio` et `granapadano` (et variantes `-op`, tables
+`hole`/`hollow`) sont **extraits** des fontes TTF GregorioTeX par
+`tools/gregorio-fonts/` (fontTools) — même licence OFL-1.1 que les fontes
+sources ; `src/greextraFont.ts` embarque la fonte `greextra.ttf` en data URI
+sous la même licence.
 
 Côté GregorioTeX : seules des **données factuelles** ont été reprises pour
 l'API `ctxt.gregorio` — les noms de distances et leurs valeurs par défaut

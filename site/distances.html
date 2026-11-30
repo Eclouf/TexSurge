@@ -1,0 +1,803 @@
+<!doctype html>
+
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>TexSurge-ts — distances nommées</title>
+  <meta name="description" content="Les 164 distances GregorioTeX d'exsurge : description, équivalent TeX, héritage exsurge et aperçu en direct">
+  <link href='https://fonts.googleapis.com/css?family=Crimson+Text:400,700,700italic,400italic' rel='stylesheet' type='text/css'>
+  <style>
+    :root {
+      --bg: #0f1420;
+      --panel: #171e2e;
+      --panel-2: #1e2740;
+      --border: #2a3454;
+      --text: #e6eaf5;
+      --muted: #8b96b8;
+      --accent: #6ea8fe;
+      --accent-2: #7ee0c2;
+      --warn: #f0b429;
+      --danger: #ff7b72;
+      --radius: 10px;
+      --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header img { height: 30px; width: 30px; }
+    header h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+    header .sub { color: var(--muted); font-size: 0.8rem; }
+    header .spacer { flex: 1; }
+    header nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.8rem;
+      padding: 4px 10px; border-radius: 6px;
+    }
+    header nav a:hover { color: var(--text); background: var(--panel-2); }
+    .pill {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 10px; color: var(--muted); background: var(--panel-2);
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 18px 60px; }
+
+    .intro { color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin: 0 0 16px; }
+    .intro code { font-family: var(--font-mono); color: var(--accent-2); font-size: 0.8em; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .stat {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px 12px; color: var(--muted); background: var(--panel);
+    }
+    .stat b { color: var(--text); font-weight: 600; }
+
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .toolbar input[type=search], .toolbar select {
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; font-family: var(--font-ui); font-size: 0.85rem;
+      outline: none;
+    }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; font-family: var(--font-mono); font-size: 0.8rem; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
+    .toolbar label.chk {
+      font-size: 0.8rem; color: var(--muted);
+      display: flex; gap: 6px; align-items: center;
+    }
+    .toolbar input[type=checkbox] { accent-color: var(--accent); }
+
+    details.cat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.cat > summary {
+      list-style: none; cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 600; font-size: 0.92rem;
+      display: flex; align-items: center; gap: 10px;
+      user-select: none;
+    }
+    details.cat > summary::-webkit-details-marker { display: none; }
+    details.cat > summary::before {
+      content: "▸"; color: var(--muted); transition: transform .15s;
+      font-size: 0.8rem;
+    }
+    details.cat[open] > summary::before { transform: rotate(90deg); }
+    details.cat > summary .count {
+      margin-left: auto; font-family: var(--font-mono);
+      font-size: 0.7rem; color: var(--muted); font-weight: 400;
+    }
+    details.cat > summary .count .on { color: var(--accent-2); }
+    .cat-body { padding: 0 16px 16px; }
+
+    /* ---------- carte distance : explication à gauche, aperçu à droite ---------- */
+    .card {
+      border-top: 1px solid var(--border);
+      padding: 14px 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      gap: 16px;
+      align-items: start;
+    }
+    .card.hidden { display: none; }
+    /* l'élément du SVG que la distance déplace, teinté en rouge */
+    .hl-target { fill: #ff7b72 !important; stroke: #ff7b72 !important; }
+    .card-info { min-width: 0; }
+    .card-pv { min-width: 0; }
+    @media (max-width: 860px) {
+      .card { grid-template-columns: 1fr; }
+    }
+    .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .card-head code {
+      font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-2);
+      word-break: break-all;
+    }
+    .badge {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase;
+      border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+      border: 1px solid var(--border); color: var(--muted);
+      background: var(--panel-2);
+    }
+    .badge.on { color: var(--accent-2); border-color: var(--accent-2); }
+    .badge.off { color: var(--warn); border-color: var(--warn); }
+    .badge.ex { color: var(--accent); border-color: var(--accent); }
+    .badge.fixed { color: var(--muted); }
+
+    .desc { font-size: 0.85rem; line-height: 1.5; color: var(--text); margin: 0 0 8px; }
+    .desc code { font-family: var(--font-mono); font-size: 0.78em; color: var(--accent-2); }
+    .meta {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+      margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px;
+    }
+    .meta b { color: var(--text); font-weight: 500; }
+
+    .ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ctl input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+    .ctl input[type=number] {
+      width: 84px;
+      background: #12172a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 8px; font-family: var(--font-mono); font-size: 0.78rem;
+    }
+    .ctl .unit { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+    .ctl .limwarn {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--warn);
+    }
+    button.ghost {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 6px;
+      padding: 5px 10px; font-family: var(--font-ui);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    button.ghost:hover { filter: brightness(1.2); }
+
+    .pv {
+      border: 1px solid var(--border); border-radius: 8px;
+      background: #0d1220; min-height: 60px;
+      max-height: 260px; overflow: auto;
+      display: flex; justify-content: center; padding: 8px;
+    }
+    .pv svg {
+      background: #fff; border-radius: 4px; align-self: flex-start;
+      max-width: none;
+    }
+    .pv .pv-hint {
+      color: var(--muted); font-size: 0.75rem;
+      align-self: center; text-align: center; padding: 14px;
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 14px 10px 50px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.svg" alt="logo TexSurge">
+  <h1>TexSurge-ts <span class="sub">— les 164 distances nommées GregorioTeX</span></h1>
+  <span class="spacer"></span>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="doc.html">Doc</a>
+    <a href="test.html">Banc d'essai</a>
+    <a href="convert.html">Convertir</a>
+  </nav>
+  <span class="pill">GregorioTeX alignment</span>
+  <span class="pill">UMD local</span>
+</header>
+
+<main>
+  <p class="intro">
+    Chaque distance de <code>gsp-default.tex</code> a sa fiche : ce qu'elle modifie,
+    sa commande TeX (<code>\grechangedim</code> / <code>\grecreatedim</code>), son
+    héritage exsurge (<code>→ champ ctxt.*</code> quand elle est liée) et un
+    <b>aperçu SVG en direct</b> — bougez le curseur pour voir l'effet.
+    Le badge <b>actif</b> signifie que la mise en page JS lit réellement la
+    distance. Seules les distances actives ont une fiche interactive ; les
+    autres (enregistrées pour la compatibilité des noms TeX) sont listées
+    en bas de page. Chaque aperçu utilise un exemple gabc qui montre
+    l'aspect concerné — la ligne <b>⚠</b> indique les conditions d'effet
+    (contexte requis) ; aucune borne numérique n'est appliquée aux valeurs.
+  </p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="filtrer par nom, description ou catégorie…">
+    <select id="catfilter"><option value="">toutes les catégories</option></select>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<script type="text/javascript" src="exsurge.min.js"></script>
+<script type="text/javascript" src="nabc-gresgmodern.min.js"></script>
+<script type="text/javascript" src="distances-data.js"></script>
+<script type="text/javascript">
+(function () {
+  "use strict";
+
+  var DATA = window.DISTANCES_DATA || [];
+
+  // valeur par défaut effective (intervalles de portée) de chaque distance,
+  // lue sur un contexte sonde — distance() ne demande aucun layout
+  (function probeDefaults() {
+    try {
+      var probe = new exsurge.ChantContext();
+      DATA.forEach(function (e) {
+        var d = probe.gregorio.distance(e.name);
+        e.dfltSi = d === undefined ? (e.value === null ? 1 : e.value) : d;
+      });
+    } catch (err) {
+      DATA.forEach(function (e) {
+        e.dfltSi = e.value === null ? 1 : e.value;
+      });
+    }
+  })();
+
+  // ------------------------------------------------------------------
+  //  gabarits gabc des aperçus, par catégorie
+  // ------------------------------------------------------------------
+  // en-tête minimal : mode, annotation, lettrine — annotationraise,
+  // manualinitialwidth
+  var MINI_RICH_GABC =
+    "name: T;\n" +
+    "office-part: Introitus;\n" +
+    "annotation:test;\n" +
+    "mode: 8;\n" +
+    "staff-lines: 4;\n" +
+    "language: Latin;\n" +
+    "%%\n" +
+    "(c4) CHris(ffg)tus(f.) *(,) fac(fg)tus(f) est(f') pro(f) no(ghF'ED.g_e)bis(f.)";
+
+  var TEMPLATES = {
+    // deux mots à syllabes — intersyllablespacenotes, interwordspacenotes
+    words: "(c4) Chri(ffg)tus(f.) *(,) fac(fg)tus(f) est(f')",
+    // codes d'espacement de neumes : /0 /! /[n] // espace
+    neumes: "(c4) a(f/0g) b(f/!h) c(f/[2]i) d(f//j) e(f g)",
+    // altérations — alterationspace
+    acc: "(c4) a(gx) b(gy) c(g#) d(fX)",
+    // changements de clef + clef à bémol — clefs/custodes
+    clefs:
+      "(c4) Do(f) re(g) (c2) Fa(h) sol(j) (fb3) La(k) ti(l) (f3) Sol(m) la(n)",
+    // choral signs, liures, épisème — signes & markings
+    signs:
+      "(c4) a(g[cs:P][oslur:0{]) b(h) c(i[oslur:0}]) d(j[uslur:1{]) " +
+      "e(f[uslur:1}]) g(h[oh:m])",
+    // épisèmes accordés — *hepisema*shift (_ = au-dessus, ' = en dessous)
+    epis:
+      "(c4) a(g_[oh:l]) b(h_[oh:h]) c(i_[oh:m]) d(j'_[uh:l]) e(f'_[uh:h]) " +
+      "g(h'_[uh:m]) i(j_[oh:{]k_[oh}])",
+    // accolades — braceshift, curlybraceaccentusshift (cba = accentuée)
+    braces: "(c4) a(f[ob:1;40mm]g) b(h[ub:1;30mm]i) c(j[ocba:1;35mm]k)",
+    // barres — notebarspace, divisiofinalissep (collées à la note :
+    // l'espace par défaut doit rester celui de trailingSpace)
+    bars: "(c4) a(f) b(g)(:) c(h) d(i)(;) e(j) f(k)(::)",
+    // notes hors portée — *lineswidth
+    wide: "(c4) a(A) b(a) c(e) d(p) e(l) f(c) g(j) h(m)",
+    // texte [alt:] + assez de notes pour sauter de ligne — lignes/textes
+    lines:
+      "(c4) a([alt:Primum]f) b(g) c(h) d(i) e(j) f(k) a([alt:Secundum]f) " +
+      "b(g) c(h) d(i) e(j) f(k) a(f) b([alt:Tertium]g) c(h) d(i) e(j) f(k) " +
+      "g(l) h(m) i(n) k(o) l(p) m(A) n(P) o(a) p(p) q(e) r(l) s(c) t(j)",
+    // NABC — nabcinterelementspace (/), nabclargerspace (//)
+    nabc:
+      "nabc-lines: 1;\n" +
+      "%%\n" +
+      "(c4) (f|vi/pu) (g|ta//cl) (h|sc) (j|po)",
+    rich: MINI_RICH_GABC,
+    base: MINI_RICH_GABC
+  };
+
+  // gabarit par distance (prioritaire sur la catégorie) — les 36 actives
+  var DIST_TEMPLATE = {
+    intersyllablespacenotes: "words",
+    interwordspacenotes: "words",
+    alterationspace: "acc",
+    halfspace: "neumes", interglyphspace: "neumes",
+    interelementspace: "neumes", largerspace: "neumes", glyphspace: "neumes",
+    spaceafterlineclef: "lines",
+    clefflatspace: "clefs", clefchangespace: "clefs",
+    spacebeforeinlinecustos: "clefs", spacebeforeeolcustos: "clefs",
+    additionallineswidth: "wide", additionalcustoslineswidth: "clefs",
+    divisiofinalissep: "bars", notebarspace: "bars",
+    choralsigndownshift: "signs", choralsignupshift: "signs",
+    overslurshift: "signs", underslurshift: "signs",
+    braceshift: "braces", curlybraceaccentusshift: "braces",
+    overhepisemalowshift: "epis", overhepisemahighshift: "epis",
+    underhepisemalowshift: "epis", underhepisemahighshift: "epis",
+    hepisemamiddleshift: "epis",
+    spaceabovelines: "lines", spacelinestext: "lines",
+    spacebeneathtext: "lines", abovelinestextraise: "lines",
+    annotationraise: "rich", manualinitialwidth: "rich",
+    nabcinterelementspace: "nabc", nabclargerspace: "nabc"
+  };
+
+  function templateFor(entry) {
+    return entry.template || DIST_TEMPLATE[entry.name] || "base";
+  }
+
+  // distances quasi identiques côté JS : une seule fiche, le curseur
+  // règle toutes les distances du groupe à la fois
+  var GROUPS = [
+    {
+      names: ["choralsigndownshift", "choralsignupshift"],
+      desc: "Cale les choral signs `[cs:]` par rapport à la note : " +
+        "`choralsignupshift` relève ceux placés au-dessus, " +
+        "`choralsigndownshift` abaisse ceux placés en dessous — " +
+        "même mécanisme (`choralSignStaffPosition`). " +
+        "Le curseur règle les deux distances à la fois.",
+      limit: "nécessite un choral sign [cs:]",
+      category: "Signes et markings",
+      template: "signs"
+    },
+    {
+      names: ["overslurshift", "underslurshift"],
+      desc: "Cale les liures : `overslurshift` décale les liures " +
+        "au-dessus `[oslur:]`, `underslurshift` celles " +
+        "en dessous `[uslur:]`. Le curseur règle les deux " +
+        "distances à la fois.",
+      limit: "nécessite une liure [oslur:]/[uslur:]",
+      category: "Signes et markings",
+      template: "signs"
+    },
+    {
+      names: [
+        "hepisemamiddleshift", "overhepisemalowshift",
+        "overhepisemahighshift", "underhepisemalowshift",
+        "underhepisemahighshift"
+      ],
+      desc: "Cale les épisémas accordés `[oh:…]`/`[uh:…]` " +
+        "selon leur position : `hepisemamiddleshift` (m), " +
+        "`overhepisemalowshift` (ol), `overhepisemahighshift` (oh), " +
+        "`underhepisemalowshift` (ul), `underhepisemahighshift` (uh). " +
+        "Le curseur règle les cinq distances à la fois.",
+      limit: "nécessite des épisémas accordés, toutes positions",
+      category: "Épisèmes et moras",
+      template: "epis"
+    }
+  ];
+
+  // sélecteur CSS de l'élément du SVG que la distance déplace — il est
+  // teinté en rouge dans l'aperçu pour montrer ce qui est affecté
+  var HL = {
+    // épisèmes accordés
+    hepisemamiddleshift: ".horizontalEpisema",
+    overhepisemalowshift: ".horizontalEpisema",
+    overhepisemahighshift: ".horizontalEpisema",
+    underhepisemalowshift: ".horizontalEpisema",
+    underhepisemahighshift: ".horizontalEpisema",
+    // choral signs et liures
+    choralsigndownshift: ".choralSign",
+    choralsignupshift: ".choralSign",
+    overslurshift: ".slur",
+    underslurshift: ".slur",
+    // accolades
+    braceshift: ".brace",
+    curlybraceaccentusshift: ".accentedBrace",
+    // NABC
+    nabcinterelementspace: ".nabc",
+    nabclargerspace: ".nabc",
+    // lignes, textes et annotations
+    spaceabovelines: ".staffLine",
+    spacelinestext: ".staffLine",
+    spacebeneathtext: ".staffLine",
+    abovelinestextraise: ".aboveLinesText",
+    annotationraise: ".annotation",
+    manualinitialwidth: ".dropCap",
+    // barres
+    notebarspace: ".dividerLine",
+    divisiofinalissep: ".dividerLine"
+  };
+
+  function hlFor(entry) {
+    return entry.hl || HL[entry.name] || null;
+  }
+
+  // remplace les distances groupées par une entrée synthétique
+  function mergeGroups(entries) {
+    var grouped = {};
+    GROUPS.forEach(function (g) {
+      g.names.forEach(function (n) { grouped[n] = g; });
+    });
+    var out = [], emitted = {};
+    entries.forEach(function (e) {
+      var g = e.active ? grouped[e.name] : null;
+      if (!g) { out.push(e); return; }
+      if (emitted[g.names[0]]) return;
+      emitted[g.names[0]] = true;
+      var members = g.names.map(function (n) {
+        return entries.filter(function (x) { return x.name === n; })[0];
+      }).filter(Boolean);
+      var lo = Math.min.apply(null, members.map(function (m) {
+        return m.bounds ? m.bounds[0] : -3;
+      }));
+      var hi = Math.max.apply(null, members.map(function (m) {
+        return m.bounds ? m.bounds[1] : 3;
+      }));
+      out.push({
+        name: g.names.join(" + "),
+        names: g.names.slice(),
+        desc: g.desc,
+        limit: g.limit,
+        category: g.category,
+        template: g.template,
+        tex: members.map(function (m) { return m.tex; }).filter(Boolean).join(" · "),
+        value: null, field: null, unit: null, scalable: true,
+        active: true, bounds: [lo, hi],
+        hl: members.map(function (m) { return HL[m.name]; })
+          .filter(Boolean).join(",") || null,
+        dfltSi: members[0] ? members[0].dfltSi : 1
+      });
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------
+  //  aperçu live : un ChantContext + ChantScore par carte, rendu paresseux
+  // ------------------------------------------------------------------
+  var previews = new Map(); // card element -> {ctxt, score, box, name, dflt, timer}
+
+  function newContext() {
+    var ctxt = new exsurge.ChantContext();
+    ctxt.setFont("'Crimson Text', serif", 19.2);
+    ctxt.dropCapTextFont = ctxt.lyricTextFont;
+    ctxt.annotationTextFont = ctxt.lyricTextFont;
+    ctxt.textMeasuringStrategy = exsurge.TextMeasuringStrategy.Canvas;
+    // fonte NABC (bundle séparé) pour les aperçus nabc-*
+    if (window.exsurgeNabcGresgmodern)
+      ctxt.nabcFonts = [window.exsurgeNabcGresgmodern.gresgmodern];
+    return ctxt;
+  }
+
+  function buildScore(box, entry) {
+    var gabc = TEMPLATES[templateFor(entry)];
+    var ctxt = newContext();
+    var score;
+    if (gabc.indexOf("%%") >= 0) {
+      var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, gabc);
+      score = new exsurge.ChantScore(ctxt, mappings, true);
+      var header = new exsurge.GabcHeader(gabc);
+      exsurge.Gabc.applyHeader(score, ctxt, header, { legacy: true });
+      var t = score.titles;
+      if (t) {
+        t.setTitle(ctxt, header.name);
+        t.setSupertitle(ctxt, header["office-part"] || header.officePart);
+        t.setTextRight(ctxt, header.composer);
+      }
+    } else {
+      score = new exsurge.ChantScore(
+        ctxt, exsurge.Gabc.createMappingsFromSource(ctxt, gabc), true);
+    }
+    var names = entry.names || [entry.name];
+    var dflts = names.map(function (n) { return ctxt.gregorio.distance(n); });
+    return { ctxt: ctxt, score: score, box: box, name: entry.name,
+             names: names, dflts: dflts, hl: hlFor(entry),
+             dflt: dflts[0], bounds: entry.bounds || null };
+  }
+
+  function drawPreview(pv) {
+    pv.score.performLayoutAsync(pv.ctxt, function () {
+      pv.score.layoutChantLines(pv.ctxt, pv.box.clientWidth, function () {
+        while (pv.box.firstChild) pv.box.removeChild(pv.box.firstChild);
+        pv.box.appendChild(pv.score.createSvgNode(pv.ctxt));
+        // teinte en rouge l'élément que la distance déplace
+        if (pv.hl) {
+          pv.box.querySelectorAll(pv.hl).forEach(function (el) {
+            el.classList.add("hl-target");
+          });
+        }
+      });
+    });
+  }
+
+  function relayoutDebounced(pv) {
+    if (pv.timer) clearTimeout(pv.timer);
+    pv.timer = setTimeout(function () { drawPreview(pv); }, 120);
+  }
+
+  function mountPreview(card, entry) {
+    var box = card.querySelector(".pv");
+    if (!box || previews.has(card)) return;
+    var hint = document.createElement("div");
+    hint.className = "pv-hint";
+    hint.textContent = "aperçu…";
+    box.appendChild(hint);
+    try {
+      var pv = buildScore(box, entry);
+      previews.set(card, pv);
+      box.removeChild(hint);
+      drawPreview(pv);
+      wireControls(card, pv);
+    } catch (e) {
+      hint.textContent = "aperçu impossible : " + e.message;
+      hint.style.color = "var(--danger)";
+    }
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        var card = en.target;
+        io.unobserve(card);
+        var entry = card.__entry;
+        if (entry) mountPreview(card, entry);
+      }
+    });
+  }, { rootMargin: "300px" });
+
+  // ------------------------------------------------------------------
+  //  contrôles : curseur + nombre + réinitialisation
+  // ------------------------------------------------------------------
+  function wireControls(card, pv) {
+    var range = card.querySelector("input[type=range]");
+    var num = card.querySelector("input[type=number]");
+    if (!range || !num) return;
+
+    var d = pv.dflt === undefined || pv.dflt === null ? 1 : pv.dflt;
+    var b = boundsFor(pv, d);
+    range.min = String(b.lo);
+    range.max = String(b.hi);
+    num.min = String(b.lo);
+    num.max = String(b.hi);
+    range.value = String(d);
+    num.value = d.toFixed(2);
+
+    var warnEl = card.querySelector(".limwarn");
+    function flashWarn(msg) {
+      if (!warnEl) return;
+      warnEl.textContent = msg;
+      warnEl.style.display = "";
+      clearTimeout(warnEl._t);
+      warnEl._t = setTimeout(function () { warnEl.style.display = "none"; }, 1800);
+    }
+
+    function apply(v, fromRange) {
+      v = Number(v);
+      if (!isFinite(v)) return;
+      var clamped = Math.min(b.hi, Math.max(b.lo, v));
+      if (clamped !== v) {
+        flashWarn("plage conseillée " + b.lo + " – " + b.hi +
+          " si — valeur bornée (l'API accepte au-delà)");
+        v = clamped;
+      }
+      if (fromRange) num.value = v.toFixed(2);
+      else range.value = String(v);
+      try {
+        pv.names.forEach(function (n) { pv.ctxt.gregorio.changeDim(n, v); });
+        relayoutDebounced(pv);
+      } catch (e) { /* valeur hors limites : ignorée */ }
+    }
+    range.addEventListener("input", function () { apply(range.value, true); });
+    num.addEventListener("change", function () { apply(num.value, false); });
+
+    var reset = card.querySelector("button[data-reset]");
+    if (reset) reset.addEventListener("click", function () {
+      var d = pv.dflt === undefined || pv.dflt === null ? 0 : pv.dflt;
+      num.value = d.toFixed(2);
+      range.value = String(Math.min(Number(range.max), Math.max(Number(range.min), d)));
+      try {
+        for (var i = 0; i < pv.names.length; i++)
+          pv.ctxt.gregorio.changeDim(pv.names[i], pv.dflts[i]);
+        relayoutDebounced(pv);
+      } catch (e) { /* noop */ }
+    });
+  }
+
+  // ------------------------------------------------------------------
+  //  rendu des fiches
+  // ------------------------------------------------------------------
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  // miniature markdown des descriptions (venu de commandes.md)
+  function mdLite(s) {
+    return esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\\\\/g, "\\");
+  }
+
+  // bornes conseillées (data.bounds) élargies pour inclure le défaut réel
+  function boundsFor(pv, d) {
+    if (pv.bounds) {
+      return { lo: Math.min(pv.bounds[0], d), hi: Math.max(pv.bounds[1], d) };
+    }
+    return sliderBounds(d);
+  }
+
+  function sliderBounds(d) {
+    var lo = d < 0 ? d * 2 : -1;
+    var hi = d > 0 ? d * 3 : 2;
+    if (hi - lo < 2) hi = lo + 2;
+    return { lo: lo, hi: hi };
+  }
+
+  function buildCard(entry) {
+    var card = document.createElement("article");
+    card.className = "card";
+    card.__entry = entry;
+
+    var badges = "";
+    if (entry.field)
+      badges += '<span class="badge ex">exsurge → ' + esc(entry.field) + "</span>";
+    if (!entry.scalable)
+      badges += '<span class="badge fixed">fixe (ne scale pas)</span>';
+
+    // défaut effectif en intervalles de portée (sonde au démarrage)
+    var jsDef = entry.dfltSi;
+
+    var meta = "";
+    meta += "<span>TeX <b>" + esc(entry.tex || "—") + "</b></span>";
+    meta += "<span>défaut <b>" + jsDef.toFixed(2) + " si</b></span>";
+    meta += "<span>modifiable en TeX via <b>\\grechangedim{" + esc(entry.name) +
+      "}{…}</b></span>";
+    if (entry.limit)
+      meta += "<span style='color:var(--warn)'>⚠ " + esc(entry.limit) + "</span>";
+    if (entry.bounds)
+      meta += "<span>plage conseillée <b>" + entry.bounds[0] + " – " +
+        entry.bounds[1] + " si</b> (l'API accepte au-delà)</span>";
+
+    // bornes du curseur autour du défaut effectif
+    var d = jsDef;
+    var b = entry.bounds
+      ? { lo: Math.min(entry.bounds[0], d), hi: Math.max(entry.bounds[1], d) }
+      : sliderBounds(d);
+
+    card.innerHTML =
+      '<div class="card-info">' +
+        '<div class="card-head"><code>' + esc(entry.name) + "</code>" + badges + "</div>" +
+        '<p class="desc">' + mdLite(entry.desc || "") + "</p>" +
+        '<div class="meta">' + meta + "</div>" +
+        '<div class="ctl">' +
+          '<input type="range" min="' + b.lo + '" max="' + b.hi + '" step="0.02" value="' + d + '">' +
+          '<input type="number" min="' + b.lo + '" max="' + b.hi + '" step="0.05" value="' + d.toFixed(2) + '">' +
+          '<span class="unit">intervalles de portée</span>' +
+          '<button class="ghost" data-reset>réinit.</button>' +
+          '<span class="limwarn" style="display:none"></span>' +
+        "</div>" +
+      "</div>" +
+      '<div class="card-pv"><div class="pv"><div class="pv-hint">aperçu au premier affichage…</div></div></div>';
+
+    return card;
+  }
+
+  // ------------------------------------------------------------------
+  //  assembly + filtres
+  // ------------------------------------------------------------------
+  var list = document.getElementById("list");
+  var cats = [];
+  var byCat = {};
+  var inactive = [];
+  var entries = mergeGroups(DATA);
+  entries.forEach(function (e) {
+    if (!e.active) { inactive.push(e); return; }
+    if (!byCat[e.category]) { byCat[e.category] = []; cats.push(e.category); }
+    byCat[e.category].push(e);
+  });
+
+  cats.forEach(function (cat) {
+    var entries = byCat[cat];
+    var det = document.createElement("details");
+    det.className = "cat";
+    det.open = true;
+    var sum = document.createElement("summary");
+    sum.innerHTML = esc(cat) +
+      '<span class="count">' + entries.length + "</span>";
+    det.appendChild(sum);
+    var body = document.createElement("div");
+    body.className = "cat-body";
+    entries.forEach(function (e) {
+      var card = buildCard(e);
+      body.appendChild(card);
+      io.observe(card);
+    });
+    det.appendChild(body);
+    list.appendChild(det);
+  });
+
+  // distances enregistrées mais non lues par le layout : liste compacte
+  if (inactive.length) {
+    var det = document.createElement("details");
+    det.className = "cat";
+    var sum = document.createElement("summary");
+    sum.innerHTML = "Distances inertes — enregistrées, pas encore lues par le layout" +
+      '<span class="count">' + inactive.length + "</span>";
+    det.appendChild(sum);
+    var body = document.createElement("div");
+    body.className = "cat-body";
+    body.style.fontSize = "0.78rem";
+    var byIncCat = {};
+    inactive.forEach(function (e) {
+      (byIncCat[e.category] = byIncCat[e.category] || []).push(e);
+    });
+    Object.keys(byIncCat).forEach(function (c) {
+      var p = document.createElement("div");
+      p.style.margin = "10px 0 4px";
+      p.innerHTML = "<b>" + esc(c) + "</b> <span style='color:var(--muted)'>(" +
+        byIncCat[c].length + ")</span>";
+      body.appendChild(p);
+      var wrap = document.createElement("div");
+      wrap.style.display = "flex"; wrap.style.flexWrap = "wrap"; wrap.style.gap = "4px 10px";
+      byIncCat[c].forEach(function (e) {
+        var s = document.createElement("code");
+        s.textContent = e.name;
+        s.style.cssText = "font-family:var(--font-mono);font-size:0.72rem;color:var(--muted)";
+        s.title = (e.desc || "") + (e.limit ? "\n⚠ " + e.limit : "");
+        wrap.appendChild(s);
+      });
+      body.appendChild(wrap);
+    });
+    det.appendChild(body);
+    list.appendChild(det);
+  }
+
+  // stats globales
+  var nActiveRaw = DATA.filter(function (e) { return e.active; }).length;
+  var nActive = entries.filter(function (e) { return e.active; }).length;
+  var nBound = DATA.filter(function (e) { return e.field; }).length;
+  document.getElementById("stats").innerHTML =
+    '<span class="stat"><b>' + DATA.length + "</b> distances au registre</span>" +
+    '<span class="stat"><b>' + nActive + "</b> fiches actives" +
+      (nActiveRaw - nActive ? " (" + (nActiveRaw - nActive) + " distances groupées)" : "") +
+      "</span>" +
+    '<span class="stat"><b>' + nBound + "</b> liées à un champ exsurge</span>" +
+    '<span class="stat"><b>' + inactive.length + "</b> inertes — listées en bas</span>";
+
+  // filtre catégorie
+  var catSel = document.getElementById("catfilter");
+  cats.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c + " (" + byCat[c].length + ")";
+    catSel.appendChild(o);
+  });
+
+  function applyFilter() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var cat = catSel.value;
+    document.querySelectorAll("details.cat").forEach(function (det, i) {
+      var c = cats[i];
+      var visible = 0;
+      det.querySelectorAll(".card").forEach(function (card) {
+        var e = card.__entry;
+        var ok =
+          (!cat || e.category === cat) &&
+          (!q ||
+            e.name.toLowerCase().indexOf(q) >= 0 ||
+            (e.desc || "").toLowerCase().indexOf(q) >= 0 ||
+            e.category.toLowerCase().indexOf(q) >= 0);
+        card.classList.toggle("hidden", !ok);
+        if (ok) visible++;
+      });
+      // la section « inertes » (sans .card) reste toujours visible
+      det.style.display = det.querySelector(".card")
+        ? (visible ? "" : "none")
+        : "";
+    });
+  }
+  document.getElementById("q").addEventListener("input", applyFilter);
+  catSel.addEventListener("change", applyFilter);
+})();
+</script>
+</body>
+</html>

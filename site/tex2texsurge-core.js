@@ -6,6 +6,10 @@
 //   texDir: directory prefix used to resolve \gregorioscore{…} paths
 //   out:    output directory prefix for config.js / report.md / *.gabc
 
+import { GREGORIO_DISTANCE_NAMES } from "./gregorio-distance-names.js";
+
+const KNOWN_DISTANCES = new Set(GREGORIO_DISTANCE_NAMES);
+
 function baseName(p) {
   const s = String(p).replace(/\\/g, "/");
   return s.slice(s.lastIndexOf("/") + 1);
@@ -401,6 +405,11 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
     grechangedim(args) {
       const [name, value, flag] = args.map((a) => a.text.trim());
       if (!name || value === undefined) return warn("grechangedim", "", "arguments manquants");
+      // changeDim() lève une erreur sur un nom inconnu : mieux vaut
+      // avertir à la conversion qu'émettre une instruction qui ferait
+      // échouer tout apply() (et l'aperçu)
+      if (!KNOWN_DISTANCES.has(name))
+        return warn("grechangedim", name, "distance inconnue d'exsurge");
       const f = flag && ["fixed", "scalable", "inherited"].includes(flag) ? `, ${jsStr(flag)}` : "";
       stmts.push(`ctxt.gregorio.changeDim(${jsStr(name)}, ${jsStr(value)}${f});`);
     },
@@ -412,8 +421,10 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
     },
     grescaledim(args) {
       const [name, on] = args.map((a) => a.text.trim());
-      const bool = /^(true|on|1|yes)$/i.test(on) ? "true" : /^(false|off|0|no)$/i.test(on) ? "false" : null;
+      const bool = /^(true|on|1|yes)$/i.test(on) ? true : /^(false|off|0|no)$/i.test(on) ? false : null;
       if (bool === null) return warn("grescaledim", on, "valeur attendue true/false");
+      if (!KNOWN_DISTANCES.has(name))
+        return warn("grescaledim", name, "distance inconnue d'exsurge");
       stmts.push(`ctxt.gregorio.scaleDim(${jsStr(name)}, ${bool});`);
     },
     grechangestaffsize(args) {

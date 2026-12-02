@@ -52,10 +52,11 @@ comportement de mise en page, et inversement.
 
 ### 1.4 Inventaire des distances modifiables
 
-Les 78 distances du registre, avec la valeur TeX par défaut
-(`gsp-default.tex`) et la liaison éventuelle. « Consommée » indique où la
-distance agit dans la mise en page ; « — » = enregistrée mais pas encore
-lue par le layout (modifiable, sans effet visible pour l'instant).
+Les 164 distances du registre (toutes celles de `gsp-default.tex` v6.2.0),
+avec la valeur TeX par défaut et la liaison éventuelle. « Consommée »
+indique où la distance agit dans la mise en page ; « sans équivalent » =
+enregistrée pour compatibilité des noms, sans site de consommation dans le
+layout JS (modifiable, sans effet visible pour l'instant).
 
 #### Espaces entre notes et syllabes
 
@@ -414,6 +415,38 @@ commande TeX directe, ou seulement une correspondance approximative.
 | `score.createDrawable(ctxt)` | Fragment HTML pour insertion DOM |
 | `ctxt.invalidateNotationLayout()` | Force le recalcul du layout des notations (appelé par `changeGlyph`, `changeStyle`…) |
 
+### Réglages avancés
+
+Champs publics de `ChantContext` sans commande TeX directe (ou équivalent
+approché indiqué) :
+
+| Champ / méthode | Défaut | Description |
+|---|---|---|
+| `ctxt.eolCustos` | `"auto"` | `"auto"` : un custos en fin de chaque ligne ayant des notes après ; `"manual"` : seulement après `z+`/`Z+` — équivalent `\greseteolcustos` |
+| `ctxt.modeNumberSystem` | `"roman-majuscule"` | Format du numéro de mode dans le header : `"roman-majuscule"` (`VIII`), `"roman-minuscule"` (`viii`) ou `"arabic"` (`8`) — `\gresetmodenumbersystem` |
+| `ctxt.defaultLanguage` | `language.latin` | Langue utilisée pour le centrage des voyelles et la segmentation des paroles quand une ligne de lyrics n'en précise pas |
+| `ctxt.lyricCentering` | `"vowel"` | Sur quoi chaque lyric est centré sous sa notation : `"vowel"` (segment voyelle de la langue), `"syllable"`, `"firstletter"` — `\gresetlyriccentering` ; le centrage marqué dans le gabc (`{…}`) prime |
+| `ctxt.translationCentering` | `"left"` | `"left"` : la traduction commence au bord gauche de la syllabe ; `"center"` : centrée sous son lyric — `\gresettranslationcentering` |
+| `ctxt.lyricTie` | `"space"` | Rendu du `~` des paroles : `"space"` (espace insécable), `"undertie"`, `"overtie"`, `"doubletie"` (traits de liaison, comme `<sp>ut/ot/dt</sp>`) |
+| `ctxt.repeatVerseNumbers` | `true` | Répète le numéro de verset (`<verseNum>`) sur chaque ligne de paroles d'une portée, comme la première ligne d'un hymne |
+| `ctxt.italicMeansElision` | `true` | Les syllabes finissant en italique sont traitées comme élisions |
+| `ctxt.defaultProtrusionFactor` | `1` | Fraction (0–1) du texte après `<pr>` sans facteur propre pouvant dépasser le bord droit de la portée — `\gresetprotrusionfactor{default}` |
+| `ctxt.useExtraTextOnly` | `true` | Autorise les notations « texte seul » (`TextOnly`) dans une ligne |
+| `ctxt.startExtraTextOnlyFromFirst` | `undefined` | `true` : les lignes de texte-seul commencent après le dernier lyric de la ligne plutôt qu'au début de celle-ci |
+| `ctxt.minNotesLastLine` / `minSyllablesLastLine` | `0` | Indications de coupure de lignes : minimum de notes / syllabes sur la dernière ligne (aident `LineBreaking` en mode optimal) |
+| `ctxt.inclinatumLeaning` | `true` | Les puncta inclinata penchent selon le gabc (`G0`/`G1`/`G2`) ou le contexte des notes voisines ; `false` = tous verticaux |
+| `ctxt.ledgerLineHeuristic` | `true` | Heuristique Gregorio (`\gresetledgerlineheuristic`) : un épizema près d'une ligne de ledger est rapproché de la note quand il n'y a pas de ligne de ledger à cet endroit ; `false` = toujours placé comme s'il y en avait une |
+| `ctxt.scaleDefs` / `setScaleDefs(on)` | `true` | `true` : les glyphes sont pré-redimensionnés dans `<defs>` et référencés par `<use x y>` ; `false` : redimensionnés à chaque `<use transform="scale(…)">` |
+| `ctxt.fontLoadTimeout` | `3000` | Durée (ms) que `performLayoutAsync` attend une fonte de lyrics avant de mettre en page quand même |
+| `ctxt.pixelRatio` | `devicePixelRatio` | Facteur de densité pour le rendu canvas |
+| `ctxt.editable` | `undefined` | Drapeau exposé aux clients pour un mode éditable ; sans effet sur le rendu |
+| `ctxt.autoColor` | `true` | Teinte les paroles de type directive (`LyricType.Directive`) avec `rubricColor` |
+| `ctxt.noteIdPrefix` | `"note-"` | Préfixe des `id` des éléments `<note>` du SVG — à changer quand plusieurs scores coexistent dans une page |
+| `ctxt.defIdPrefix` | `""` | Préfixe des `id`/`class` des defs et du `<style>` des SVG — requis pour inline plusieurs scores de tailles différentes dans une même page (voir le commentaire du champ) |
+| `ctxt.syllableConnector` | `"-"` | Caractère reliant les syllabes d'un mot dans les textes |
+| `ctxt.setMergeAnnotationWithTextLeft(on)` | — | `true` : fusionne l'annotation avec le texte de gauche via `__mergeAnnotationWithTextLeft` (sauf lettrine présente) ; `mergeAnnotationWithTextLeft` est le champ résultant |
+| `ctxt.getFontFilenameForProperties` / `fontDictionary` | — | Fonctions/fournies pour la mesure OpenType JS (`TextMeasuringStrategy.OpenTypeJS`) |
+
 ---
 
 ## 8. Commandes GregorioTeX connues mais **sans équivalent**
@@ -430,8 +463,8 @@ Documenté dans `comparaison-commandes-et-plan.md` — pas (encore) implémenté
 - `\greprintsigns` complet — clefs, custodes, slurs, NABC et textes restent toujours dessinés.
 - Variantes no-break des codes espace (`/0!`, `//!`…) — le parseur gabc
   n'expose pas les préfixes `!` de `gregorio_space`.
-- Les 86 distances de `gsp-default.tex` absentes du registre (§1.4) —
-  ajoutables sans liaison.
+- Le registre connaît les 164 distances de `gsp-default.tex` v6.2.0 ; celles
+  sans site de consommation sont listées « sans équivalent » en §1.4.
 - `\gresetbarspacing{new|old}` — partiellement couvert : `gregorio.barSpacing`
   choisit la famille `bar@*` vs `bar@*standalone*` (voir §Barres), mais
   l'algorithme de justification TeX (`maxbaroffset*`, `interwordspacetext@bars*`,

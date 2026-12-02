@@ -1,7 +1,7 @@
 # Avancement — alignement exsurge sur GregorioTeX
 
 Suivi des phases du plan `comparaison-commandes-et-plan.md`.
-Dernière mise à jour : après P12e (reliquat audité — les 164 distances du registre sont toutes consommées ou documentées « sans équivalent ») ; **P12 complet**, P13 à faire.
+Dernière mise à jour : après P13 (audit complet du projet — docs↔API, tests, code mort, build, git, sécurité) ; **P0–P13 complets**.
 
 ## Légende
 
@@ -31,7 +31,7 @@ Dernière mise à jour : après P12e (reliquat audité — les 164 distances du 
 | **P12c** Kerns composites | Auditer/consommer les kerns des glyphes composites | ✅ | `src/Exsurge.Chant.Markings.ts`, `test/scoreline.test.ts`, `docs/commandes.md` | **Consommées (2)** : `bracketupshift`/`bracketdownshift` — `NoteBracket` : les constantes `0.209`/`-0.279` si sont exactement les distances TeX converties (0,03/0,04 cm) ; delta `gregorioDistanceDelta` ajouté selon la branche (note basse sur ligne/sous portée → up, dans un espace → down ; cas 17 de `glyphraisevalue`). **Sans équivalent (documenté)** : les ~28 `punctuminclinatum*`/`inclinatumtonobar*` — hskips `\GreEndOfGlyph{cas}` choisis par une analyse à 27 cas shapes/hauteurs dans le writer C ; JS positionne les notes d'un neume par les bornes des glyphes, sans kern automatique fonction de la hauteur. Détail : §P12 |
 | **P12d** NABC | Consommer les distances NABC | ✅ | `src/Exsurge.Chant.ChantLine.ts`, `test/scoreline.test.ts`, `docs/commandes.md` | **Consommées (3)** : `abovelinesnabcraise` (baseline du NABC au-dessus), `abovelinesnabcheight` (hauteur réservée → `notationBounds`), `belowlinesnabcheight` (baseline du NABC en dessous) — deltas `gregorioDistanceDelta` dans `layoutNabcLines`. **Sans équivalent (documenté)** : `additionaltopspacenabcthreshold`/`additionalbottomspacenabcthreshold` — compteurs TeX entiers (pas des distances), = `NabcDimensions.aboveThreshold`/`belowThreshold`. Détail : §P12 |
 | **P12e** Reliquat | Consommer le reste du registre et clore la doc « sans équivalent » | ✅ | `docs/commandes.md`, `docs/distances-mapping.md`, `site/` | **Audit exhaustif** : les 164 distances du registre croisées avec les sites `src/` (hors `Distances.ts`) et la doc — tout est consommé ou documenté. **Documentés « sans équivalent »** : `emergencystretch` (paramètre de paragraphe TeX sauvegardé/restauré, `spaces.tex` l.86-120 ; la passe d'urgence JS est déjà illimitée — `LineBreaking.plan` seuil `Infinity`) et les 5 `*punctummorashift` (`line`/`space`/`lineporrectus`/`spaceporrectus`/`spaceamonepes` — hausses `glyphraisevalue` cas 4/8/14 des composites `punctummora`/`porrectuspunctummora`/`amonepespunctummora` ; JS = overlay `Mora` sans composite). Note de couverture ajoutée à `commandes.md` §1 et `distances-mapping.md`. **P12 complet** : les ~140 distances restantes sont toutes traitées. Détail : §P12 |
-| **P13** Audit complet | Revue globale du projet : cohérence docs↔API, couverture de tests, code mort, bundle, hygiène git | ⬜ | à définir | **Périmètre proposé** : (1) `docs/commandes.md` vs surface API réelle (champs `ChantContext`, `ctxt.gregorio`, `textStyles`, `elementStyles`, `tools/tex2texsurge`) — combler les manques comme fait pour polices/lettrines ; (2) couverture tests — commandes sans test, distances sans test de `changeDim`, goldens non couverts ; (3) code mort — exports inutilisés, fichiers orphelins (`debug-*.mjs`, `gen-*.mjs`, `insert-*.mjs`, `retest.mjs` à la racine), deps inutilisées ; (4) build — `dist/` à jour, bundle minifié fonctionnel, taille ; (5) qualité — `tsc`/`eslint` stricts, `any` résiduels ; (6) git — commits propres, `.gitignore`, pas de fichiers générés commités par erreur ; (7) sécurité — pas de secrets, deps à jour |
+| **P13** Audit complet | Revue globale du projet : cohérence docs↔API, couverture de tests, code mort, bundle, hygiène git | ✅ | `docs/commandes.md`, `package.json`, `package-lock.json`, `src/index.ts`, `vitest.config.mts` | **Fait** : audit des 7 points du périmètre + corrections appliquées — doc complétée (164 distances, §7 « Réglages avancés » ~25 champs), `npm audit fix` (14 vuln. devDeps → 0), métadonnées package.json → fork Eclouf/TexSurge, `tslib` + bloc commenté `index.ts` supprimés, `testTimeout` 20 s (2 timeouts flaky `bundle.test.ts`). Détail : §P13 |
 
 ## Détail — P7 Couleurs
 
@@ -116,6 +116,63 @@ P11 sont déjà traitées). Découpage en 5 sous-phases :
   (`tools/build-distances-data.mjs` — parse multi-noms + section
   « Kernes de glyphes composites »), `site/exsurge.min.js` rebuildé.
 
+## Détail — P13 Audit complet
+
+Audit des 7 points du périmètre proposé, avec les corrections appliquées.
+
+### Docs ↔ API
+
+- `docs/commandes.md` §1.4 annonçait « 78 distances » → corrigé en **164**
+  (registre complet `gsp-default.tex` v6.2.0, vérifié dans
+  `GREGORIO_SPACES`) ; §8 citait « 86 distances absentes du registre » →
+  remplacé (toutes enregistrées, non consommées listées « sans équivalent »).
+- §7 complété par une sous-section « Réglages avancés » : ~25 champs publics
+  de `ChantContext` n'y figuraient pas (`eolCustos`, `modeNumberSystem`,
+  `defaultLanguage`, `lyricCentering`, `translationCentering`, `lyricTie`,
+  `repeatVerseNumbers`, `italicMeansElision`, `defaultProtrusionFactor`,
+  `useExtraTextOnly`, `startExtraTextOnlyFromFirst`, `minNotesLastLine` /
+  `minSyllablesLastLine`, `inclinatumLeaning`, `ledgerLineHeuristic`,
+  `scaleDefs`, `fontLoadTimeout`, `pixelRatio`, `editable`, `autoColor`,
+  `noteIdPrefix`, `defIdPrefix`, `syllableConnector`,
+  `setMergeAnnotationWithTextLeft`, `fontDictionary`).
+
+### Tests
+
+- Suite complète : **2182 tests passent**, 239 skipped (reference,
+  conditionnels). Toute la surface `ctxt.gregorio` est couverte ; seul le
+  getter `glyphSubstitutions` n'a pas de test dédié (accès indirect couvert
+  par `changeGlyph`/`resetGlyph`).
+- 2 timeouts flaky dans `test/bundle.test.ts` (5 s dépassés sous charge
+  parallèle, ~5-6 s ; **passe isolément**) → `testTimeout: 20000` dans
+  `vitest.config.mts`.
+
+### Code mort
+
+- `src/index.ts` : ~60 lignes de code legacy commenté (web component
+  `chant-visual`, `document.registerElement`) supprimées.
+- `tslib` retiré des devDependencies (jamais importé, pas d'`importHelpers`).
+- Les scripts orphelins de la racine mentionnés dans le périmètre
+  (`debug-*.mjs`, `gen-*.mjs`…) n'existent plus. 4 `TODO` bénins restants.
+- 11 `any` résiduels, tous justifiés (`unserializeFromJson`, varargs).
+
+### Build
+
+- `dist/` à jour (postérieur au dernier commit src) ; `site/exsurge.min.js`
+  identique à `dist/exsurge.min.js` ; bundle ~527 Ko minifié.
+- `dist/` commité dans git (131 fichiers) — assumé (`npm version` ajoute
+  `dist/`).
+
+### Git / qualité / sécurité
+
+- Arbre propre ; `GregorioRef-1.pdf` et `prompte.md` ignorés (locaux) ;
+  workflows CI/CD volontairement réduits au déploiement Pages.
+- `package.json` : `repository`/`bugs`/`homepage` pointaient vers l'upstream
+  `bbloomf/exsurge` → corrigés vers `Eclouf/TexSurge`.
+- `npm audit fix` : **14 vulnérabilités devDeps → 0** (handlebars, cross-spawn,
+  minimist, terser, minimatch…) ; eslint 10.16, typescript-eslint 8.74.
+  Aucune dépendance runtime → surface d'attaque nulle.
+- `npm run lint` ✅, `npm run test:types` ✅ après les correctifs.
+
 ## Fichiers créés / modifiés
 
 | Fichier | Rôle | Statut |
@@ -149,6 +206,10 @@ P11 sont déjà traitées). Découpage en 5 sous-phases :
 | `docs/commandes.md` | référence complète des commandes P10 (filiation, équivalents TeX, 78 distances) ; P12a : statuts `raresignshift`/`vepisema*`/`minimalinitialwidth` + lignes `noteadditionalspacelinestext`, `interwordspacetext@bars*`, `maxbaroffsettext*@nobar/@eol` | nouveau |
 | `README.md` | lien vers `docs/commandes.md` dans §API Reference | modifié |
 | `comparaison-commandes-et-plan.md` | rapport + plan P0–P10 | existant |
+| `package.json`, `package-lock.json` | P13 : métadonnées → `Eclouf/TexSurge`, `tslib` retiré, `npm audit fix` (0 vuln.) | modifiés |
+| `src/index.ts` | P13 : bloc commenté legacy `chant-visual` supprimé | modifié |
+| `vitest.config.mts` | P13 : `testTimeout: 20000` (timeouts flaky `bundle.test.ts`) | modifié |
+| `docs/commandes.md` | P13 : 164 distances (§1.4/§8) + §7 « Réglages avancés » (~25 champs) | modifié |
 
 ## Vérifications
 
@@ -159,7 +220,7 @@ P11 sont déjà traitées). Découpage en 5 sous-phases :
 | `test/distances.test.ts` | ✅ 17 tests |
 | `test/visibility.test.ts` | ✅ 5 tests |
 | `test/scoreline.test.ts` | ✅ 30 tests (P8 + P4c + P9 + P11 + P12a + P12b + P12c) |
-| Suite complète `vitest run` (Node v26.13.1) | ✅ 2180 tests — P12c : aucun snapshot modifié (delta = 0 par défaut). 1 échec environnement sans rapport : timeout du test bundle `dist/` (build non rebuildé) |
+| Suite complète `vitest run` | ✅ 2182 tests, 0 échec (P13 : `testTimeout` 20 s — les 2 timeouts flaky `bundle.test.ts` sont résolus) ; lint + types ✅ après `npm audit fix` |
 
 ## Prochaines étapes suggérées
 
@@ -192,5 +253,6 @@ P11 sont déjà traitées). Découpage en 5 sous-phases :
    `emergencystretch` et les 5 `*punctummorashift` documentés « sans
    équivalent ». **P12 complet** — toutes les distances du registre sont
    consommées ou documentées.
-9. **P13** — audit complet du projet (docs↔API, couverture tests, code
-   mort, build, qualité, git) ; voir ligne P13.
+9. ~~**P13**~~ — **fait** : audit complet du projet (docs↔API, couverture
+   tests, code mort, build, qualité, git, sécurité) ; voir §P13. Toutes les
+   phases P0–P13 sont livrées.

@@ -3197,7 +3197,8 @@ export class Gabc {
           ctxt.activeClef.resetAccidentals();
 
         // notebarspace: the space between a note and a bar, when the space
-        // before the bar was the default one
+        // before the bar was the default one (the bar@* hskip before the
+        // bar glyph is added in ChantScore, where the notations are flat)
         if (
           notation.isDivider &&
           prevNotation &&

@@ -356,9 +356,12 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>notebarspace</code></td><td>0,31903 cm +</td><td>1,25 si</td><td>→ <code>noteBarSpace</code> — espace note↔barre</td></tr>
       <tr><td><code>spacearoundclefbars</code></td><td>0,03645 cm +</td><td>—</td><td class="tag">sans équivalent — skip de l'algorithme <code>\gresetbarspacing</code> TeX</td></tr>
       <tr><td><code>bar@rubber</code></td><td>0 cm + 0,22787 cm − 0,02 cm</td><td>—</td><td class="tag">sans équivalent — <code>bar@allocation</code>/<code>bar@shift</code></td></tr>
+      <tr><td><code>bar@&lt;type&gt;</code> et <code>bar@&lt;type&gt;@standalone@text|notext</code></td><td>0,18–0,29 cm +</td><td>consommée — hskips avant/après la barre de <code>\gre@writebar</code> : la <code>Divider</code> ajoute le delta <code>gregorioDistanceDelta</code> des deux côtés via <code>extraTrailingSpace</code>. La famille est choisie par <code>gregorio.barSpacing</code> (<code>\gresetbarspacing</code> : <code>"new"</code> → variante <code>standalone</code>, <code>"old"</code> → <code>bar@&lt;type&gt;</code>). Types : virgula/virgulaparen (<code>,</code>/`` ` ``), minimis (<code>^</code>), minima (<code>;</code>), maior (<code>:</code>), finalis (<code>::</code>), dominican (<code>;N</code>/<code>,N</code>). Non couvertes : variantes <code>@short</code>, <code>bar@minor</code>, <code>bar@minimaparen</code>, <code>bar@finalfinalis</code></td></tr>
       <tr><td><code>textbartextspace</code></td><td>0,24611 cm +</td><td>—</td><td class="tag">sans équivalent — ancien algorithme de barres TeX</td></tr>
       <tr><td><code>maxbaroffsettextleft</code></td><td>0,6 cm</td><td>—</td><td class="tag">sans équivalent — décalage max texte/barre, nouvel algorithme</td></tr>
       <tr><td><code>maxbaroffsettextright</code></td><td>0 cm</td><td>—</td><td class="tag">sans équivalent — idem côté droit</td></tr>
+      <tr><td><code>maxbaroffsettext*@nobar/@eol</code> (4)</td><td>12 / 0 cm</td><td>—</td><td class="tag">sans équivalent — variantes sans barre / fin de ligne des limites ci-dessus</td></tr>
+      <tr><td><code>interwordspacetext@bars*</code> (4)</td><td>0,18–0,19 cm</td><td>—</td><td class="tag">sans équivalent — <code>minTextDistance</code>/<code>syllablefinalskip</code> de l'algorithme <code>\gresetbarspacing</code> nouveau</td></tr>
     </table>
 
     <h4>Signes et markings</h4>
@@ -371,7 +374,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>alterationadjustmentbar</code></td><td>0,07 cm</td><td class="tag">sans équivalent — idem</td></tr>
       <tr><td><code>beforealterationspace</code></td><td>0,1 cm</td><td class="tag">sans équivalent — espace minimal clef↔altération au changement de clef TeX</td></tr>
       <tr><td><code>beforelowchoralsignspace</code></td><td>0,04556 cm</td><td class="tag">sans équivalent — skip TeX ; le signe JS est un overlay sans espacement propre</td></tr>
-      <tr><td><code>raresignshift</code></td><td>0,18302 cm</td><td class="tag">sans équivalent — hausse TeX « hauteur arbitraire » (cas 6 de <code>glyphraisevalue</code>) ; JS place les signes rares par règle fixe</td></tr>
+      <tr><td><code>raresignshift</code></td><td>0,18302 cm</td><td>consommée — hausse des signes rares (<code>Accent</code> : accentus, circulus, semicirculus et reversus, cas 6 de <code>glyphraisevalue</code>) ; delta sur la règle <code>note.staffPosition + 1</code></td></tr>
       <tr><td><code>choralsigndownshift</code></td><td>0,00911 cm</td><td>consommée — abaisse un choral sign sous la note (<code>choralSignStaffPosition</code>)</td></tr>
       <tr><td><code>choralsignupshift</code></td><td>0,04556 cm</td><td>consommée — relève un choral sign au-dessus (<code>choralSignStaffPosition</code>)</td></tr>
       <tr><td><code>overslurshift</code></td><td>0,05 cm</td><td>consommée — accent d'accroche du slur au-dessus (<code>Slur.pointOnNote</code>)</td></tr>
@@ -389,8 +392,19 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>underhepisemalowshift</code></td><td>0,02763 cm</td><td>consommée — position <code>ul</code></td></tr>
       <tr><td><code>underhepisemahighshift</code></td><td>0,10981 cm</td><td>consommée — position <code>uh</code></td></tr>
       <tr><td><code>hepisemamiddleshift</code></td><td>0,07206 cm</td><td>consommée — position <code>m</code></td></tr>
-      <tr><td><code>vepisemalowshift</code></td><td>−0,01262 cm</td><td class="tag">sans équivalent — hausse TeX de l'épisème vertical (cas 3 de <code>glyphraisevalue</code>) ; <code>Ictus</code> JS = algorithme de collision propre</td></tr>
-      <tr><td><code>vepisemahighshift</code></td><td>0,06634 cm</td><td class="tag">sans équivalent — idem sur ligne</td></tr>
+      <tr><td><code>vepisemalowshift</code></td><td>−0,01262 cm</td><td>consommée — delta sur l'offset vertical de l'<code>Ictus</code> quand il ne tombe pas sur une ligne (cas 3 de <code>glyphraisevalue</code>)</td></tr>
+      <tr><td><code>vepisemahighshift</code></td><td>0,06634 cm</td><td>consommée — idem quand l'ictus tombe sur une ligne ou une ligne de ledger</td></tr>
+      <tr><td><code>linepunctummorashift</code>, <code>spacepunctummorashift</code></td><td>−0,063 / −0,020 cm</td><td class="tag">sans équivalent — hausses <code>glyphraisevalue</code> du composite <code>punctummora</code> (cas 4) ; JS = overlay <code>Mora</code> sans composite</td></tr>
+      <tr><td><code>lineporrectuspunctummorashift</code>, <code>spaceporrectuspunctummorashift</code></td><td>0,046 / 0 cm</td><td class="tag">sans équivalent — idem pour <code>porrectuspunctummora</code> (cas 8)</td></tr>
+      <tr><td><code>spaceamonepespunctummorashift</code></td><td>0,00183 cm</td><td class="tag">sans équivalent — idem pour la mora d'un ames pes en espace (cas 14)</td></tr>
+    </table>
+
+    <h4>Glyphes composites (kerns TeX)</h4>
+    <table>
+      <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
+      <tr><td><code>punctuminclinatum*</code> / <code>inclinatumtonobar*</code> (~28)</td><td>−0,08 à 0,24 cm +</td><td class="tag">sans équivalent — hskips <code>\GreEndOfGlyph{cas}</code> choisis par une analyse à 27 cas (shapes + hauteurs, <code>gregoriotex-write.c</code>) entre les glyphes d'un neume ; JS positionne les notes par les bornes des glyphes, sans kern automatique</td></tr>
+      <tr><td><code>bracketupshift</code></td><td>0,03 cm</td><td>consommée — <code>NoteBracket</code> : +delta quand la note basse est sur une ligne ou sous la portée (cas 17 « relevé » de <code>glyphraisevalue</code>)</td></tr>
+      <tr><td><code>bracketdownshift</code></td><td>0,04 cm</td><td>consommée — <code>NoteBracket</code> : −delta quand elle est dans un espace (cas 17 « abaissé »)</td></tr>
     </table>
 
     <h4>Lignes, textes et annotations</h4>
@@ -406,9 +420,11 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>annotationraise</code></td><td>0 cm</td><td>consommée — <code>annotationTop()</code> quand une annotation accompagne une lettrine</td></tr>
       <tr><td><code>commentaryseparation</code></td><td>0,05 cm</td><td class="tag">sans équivalent — pas de type « commentary »</td></tr>
       <tr><td><code>commentaryraise</code></td><td>0,2 cm</td><td class="tag">sans équivalent — idem</td></tr>
+      <tr><td><code>noteadditionalspacelinestext</code></td><td>0,14413 cm</td><td class="tag">sans équivalent — espace additionnel sous la portée proportionnel à la profondeur des notes basses (<code>gregoriotex.lua</code>) ; JS dimensionne par les bounds réels</td></tr>
       <tr><td><code>afterinitialshift</code></td><td>0,2457 cm</td><td class="tag">sans équivalent — kern TeX de lettrine ; JS positionne le drop cap via <code>dropCapPlacement</code></td></tr>
       <tr><td><code>beforeinitialshift</code></td><td>0,2457 cm</td><td class="tag">sans équivalent — idem</td></tr>
       <tr><td><code>manualinitialwidth</code></td><td>0 cm</td><td>consommée — si &gt; 0, remplace la largeur mesurée de la lettrine dans <code>lineExtent</code></td></tr>
+      <tr><td><code>minimalinitialwidth</code></td><td>0 cm</td><td>consommée — plancher de la largeur <strong>automatique</strong> de la lettrine dans <code>lineExtent</code> ; ignorée si <code>manualinitialwidth</code> &gt; 0, comme TeX</td></tr>
       <tr><td><code>minimalspaceatlinebeginning</code></td><td>0,05 cm</td><td class="tag">sans équivalent — sert <code>\gre@calculate@bolshift</code>, absent en JS</td></tr>
       <tr><td><code>initialraise</code></td><td>0 cm</td><td class="tag">sans équivalent — positionnement TeX de l'initiale</td></tr>
     </table>
@@ -418,21 +434,36 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
       <tr><td><code>nabcinterelementspace</code></td><td>0,06927 cm +</td><td>consommée — <code>NabcDimensions.interElementSpace</code> dans <code>Exsurge.Drawing.ts</code> (delta via <code>gregorioShiftDelta</code>)</td></tr>
       <tr><td><code>nabclargerspace</code></td><td>0,10938 cm +</td><td>consommée — idem pour <code>largerSpace</code></td></tr>
+      <tr><td><code>abovelinesnabcraise</code></td><td>0,17351 cm</td><td>consommée — delta sur la baseline du NABC au-dessus de la portée (<code>layoutNabcLines</code>)</td></tr>
+      <tr><td><code>abovelinesnabcheight</code></td><td>0,3 cm</td><td>consommée — hauteur réservée au-dessus de la baseline → <code>notationBounds</code></td></tr>
+      <tr><td><code>belowlinesnabcheight</code></td><td>0,6 cm</td><td>consommée — baseline du NABC sous la portée</td></tr>
       <tr><td><code>parskip</code></td><td>0pt + 1pt</td><td class="tag">sans équivalent — espace entre paragraphes TeX ; un score = un paragraphe</td></tr>
       <tr><td><code>lineskip</code></td><td>1pt</td><td class="tag">sans équivalent — colle interligne TeX ; JS empile par hauteur + <code>spaceBetweenSystems</code></td></tr>
       <tr><td><code>baselineskip</code></td><td>14,5pt</td><td class="tag">sans équivalent — baseline-à-baseline TeX ; JS n'a pas de baseline de système</td></tr>
       <tr><td><code>lineskiplimit</code></td><td>0pt</td><td class="tag">sans équivalent — seuil TeX pour basculer sur <code>lineskip</code></td></tr>
+      <tr><td><code>emergencystretch</code></td><td>0pt</td><td class="tag">sans équivalent — paramètre de paragraphe TeX sauvegardé/restauré pendant la gravure ; la passe d'urgence du retour à la ligne JS est déjà illimitée</td></tr>
     </table>
+    <p class="muted" style="font-size:.85rem">
+      Les seuils <code>additionaltopspacenabcthreshold</code> /
+      <code>additionalbottomspacenabcthreshold</code> sont des
+      <strong>compteurs</strong> TeX (intervalles de portée entiers), pas des
+      distances : ils correspondent aux constantes
+      <code>NabcDimensions.aboveThreshold</code> (4) et
+      <code>belowThreshold</code> (1), sans équivalent <code>changeDim</code>.
+    </p>
 
     <div class="note warn-note">
       <strong>Registre complet</strong> : <code>gsp-default.tex</code> v6.2.0
       déclare <strong>164 distances</strong> et <code>GREGORIO_SPACES</code>
       les connaît toutes — <code>changeDim()</code>/<code>createDim()</code>
-      acceptent tous les noms TeX. Celles sans site de consommation
-      (44 <code>bar@*</code> de l'algorithme <code>\gresetbarspacing</code>,
-      30 shifts <code>punctuminclinatum*</code>/<code>inclinatumtonobar*</code>
-      des glyphes composites, métriques NABC, <code>emergencystretch</code>…)
-      restent enregistrées pour la compatibilité des noms.
+      acceptent tous les noms TeX. Depuis P12, chacune est soit
+      <strong>consommée</strong> (liaison de champ ou delta
+      <code>gregorioShiftDelta</code>/<code>gregorioDistanceDelta</code>,
+      ~66 distances agissant sur le rendu ≈ 40 % d'héritage TeX possible)
+      soit <strong>documentée « sans équivalent »</strong> dans les
+      tableaux ci-dessus (kerns <code>punctuminclinatum*</code>/
+      <code>inclinatumtonobar*</code> des composites, justification
+      <code>\gresetbarspacing</code>, paramètres de paragraphe…).
       Voir la page <a href="distances.html">Distances</a> pour une fiche
       interactive par distance (description, équivalent TeX, aperçu SVG live).
     </div>
@@ -476,6 +507,11 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td><code>ctxt.gregorio.printSigns</code> (booléen)</td>
         <td><code>\greprintsigns{…}</code></td>
         <td>Signes : accidentals, épisèmes, moras, ictus, accents, choral signs, barres (toutes), parenthèses de barres, épisème de barre. Les éléments masqués gardent leur place.</td>
+      </tr>
+      <tr>
+        <td><code>ctxt.gregorio.barSpacing</code> (<code>"new"</code>/<code>"old"</code>)</td>
+        <td><code>\gresetbarspacing{…}</code></td>
+        <td>Famille de distances <code>bar@*</code> lue autour des barres : <code>"new"</code> (défaut) → <code>bar@&lt;type&gt;@standalone@text|notext</code>, <code>"old"</code> → <code>bar@&lt;type&gt;</code>. L'effet passe par <code>changeDim</code> sur ces distances.</td>
       </tr>
     </table>
     <p>
@@ -665,8 +701,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <li><code>gregoriofont</code> — fontes de glyphes de neumes commutables (les glyphes exsurge sont des chemins SVG). <code>defsymbol</code> est partiellement couvert : les commandes greextra de <code>gregoriotex-symbols.tex</code> sont supportées dans <code>&lt;v&gt;</code> (§6), mais pas les définitions <code>\gredefsymbol</code> personnalisées.</li>
       <li><code>\greprintsigns</code> complet — clefs, custodes, slurs, NABC et textes restent toujours dessinés.</li>
       <li>Variantes no-break des codes espace (<code>/0!</code>, <code>//!</code>…) — le parseur gabc n'expose pas les préfixes <code>!</code> de <code>gregorio_space</code>.</li>
-      <li>Les distances de <code>gsp-default.tex</code> enregistrées mais sans site de consommation (§1.4, liste complète sur la page <a href="distances.html">Distances</a>) — acceptées par <code>changeDim</code>/<code>createDim</code> mais sans effet sur le rendu.</li>
-      <li><code>\gresetbarspacing{new|old}</code> — les deux algorithmes de barres TeX (<code>bar@*</code> vs <code>bar@*standalone*</code> + <code>maxbaroffset*</code>) ne sont pas couverts.</li>
+      <li>Les distances de <code>gsp-default.tex</code> documentées « sans équivalent » (§1.4) — acceptées par <code>changeDim</code>/<code>createDim</code> mais sans effet sur le rendu (kerns des glyphes composites, justification <code>\gresetbarspacing</code>, paramètres de paragraphe TeX…).</li>
+      <li><code>\gresetbarspacing</code> partiellement couvert — <code>gregorio.barSpacing</code> choisit la famille <code>bar@*</code> lue autour des barres (§3), mais les variantes <code>@short</code>, <code>bar@minor</code>/<code>minimaparen</code>/<code>finalfinalis</code> et l'algorithme de justification TeX (<code>bar@allocation</code>/<code>bar@shift</code>, <code>maxbaroffset*</code>, <code>interwordspacetext@bars*</code>) ne sont pas couverts.</li>
       <li><code>\definecolor</code> / <code>\color{nom}</code> — couleurs custom non résolues.</li>
     </ul>
 

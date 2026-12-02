@@ -2,6 +2,7 @@ import { describe, it } from "vitest";
 import assert from "node:assert";
 import * as Chant from "../src/Exsurge.Chant.js";
 import * as Drawing from "../src/Exsurge.Drawing.js";
+import * as Signs from "../src/Exsurge.Chant.Signs.js";
 import { Gabc } from "../src/Exsurge.Gabc.js";
 import type { Neume } from "../src/Exsurge.Chant.Neumes.js";
 import { texLengthToStaffIntervals } from "../src/texLengths.js";
@@ -523,5 +524,308 @@ describe("slur shift distances (P11)", function() {
     var si = ctxt.staffInterval;
     // a bigger clef-flat space pushes the flat right
     assert(Math.abs(xShifted - xDefault - deltaSi * si) < 0.6);
+  });
+});
+
+describe("sign and initial distances (P12a)", function() {
+  function eachNote(score: Chant.ChantScore, fn: (note: Chant.Note) => void) {
+    score.notations.forEach(function(notation) {
+      var notes = (notation as unknown as { notes?: Chant.Note[] }).notes;
+      if (notes) notes.forEach(fn);
+    });
+  }
+
+  it("raresignshift raises rare signs (accents)", function() {
+    var source = "(c4) a(gr1) b(g) c(h) d(i)";
+    function accentY(setup?: (ctxt: Drawing.ChantContext) => void) {
+      var { score } = layout(setup, source, 400);
+      var y = NaN;
+      eachNote(score, function(note) {
+        if (note.accent) y = note.accent.bounds.y;
+      });
+      assert(!Number.isNaN(y), "no accent found");
+      return y;
+    }
+    var yDefault = accentY();
+    var yShifted = accentY(function(c) {
+      c.gregorio.changeDim("raresignshift", "0.3cm"); // TeX default 0.18302cm
+    });
+    var ctxt = new Drawing.ChantContext();
+    var deltaSi =
+      texLengthToStaffIntervals("0.3cm")! - texLengthToStaffIntervals("0.18302cm")!;
+    var si = ctxt.staffInterval;
+    // a bigger raresignshift raises the sign: its y shrinks
+    assert(Math.abs(yDefault - yShifted - deltaSi * si) < 0.6);
+  });
+
+  it("vepisema shifts move an ictus, on or off a staff line", function() {
+    var source = "(c4) a(g') b(h') c(i') d(j') e(k') f(l')";
+    function ictusData(setup?: (ctxt: Drawing.ChantContext) => void) {
+      var { score, ctxt } = layout(setup, source, 400);
+      var out: { y: number; dim: string; tex: string }[] = [];
+      eachNote(score, function(note) {
+        var ictus = note.ictus;
+        if (!ictus) return;
+        var hint = ictus.positionHint || Drawing.MarkingPositionHint.Below;
+        var sp =
+          note.staffPosition + (hint === Drawing.MarkingPositionHint.Above ? 1 : -1);
+        var onLine =
+          sp % 2 !== 0 &&
+          (Math.abs(ctxt.convertStaffPositionToSymmetric(sp)) < ctxt.staffLineCount ||
+            (note.neume?.ledgerLines || []).some(
+              function(line) {
+                return line.staffPosition === sp;
+              }
+            ));
+        out.push({
+          y: ictus.bounds.y,
+          dim: onLine ? "vepisemahighshift" : "vepisemalowshift",
+          tex: onLine ? "0.06634cm" : "-0.01262cm"
+        });
+      });
+      return { out: out, ctxt: ctxt };
+    }
+    var base = ictusData();
+    assert(base.out.length >= 2, "expected several ictuses, got " + base.out.length);
+    var si = base.ctxt.staffInterval;
+    var dims = Array.from(new Set(base.out.map(function(info) { return info.dim; })));
+    assert.equal(dims.length, 2, "expected both on-line and off-line ictuses: " + dims);
+    dims.forEach(function(dim) {
+      var tex = dim === "vepisemahighshift" ? "0.06634cm" : "-0.01262cm";
+      var shifted = ictusData(function(c) {
+        c.gregorio.changeDim(dim, "0cm");
+      });
+      var deltaSi = texLengthToStaffIntervals("0cm")! - texLengthToStaffIntervals(tex)!;
+      base.out.forEach(function(info, i) {
+        if (info.dim !== dim) return;
+        // bounds.y -= delta * staffInterval
+        assert(Math.abs(info.y - shifted.out[i].y - deltaSi * si) < 0.6, dim);
+      });
+    });
+  });
+
+  it("minimalinitialwidth floors the automatic drop cap width", function() {
+    var source = "(c4) a(f) b(g) c(h) d(i) e(j)";
+    var probe = layout(undefined, source, 400, true);
+    assert(probe.score.dropCap, "no drop cap");
+    var dropWidth = probe.score.dropCap!.bounds.width;
+    var leftDefault = probe.score.lines[0].staffLeft;
+    var padding2 = leftDefault - dropWidth;
+
+    // below the drop cap's width: no effect
+    var small = layout(function(c) {
+      c.gregorio.changeDim("minimalinitialwidth", 10 / c.staffInterval);
+    }, source, 400, true);
+    assert(Math.abs(small.score.lines[0].staffLeft - leftDefault) < 0.6);
+
+    // above it: the floor binds (manualinitialwidth still wins, as in TeX)
+    var target = Math.ceil(dropWidth) + 20;
+    var shifted = layout(function(c) {
+      c.gregorio.changeDim("minimalinitialwidth", target / c.staffInterval);
+    }, source, 400, true);
+    assert(Math.abs(shifted.score.lines[0].staffLeft - (target + padding2)) < 0.6);
+  });
+});
+
+describe("bar distances (P12b)", function() {
+  // the distance from the right of the notation before the first divider to
+  // the left of the next one: both bar@* deviations land inside it
+  function barSpan(source: string, setup?: (ctxt: Drawing.ChantContext) => void) {
+    var { score, ctxt } = layout(setup, source, 600);
+    var notations = score.notations;
+    var i = notations.findIndex(function(n) { return n.isDivider; });
+    assert(i > 0, "no divider in " + source);
+    var bar = notations[i];
+    var prev = notations[i - 1];
+    var next = notations.slice(i + 1).find(function(n) {
+      return !(n instanceof Chant.TextOnly);
+    })!;
+    return { span: next.bounds.x - prev.bounds.right(), ctxt: ctxt };
+  }
+
+  it("bar@*standalone@notext pads both sides of a bar without lyrics", function() {
+    var source = "(c4) a(g) b(h) (,) c(i) d(j)";
+    var base = barSpan(source);
+    var si = base.ctxt.staffInterval;
+    var moved = barSpan(source, function(c) {
+      c.gregorio.changeDim("bar@virgula@standalone@notext", "0.5cm");
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! - texLengthToStaffIntervals("0.2cm")!;
+    // the deviation from TeX's default is added on each side of the bar
+    assert(Math.abs(moved.span - base.span - 2 * deltaSi * si) < 0.6);
+    // the @text variant doesn't apply to a bar without lyrics
+    var other = barSpan(source, function(c) {
+      c.gregorio.changeDim("bar@virgula@standalone@text", "0.5cm");
+    });
+    assert(Math.abs(other.span - base.span) < 0.6);
+  });
+
+  it("bar@*standalone@text applies to a bar with lyrics", function() {
+    var ctxt = new Drawing.ChantContext();
+    var bar = new Signs.QuarterBar();
+    bar.lyrics.push({} as Drawing.Lyric);
+    assert.equal(Signs.barSpaceDistanceName(ctxt, bar), "bar@virgula@standalone@text");
+    bar.lyrics = [];
+    assert.equal(Signs.barSpaceDistanceName(ctxt, bar), "bar@virgula@standalone@notext");
+    // parenthesized bars use the paren distances, whatever the bar type
+    var paren = new Signs.Virgula(false, false);
+    paren.parenthesized = true;
+    assert.equal(Signs.barSpaceDistanceName(ctxt, paren), "bar@virgulaparen@standalone@notext");
+    // the other bar types map to their own distances
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.DivisioMinimis()), "bar@minimis@standalone@notext");
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.HalfBar()), "bar@minima@standalone@notext");
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.FullBar()), "bar@maior@standalone@notext");
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.DominicanBar(1)), "bar@dominican@standalone@notext");
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.DoubleBar()), "bar@finalis@standalone@notext");
+    // the insertion cursor isn't a bar
+    assert.equal(Signs.barSpaceDistanceName(ctxt, new Signs.InsertionCursor()), undefined);
+    // barSpacing only accepts TeX's two algorithms
+    assert.throws(function() {
+      ctxt.gregorio.barSpacing = "bogus" as "new";
+    });
+  });
+
+  it("gregorio.barSpacing = \"old\" uses the plain bar@* distances", function() {
+    var source = "(c4) a(g) b(h) (,) c(i) d(j)";
+    var base = barSpan(source);
+    var si = base.ctxt.staffInterval;
+    var moved = barSpan(source, function(c) {
+      c.gregorio.barSpacing = "old";
+      c.gregorio.changeDim("bar@virgula", "0.5cm");
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! -
+      texLengthToStaffIntervals("0.1823cm plus 0.22787cm minus 0.00469cm")!;
+    assert(Math.abs(moved.span - base.span - 2 * deltaSi * si) < 0.6);
+    // the new-mode distance no longer applies
+    var other = barSpan(source, function(c) {
+      c.gregorio.barSpacing = "old";
+      c.gregorio.changeDim("bar@virgula@standalone@notext", "0.5cm");
+    });
+    assert(Math.abs(other.span - base.span) < 0.6);
+  });
+});
+
+describe("composite glyph distances (P12c)", function() {
+  // the y of the first [[ ]] bracket of the score
+  function bracketY(
+    source: string,
+    setup?: (ctxt: Drawing.ChantContext) => void
+  ) {
+    var { score, ctxt } = layout(setup, source, 400);
+    var y = NaN;
+    score.notations.forEach(function(notation) {
+      ((notation as unknown as { visualizers?: { constructor: { name: string }; bounds: { y: number } }[] })
+        .visualizers || []).forEach(function(v) {
+        if (v.constructor.name === "NoteBracket" && Number.isNaN(y)) y = v.bounds.y;
+      });
+    });
+    assert(!Number.isNaN(y), "no bracket in " + source);
+    return { y: y, ctxt: ctxt };
+  }
+
+  it("bracketupshift raises a bracket on a staff line or below the staff", function() {
+    var source = "(c4) a(b[[c]]d) e(f) g(h)";
+    var base = bracketY(source);
+    var si = base.ctxt.staffInterval;
+    var moved = bracketY(source, function(c) {
+      c.gregorio.changeDim("bracketupshift", "0.5cm"); // TeX default 0.03cm
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! - texLengthToStaffIntervals("0.03cm")!;
+    // bounds.y = -staffPosition * staffInterval, and the shift adds to it
+    assert(Math.abs(moved.y - base.y + deltaSi * si) < 0.6);
+    // a bracket in a space takes bracketdownshift instead
+    var still = bracketY("(c4) a(b[[e]]f) g(h) i(j)", function(c) {
+      c.gregorio.changeDim("bracketupshift", "0.5cm");
+    });
+    var baseSpace = bracketY("(c4) a(b[[e]]f) g(h) i(j)");
+    assert(Math.abs(still.y - baseSpace.y) < 0.6);
+  });
+
+  it("bracketdownshift lowers a bracket in a space", function() {
+    var source = "(c4) a(b[[e]]f) g(h) i(j)";
+    var base = bracketY(source);
+    var si = base.ctxt.staffInterval;
+    var moved = bracketY(source, function(c) {
+      c.gregorio.changeDim("bracketdownshift", "0.5cm"); // TeX default 0.04cm
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! - texLengthToStaffIntervals("0.04cm")!;
+    assert(Math.abs(moved.y - base.y - deltaSi * si) < 0.6);
+  });
+});
+
+describe("NABC distances (P12d)", function() {
+  // two lines of NABC: the first above the staff (voice 0), the second below
+  var nabcSource = "nabc-lines: 2;\n%%\n(c4) a(f|vi|pe) b(g|ta|cl) (::)";
+
+  function nabcLayout(setup?: (ctxt: Drawing.ChantContext) => void) {
+    var { score, ctxt } = layout(
+      function(c) {
+        c.nabcFonts = [gregall];
+        if (setup) setup(c);
+      },
+      nabcSource,
+      600
+    );
+    var baselines: number[][] = [[], []];
+    score.notations.forEach(function(n) {
+      ((n as any).nabcNeumes || []).forEach(function(nabc: any) {
+        baselines[nabc.voice].push(nabc.baseline);
+      });
+    });
+    assert(baselines[0].length > 0 && baselines[1].length > 0, "missing NABC voices");
+    return {
+      ctxt: ctxt,
+      score: score,
+      above: Math.min.apply(null, baselines[0]),
+      below: Math.min.apply(null, baselines[1])
+    };
+  }
+
+  it("abovelinesnabcraise lifts the NABC above the staff", function() {
+    var base = nabcLayout();
+    var si = base.ctxt.staffInterval;
+    var moved = nabcLayout(function(c) {
+      c.gregorio.changeDim("abovelinesnabcraise", "0.5cm"); // TeX default 0.17351cm
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! - texLengthToStaffIntervals("0.17351cm")!;
+    // the baseline moves up (negative y) by the deviation
+    assert(Math.abs(moved.above - base.above + deltaSi * si) < 0.6);
+    // the NABC below the staff is unaffected
+    assert(Math.abs(moved.below - base.below) < 0.6);
+  });
+
+  it("belowlinesnabcheight lowers the NABC below the staff", function() {
+    var base = nabcLayout();
+    var si = base.ctxt.staffInterval;
+    var moved = nabcLayout(function(c) {
+      c.gregorio.changeDim("belowlinesnabcheight", "0.8cm"); // TeX default 0.6cm
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.8cm")! - texLengthToStaffIntervals("0.6cm")!;
+    // the baseline moves down by the deviation
+    assert(Math.abs(moved.below - base.below - deltaSi * si) < 0.6);
+    assert(Math.abs(moved.above - base.above) < 0.6);
+  });
+
+  it("abovelinesnabcheight raises the room reserved above the staff", function() {
+    var base = nabcLayout();
+    var si = base.ctxt.staffInterval;
+    var nbY = function(score: Chant.ChantScore) {
+      return (score.lines[0] as any).notationBounds.y;
+    };
+    var moved = nabcLayout(function(c) {
+      c.gregorio.changeDim("abovelinesnabcheight", "0.5cm"); // TeX default 0.3cm
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.5cm")! - texLengthToStaffIntervals("0.3cm")!;
+    // the reserved height grows, so the line's top bound moves up
+    assert(Math.abs(nbY(moved.score) - nbY(base.score) + deltaSi * si) < 0.6);
+    // shallow NABC glyphs don't push the baseline itself
+    assert(Math.abs(moved.above - base.above) < 0.6);
   });
 });

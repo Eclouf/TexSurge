@@ -138,7 +138,8 @@
     <div class="links">
       <a class="btn primary" href="test.html">Ouvrir le banc d'essai</a>
       <a class="btn ghost" href="doc.html">Lire la documentation</a>
-      <a class="btn ghost" href="https://github.com/bbloomf/exsurge/">GitHub</a>
+      <a class="btn ghost" href="https://github.com/Eclouf/TexSurge">GitHub</a>
+      <a class="btn ghost" href="https://github.com/bbloomf/exsurge/">Repo org</a>
     </div>
   </div>
 
@@ -175,21 +176,21 @@
   <h2>État d'avancement</h2>
   <p style="color:var(--muted);font-size:.88rem">
     Alignement sur GregorioTeX (suivi détaillé dans <code>avancement.md</code>).
-    Statut global : <strong>Bêta</strong> — P0–P11 livrés et vérifiés par
-    ~2100 tests ; P9 reste partiel (<code>\gredefsymbol</code> personnalisés) ;
-    P12 et P13 sont proposées (voir <code>avancement.md</code>).
+    Statut global : <strong>Bêta</strong> — P0–P12 livrés et vérifiés par
+    ~2180 tests ; P9 et P10 restent partiels, P13 est proposée
+    (voir <code>avancement.md</code>).
   </p>
   <div class="progress-wrap">
     <div class="progress-label">
       <span>Alignement GregorioTeX (estimation)</span>
-      <b>≈ 85 %</b>
+      <b>≈ 90 %</b>
     </div>
-    <div class="progress"><div style="width:85%"></div></div>
+    <div class="progress"><div style="width:90%"></div></div>
     <div class="stat-chips">
-      <span class="stat-chip ok">distances actives : <b>36 / 164</b></span>
-      <span class="stat-chip">sans équivalent documenté : <b>128</b></span>
-      <span class="stat-chip ok">reste à auditer : <b>0</b></span>
-      <span class="stat-chip ok">couverture des distances applicables : <b>≈ 90 %</b></span>
+      <span class="stat-chip ok">distances actives : <b>66 / 164</b></span>
+      <span class="stat-chip">sans équivalent documenté : <b>98</b></span>
+      <span class="stat-chip ok">distances traitées : <b>164 / 164</b></span>
+      <span class="stat-chip ok">héritage TeX possible : <b>≈ 40 %</b></span>
     </div>
   </div>
   <table>
@@ -206,7 +207,7 @@
     <tr><td>P9</td><td>Glyphes (<code>changeGlyph</code> ; symboles greextra dans <code>&lt;v&gt;</code> avec la fonte embarquée ; <code>gregorioFont</code> : 6 specs TeX pour les glyphes à équivalent simple)</td><td class="st part">🟡 partiel</td></tr>
     <tr><td>P10</td><td>Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st part">🟡 partiel</td></tr>
     <tr><td>P11</td><td>Distances dormantes : 17 consommées (shifts de slur, choral signs, accolades, épisémas, lignes/textes, NABC, clef→bémol) ; le reste documenté « sans équivalent » — plus aucune distance inactive</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P12</td><td>Distances restantes : consommer les ~140 distances enregistrées mais non lues par le layout (sous-phases proposées : signes/textes, barres <code>\gresetbarspacing</code>, kerns de glyphes composites, NABC, reliquat)</td><td class="st todo">⬜ proposé</td></tr>
+    <tr><td>P12</td><td>Distances restantes — <strong>fait</strong> en 5 sous-phases : P12a signes/textes (4 consommées), P12b barres <code>bar@*</code> via <code>gregorio.barSpacing</code> (<code>\gresetbarspacing</code>), P12c kerns composites (<code>bracket*shift</code>), P12d NABC (3 hauteurs), P12e reliquat — les 164 distances sont toutes consommées ou documentées « sans équivalent »</td><td class="st ok">✅ fait</td></tr>
     <tr><td>P13</td><td>Audit complet : cohérence docs↔API, couverture de tests, code mort, build, hygiène git</td><td class="st todo">⬜ proposé</td></tr>
   </table>
 

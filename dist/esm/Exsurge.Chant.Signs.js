@@ -24,6 +24,7 @@
 //
 import { Rect, Step } from "./Exsurge.Core.js";
 import { ChantNotationElement, DividerLineVisualizer, GlyphCode, GlyphVisualizer, RoundBraceVisualizer } from "./Exsurge.Drawing.js";
+import { gregorioDistanceDelta } from "./Exsurge.Distances.js";
 // adds a sign to a notation between parentheses (Gregorio's parenthesized
 // accidentals and bars): an open one at the sign's left, which moves right
 // to make room for it, and a close one at its right, each as tall as the
@@ -136,6 +137,50 @@ export class Custos extends ChantNotationElement {
         }
     }
 }
+// ---- bar spacing (GregorioTeX's \gresetbarspacing) ----
+/**
+ * the base of the bar@* distances a divider uses, or undefined for
+ * dividers that aren't bars (InsertionCursor)
+ */
+function barSpaceBase(divider) {
+    if (divider instanceof QuarterBar || divider instanceof Virgula)
+        return divider.parenthesized ? "virgulaparen" : "virgula";
+    if (divider instanceof DivisioMinimis)
+        return "minimis";
+    if (divider instanceof HalfBar)
+        return "minima";
+    if (divider instanceof FullBar)
+        return "maior";
+    if (divider instanceof DominicanBar)
+        return "dominican";
+    if (divider instanceof DoubleBar)
+        return "finalis";
+    return undefined;
+}
+/**
+ * the registered distance a divider's spacing comes from, or undefined:
+ * TeX's "new" algorithm picks bar@<base>@standalone@text|notext (text when
+ * the bar has a lyric under it), "old" the plain bar@<base>.  The @short
+ * variants need TeX's far-pitch detection, which exsurge doesn't have.
+ */
+export function barSpaceDistanceName(ctxt, divider) {
+    const base = barSpaceBase(divider);
+    if (!base)
+        return undefined;
+    if (ctxt.barSpacing === "old")
+        return `bar@${base}`;
+    return `bar@${base}@standalone@${divider.hasLyrics() ? "text" : "notext"}`;
+}
+/**
+ * how far the bar@* distance of `divider` is from TeX's default, in user
+ * units; 0 when the divider has no bar distance or the distance is at its
+ * default.  TeX pads the bar glyph on both sides with the full distance,
+ * so callers add this delta to the spacing on each side.
+ */
+export function barSpaceDeltaPx(ctxt, divider) {
+    const name = barSpaceDistanceName(ctxt, divider);
+    return name === undefined ? 0 : gregorioDistanceDelta(ctxt, name) * ctxt.staffInterval;
+}
 /*
  * Divider
  */
@@ -147,6 +192,11 @@ export class Divider extends ChantNotationElement {
         this.hasVerticalEpisema = false;
         this.high = high;
         this.resetsAccidentals = true;
+        // bar@* distances: TeX pads a bar on both sides; exsurge adds only the
+        // deviation from TeX's default to the existing spacing (the hskip after
+        // the bar glyph; the one before goes on the previous notation's
+        // extraTrailingSpace, in ChantScore where the notations are flat)
+        this.extraTrailingSpace = (ctxt) => barSpaceDeltaPx(ctxt, this);
     }
     performLayout(ctxt) {
         super.performLayout(ctxt);

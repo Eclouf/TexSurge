@@ -130,6 +130,22 @@ var DISTANCES_DATA = [
   ]
  },
  {
+  "name": "interwordspacetext@bars",
+  "tex": "0.18cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Espaces entre notes et syllabes",
+  "desc": "sans équivalent — `minTextDistance`/`syllablefinalskip`/`text@requirement` de l'algorithme `\\gresetbarspacing` nouveau (`spaces.tex` l.283-293, 1027-1041) ; JS n'a pas de placement texte↔barre",
+  "limit": null,
+  "bounds": [
+   0,
+   5
+  ]
+ },
+ {
   "name": "interwordspacetext@euouae",
   "tex": "0.8ex plus 0.1cm minus 0.05cm",
   "value": null,
@@ -459,7 +475,7 @@ var DISTANCES_DATA = [
   "active": false,
   "category": "Barres et séparations",
   "desc": "sans équivalent — composante rubber du calcul `bar@allocation`/`bar@shift` (`syllable.tex` l.1393/1502, `spaces.tex` l.1432)",
-  "limit": null,
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -568,10 +584,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre dominicaine dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre dominicaine dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -584,10 +600,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre dominicaine seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre dominicaine seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -600,10 +616,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre dominicaine seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre dominicaine seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -618,8 +634,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre double finale dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre double finale dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -634,8 +650,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre double finale seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre double finale seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -650,8 +666,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre double finale seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre double finale seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -664,10 +680,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre finale dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre finale dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -680,10 +696,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre finale seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre finale seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -696,10 +712,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre finale seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre finale seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -712,10 +728,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre majeure dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre majeure dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -728,10 +744,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre majeure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre majeure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -744,10 +760,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre majeure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre majeure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -760,10 +776,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -778,8 +794,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -792,10 +808,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -810,8 +826,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -824,10 +840,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -842,8 +858,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -858,8 +874,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -874,8 +890,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -890,8 +906,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -906,8 +922,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -922,8 +938,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -938,8 +954,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure à parenthèse (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure à parenthèse (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -952,10 +968,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -970,8 +986,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -984,10 +1000,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1002,8 +1018,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1016,10 +1032,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1034,8 +1050,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre minime (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre minime (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1050,8 +1066,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1066,8 +1082,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1082,8 +1098,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre mineure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre mineure seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "type de barre sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1096,10 +1112,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -1114,8 +1130,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1128,10 +1144,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1146,8 +1162,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1160,10 +1176,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1178,8 +1194,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgule (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgule (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1192,10 +1208,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}",
   "bounds": [
    -1,
    4
@@ -1210,8 +1226,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen (variante courte) dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1224,10 +1240,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1242,8 +1258,8 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
@@ -1256,10 +1272,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen seule, suivie de texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente",
   "bounds": [
    -1,
    4
@@ -1274,27 +1290,11 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Barres (variantes TeX)",
-  "desc": "Espacement de la barre virgulaparen (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.",
-  "limit": null,
+  "desc": "Distance de la barre virgulaparen (variante courte) seule, sans texte dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.",
+  "limit": "variante « loin » TeX — sans équivalent JS",
   "bounds": [
    -1,
    4
-  ]
- },
- {
-  "name": "interwordspacetext@bars",
-  "tex": "0.18cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Espaces autour des barres",
-  "desc": "Espace de mot autour des barres — justification TeX, pas de glue syllabique en JS.",
-  "limit": null,
-  "bounds": [
-   0,
-   5
   ]
  },
  {
@@ -1592,10 +1592,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Signes et markings",
-  "desc": "sans équivalent — hausse TeX « hauteur arbitraire » des signes rares (cas 6 de `glyphraisevalue`) ; JS place les signes rares (`Accent`…) par règle fixe (`note.staffPosition + 1`), pas de composite décalable",
-  "limit": null,
+  "desc": "consommée — hausse des signes rares (`Accent` : accentus, circulus, semicirculus et reversus, cas 6 de `glyphraisevalue`) ; JS n'a pas de composite calqué, le delta s'ajoute à la règle `note.staffPosition + 1`",
+  "limit": "nécessite un signe rare r1–r5 (accentus, circulus, semicirculus, reversus)",
   "bounds": [
    -3,
    3
@@ -1666,6 +1666,38 @@ var DISTANCES_DATA = [
   ]
  },
  {
+  "name": "lineporrectuspunctummorashift",
+  "tex": "0.04575cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Épisèmes et moras",
+  "desc": "sans équivalent — idem pour `porrectuspunctummora` (cas 8, `spaces.tex` l.767-771)",
+  "limit": null,
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "linepunctummorashift",
+  "tex": "-0.06314cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Épisèmes et moras",
+  "desc": "sans équivalent — hausses `glyphraisevalue` TeX du glyphe composite `punctummora` (cas 4, branches `isonaline` : `spaces.tex` l.742-746) ; JS dessine la mora comme overlay `Mora` positionné par ses propres règles (`Markings.ts`), sans composite de neume",
+  "limit": null,
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
   "name": "overhepisemahighshift",
   "tex": "0.10066cm",
   "value": null,
@@ -1692,6 +1724,54 @@ var DISTANCES_DATA = [
   "category": "Épisèmes et moras",
   "desc": "consommée — position `ol` de `HorizontalEpisema.tunedY` (`[oh:…]`/`[uh:…]`)",
   "limit": "nécessite un épisème accordé [oh:l] ou [oh:{]…[oh}]",
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "spaceamonepespunctummorashift",
+  "tex": "0.00183cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Épisèmes et moras",
+  "desc": "sans équivalent — idem pour la mora d'un ames pes en espace (cas 14, `spaces.tex` l.807)",
+  "limit": null,
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "spaceporrectuspunctummorashift",
+  "tex": "0.00000cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Épisèmes et moras",
+  "desc": "sans équivalent — idem pour `porrectuspunctummora` (cas 8, `spaces.tex` l.767-771)",
+  "limit": null,
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "spacepunctummorashift",
+  "tex": "-0.02013cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": false,
+  "category": "Épisèmes et moras",
+  "desc": "sans équivalent — hausses `glyphraisevalue` TeX du glyphe composite `punctummora` (cas 4, branches `isonaline` : `spaces.tex` l.742-746) ; JS dessine la mora comme overlay `Mora` positionné par ses propres règles (`Markings.ts`), sans composite de neume",
+  "limit": null,
   "bounds": [
    -3,
    3
@@ -1736,10 +1816,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Épisèmes et moras",
-  "desc": "sans équivalent — idem sur ligne",
-  "limit": null,
+  "desc": "consommée — idem quand l'ictus tombe sur une ligne ou une ligne de ledger",
+  "limit": "nécessite un ictus (') sur une ligne de portée",
   "bounds": [
    -3,
    3
@@ -1752,90 +1832,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Épisèmes et moras",
-  "desc": "sans équivalent — hausse TeX de l'épisème vertical hors ligne (cas 3 de `glyphraisevalue`) ; `Ictus` JS utilise un algorithme de collision propre (offsets 0.3/0.4/−0,2), pas de composite TeX décalable",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "lineporrectuspunctummorashift",
-  "tex": "0.04575cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Moras et ponctum/porrectus",
-  "desc": "Décalage de mora TeX (espacement des barres) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "linepunctummorashift",
-  "tex": "-0.06314cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Moras et ponctum/porrectus",
-  "desc": "Décalage de mora TeX (espacement des barres) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "spaceamonepespunctummorashift",
-  "tex": "0.00183cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Moras et ponctum/porrectus",
-  "desc": "Décalage de mora TeX (espacement des barres) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "spaceporrectuspunctummorashift",
-  "tex": "0.00000cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Moras et ponctum/porrectus",
-  "desc": "Décalage de mora TeX (espacement des barres) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "spacepunctummorashift",
-  "tex": "-0.02013cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Moras et ponctum/porrectus",
-  "desc": "Décalage de mora TeX (espacement des barres) — pas de site JS.",
-  "limit": null,
+  "desc": "consommée — delta sur l'offset vertical de l'`Ictus` quand il ne tombe pas sur une ligne (cas 3 de `glyphraisevalue`)",
+  "limit": "nécessite un ictus (') hors ligne de portée",
   "bounds": [
    -3,
    3
@@ -2002,6 +2002,22 @@ var DISTANCES_DATA = [
   ]
  },
  {
+  "name": "minimalinitialwidth",
+  "tex": "0cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": true,
+  "category": "Lignes, textes et annotations",
+  "desc": "Consommée — plancher de la largeur **automatique** de la lettrine dans `lineExtent` ; ignorée si `manualinitialwidth` > 0, comme TeX (`gregoriotex-main.tex` l.353)",
+  "limit": "n'agit que sur la lettrine à largeur automatique",
+  "bounds": [
+   0,
+   5
+  ]
+ },
+ {
   "name": "minimalspaceatlinebeginning",
   "tex": "0.05cm",
   "value": null,
@@ -2026,7 +2042,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Lignes, textes et annotations",
-  "desc": "Espacement supplémentaire sous la portée pour le texte de ligne — pas de site JS.",
+  "desc": "sans équivalent — pas *par ligne* : espace additionnel sous la portée proportionnel à la profondeur des notes basses (`gregoriotex.lua` l.831-856, seuil `noteadditionalspacelinestextthreshold`) ; JS dimensionne par les bounds réels des glyphes, sans marge additionnelle",
   "limit": null,
   "bounds": [
    0,
@@ -2098,32 +2114,16 @@ var DISTANCES_DATA = [
   ]
  },
  {
-  "name": "minimalinitialwidth",
-  "tex": "0cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Lettrines",
-  "desc": "Largeur minimale réservée à la lettrine — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   0,
-   5
-  ]
- },
- {
   "name": "abovelinesnabcheight",
   "tex": "0.3cm",
   "value": null,
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "NABC et paragraphe",
-  "desc": "Métrique NABC (espacement/hauteur des lignes de notes ajoutées) — non consommée par le layout JS actuel.",
-  "limit": null,
+  "desc": "Consommée — delta sur `NabcDimensions.aboveLinesHeight` (hauteur réservée au-dessus de la baseline, `ChantLine.ts`)",
+  "limit": "nécessite nabc-lines: + une fonte NABC",
   "bounds": [
    0,
    5
@@ -2136,10 +2136,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "NABC et paragraphe",
-  "desc": "Métrique NABC (espacement/hauteur des lignes de notes ajoutées) — non consommée par le layout JS actuel.",
-  "limit": null,
+  "desc": "Consommée — delta ajouté à `NabcDimensions.aboveLinesRaise` dans `layoutNabcLines` (baseline du NABC au-dessus de la portée)",
+  "limit": "nécessite nabc-lines: + une fonte NABC",
   "bounds": [
    -3,
    3
@@ -2168,10 +2168,10 @@ var DISTANCES_DATA = [
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "NABC et paragraphe",
-  "desc": "Métrique NABC (espacement/hauteur des lignes de notes ajoutées) — non consommée par le layout JS actuel.",
-  "limit": null,
+  "desc": "Consommée — delta sur `NabcDimensions.belowLinesHeight` (baseline du NABC sous la portée)",
+  "limit": "nécessite nabc-lines: 2 + une fonte NABC",
   "bounds": [
    0,
    5
@@ -2186,7 +2186,7 @@ var DISTANCES_DATA = [
   "scalable": false,
   "active": false,
   "category": "NABC et paragraphe",
-  "desc": "\\emergencystretch TeX — paramètre de paragraphe sans équivalent JS.",
+  "desc": "sans équivalent — paramètre de paragraphe TeX sauvegardé/remplacé le temps de la gravure (`spaces.tex` l.86-120) ; la passe d'urgence du retour à la ligne JS est déjà illimitée (`LineBreaking.plan`, seuil `Infinity` dans la boucle `pretolerance`/`tolerance`)",
   "limit": null,
   "bounds": [
    -1,
@@ -2271,38 +2271,6 @@ var DISTANCES_DATA = [
   "bounds": [
    -1,
    4
-  ]
- },
- {
-  "name": "bracketdownshift",
-  "tex": "0.04000cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Accolades",
-  "desc": "Décalage vertical d'une accolade (vers le bas) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
-  ]
- },
- {
-  "name": "bracketupshift",
-  "tex": "0.03000cm",
-  "value": null,
-  "field": null,
-  "unit": null,
-  "scalable": true,
-  "active": false,
-  "category": "Accolades",
-  "desc": "Décalage vertical d'une accolade (vers le haut) — pas de site JS.",
-  "limit": null,
-  "bounds": [
-   -3,
-   3
   ]
  },
  {
@@ -2394,7 +2362,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2442,8 +2410,40 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Distance GregorioTeX enregistrée — pas encore lue par la mise en page JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "bracketdownshift",
+  "tex": "0.04000cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": true,
+  "category": "Glyphes composites",
+  "desc": "**Consommée** — `NoteBracket` : −delta quand elle est dans un espace (cas 17 « abaissé »)",
+  "limit": "nécessite une accolade de note [[…]] dans un espace",
+  "bounds": [
+   -3,
+   3
+  ]
+ },
+ {
+  "name": "bracketupshift",
+  "tex": "0.03000cm",
+  "value": null,
+  "field": null,
+  "unit": null,
+  "scalable": true,
+  "active": true,
+  "category": "Glyphes composites",
+  "desc": "**Consommée** — `NoteBracket` : +delta quand la note basse est sur une ligne ou sous la portée (cas 17 « relevé » de `glyphraisevalue`)",
+  "limit": "nécessite une accolade de note [[…]] sur ligne ou sous la portée",
   "bounds": [
    -3,
    3
@@ -2506,7 +2506,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2522,7 +2522,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2538,7 +2538,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2554,7 +2554,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2570,7 +2570,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2586,7 +2586,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2602,7 +2602,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,
@@ -2618,7 +2618,7 @@ var DISTANCES_DATA = [
   "scalable": true,
   "active": false,
   "category": "Glyphes composites",
-  "desc": "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.",
+  "desc": "sans équivalent — kerns `\\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus)",
   "limit": null,
   "bounds": [
    -3,

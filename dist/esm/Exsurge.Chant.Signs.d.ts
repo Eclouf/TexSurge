@@ -28,6 +28,20 @@ export declare class Custos extends ChantNotationElement {
      */
     static getGlyphCode(staffPosition: number, staffLineCount?: number): "CustosDescLong" | "CustosDescShort" | "CustosLong" | "CustosShort";
 }
+/**
+ * the registered distance a divider's spacing comes from, or undefined:
+ * TeX's "new" algorithm picks bar@<base>@standalone@text|notext (text when
+ * the bar has a lyric under it), "old" the plain bar@<base>.  The @short
+ * variants need TeX's far-pitch detection, which exsurge doesn't have.
+ */
+export declare function barSpaceDistanceName(ctxt: ChantContext, divider: Divider): string | undefined;
+/**
+ * how far the bar@* distance of `divider` is from TeX's default, in user
+ * units; 0 when the divider has no bar distance or the distance is at its
+ * default.  TeX pads the bar glyph on both sides with the full distance,
+ * so callers add this delta to the spacing on each side.
+ */
+export declare function barSpaceDeltaPx(ctxt: ChantContext, divider: Divider): number;
 export declare class Divider extends ChantNotationElement {
     isDivider: true;
     /** whether a brace above the divider carries the melody over it (gabc _) */

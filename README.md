@@ -33,7 +33,7 @@ dans le navigateur (aucune installation) :
 
 | Page | Contenu |
 |---|---|
-| [`site/index.html`](site/index.html) | Présentation du projet et état d'avancement par phase (P0–P11, P12/P13 proposées) |
+| [`site/index.html`](site/index.html) | Présentation du projet et état d'avancement par phase (P0–P12 livrés, P13 proposée) |
 | [`site/doc.html`](site/doc.html) | Référence des commandes : distances nommées, visibilité, couleurs, glyphes, convertisseur TeX→exsurge, API d'origine — avec volet latéral |
 | [`site/test.html`](site/test.html) | Banc d'essai : chaque commande `ctxt.gregorio` testable en direct, une par une, avec aperçu SVG immédiat |
 | [`site/distances.html`](site/distances.html) | Les 164 distances nommées : description, commande TeX, héritage exsurge, plage conseillée et aperçu SVG live par distance — régénérer les données avec `node tools/build-distances-data.mjs` |

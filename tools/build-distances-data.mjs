@@ -59,6 +59,7 @@ const SECTION_CAT = {
   "Clefs et custodes": "Clefs et custodes",
   "Barres et séparations": "Barres et séparations",
   "Signes et markings": "Signes et markings",
+  "Kernes de glyphes composites (P12c)": "Glyphes composites",
   "Épisèmes et moras (shifts TeX)": "Épisèmes et moras",
   "Lignes, textes et annotations": "Lignes, textes et annotations",
   "NABC et paramètres de paragraphe": "NABC et paragraphe"
@@ -74,9 +75,13 @@ for (const raw of md.split("\n")) {
   }
   if (!cat || !line.startsWith("| `")) continue;
   const cells = line.split("|").map((c) => c.trim());
-  const name = cells[1].replace(/`/g, "");
   const desc = cells[cells.length - 2] || "";
-  if (name && desc) docInfo.set(name, { category: cat, desc });
+  // une cellule peut lister plusieurs noms (`a`, `b`) — chacun hérite la desc
+  for (const m of cells[1].matchAll(/`([^`]+)`/g)) {
+    const name = m[1];
+    if (name && desc && !name.includes("<") && !name.includes("|"))
+      docInfo.set(name, { category: cat, desc });
+  }
 }
 
 // ------------------------------------------------------- fallback rules
@@ -110,7 +115,7 @@ function fallback(name) {
   if (/punctuminclinatum|inclinatumtonobar/.test(name))
     return "Décalage horizontal d'un composite TeX (punctum/inclinatum assemblés par TeX) — exsurge dessine des tracés SVG fixes, sans assemblage de glyphes ; aucun site JS.";
   if (name.startsWith("bar@"))
-    return "Espacement de la " + barLabel(name) + " dans l'algorithme \\gresetbarspacing de GregorioTeX — pas d'algorithme de placement des barres en JS.";
+    return "Distance de la " + barLabel(name) + " dans l'algorithme \\gresetbarspacing de GregorioTeX — les variantes bar@<type>/@standalone@text|notext sont consommées via gregorio.barSpacing ; @short, minor, minimaparen et finalfinalis restent sans site JS.";
   if (name.includes("@bars"))
     return "Espace de mot autour des barres" + (name.includes("euouae") ? " en zone euouae" : "") + (name.includes("notext") ? ", sans texte" : "") + " — justification TeX, pas de glue syllabique en JS.";
   if (/maxbaroffsettext/.test(name))
@@ -118,7 +123,7 @@ function fallback(name) {
   if (/mora/.test(name))
     return "Décalage de mora TeX (espacement des barres) — pas de site JS.";
   if (name.startsWith("bracket"))
-    return "Décalage vertical d'une accolade (" + (name.includes("up") ? "vers le haut" : "vers le bas") + ") — pas de site JS.";
+    return "Décalage vertical d'un crochet de note [[…]] (" + (name.includes("up") ? "vers le haut" : "vers le bas") + ") — consommé dans NoteBracket (delta gregorioDistanceDelta).";
   if (name === "emergencystretch")
     return "\\emergencystretch TeX — paramètre de paragraphe sans équivalent JS.";
   if (name === "minimalinitialwidth")
@@ -170,8 +175,28 @@ const LIMITS = {
   annotationraise: "nécessite une annotation + une lettrine (en-tête gabc)",
   manualinitialwidth: "n'agit que si > 0 (0 = largeur automatique de la lettrine)",
   nabcinterelementspace: "nécessite nabc-lines: + une fonte NABC",
-  nabclargerspace: "nécessite nabc-lines: + une fonte NABC"
+  nabclargerspace: "nécessite nabc-lines: + une fonte NABC",
+  abovelinesnabcraise: "nécessite nabc-lines: + une fonte NABC",
+  abovelinesnabcheight: "nécessite nabc-lines: + une fonte NABC",
+  belowlinesnabcheight: "nécessite nabc-lines: 2 + une fonte NABC",
+  raresignshift: "nécessite un signe rare r1–r5 (accentus, circulus, semicirculus, reversus)",
+  vepisemalowshift: "nécessite un ictus (') hors ligne de portée",
+  vepisemahighshift: "nécessite un ictus (') sur une ligne de portée",
+  bracketupshift: "nécessite une accolade de note [[…]] sur ligne ou sous la portée",
+  bracketdownshift: "nécessite une accolade de note [[…]] dans un espace",
+  minimalinitialwidth: "n'agit que sur la lettrine à largeur automatique"
 };
+// les bar@* : effet seulement si le gabarit contient le type de barre
+// correspondant et que gregorio.barSpacing lit la variante
+function barLimit(name) {
+  if (!name.startsWith("bar@")) return null;
+  if (name.includes("@short")) return "variante « loin » TeX — sans équivalent JS";
+  if (/bar@(minor|minimaparen|finalfinalis|rubber)/.test(name))
+    return "type de barre sans équivalent JS";
+  if (/bar@[a-z]+$/.test(name))
+    return "lu seulement si gregorio.barSpacing = \"old\" — \\gresetbarspacing{old}";
+  return "lu si gregorio.barSpacing = \"new\" et une barre du bon type est présente";
+}
 
 // plages conseillées en intervalles de portée (si) pour l'aperçu de la page
 // distances : l'API gregorio accepte toute valeur (comme TeX), ces bornes
@@ -234,7 +259,7 @@ const entries = spaces.map((s) => {
     active: consumed.has(s.name),
     category: categoryOf(s.name),
     desc: doc ? doc.desc : fallback(s.name),
-    limit: LIMITS[s.name] || null,
+    limit: LIMITS[s.name] || barLimit(s.name),
     bounds: boundsOf(s.name)
   };
 });

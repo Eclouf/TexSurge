@@ -793,6 +793,14 @@ export declare class ChantContext {
      */
     staffLineVisibility: ClefVisibility;
     /**
+     * which of GregorioTeX's two bar-spacing algorithms the bar@* distances
+     * follow (\gresetbarspacing): "new" picks the
+     * bar@*standalone@text|notext variants, "old" the plain bar@* ones.
+     * Either way exsurge adds only the deviation from TeX's default, as a
+     * delta on each side of the bar.  Defaults to "new".
+     */
+    barSpacing: "new" | "old";
+    /**
      * whether note heads are drawn (GregorioTeX's \gresetnotes): they keep
      * their room either way.  Defaults to true.
      */
@@ -1915,6 +1923,12 @@ export declare const newLayoutId: () => number;
 export declare class ChantNotationElement extends ChantLayoutElement {
     leadingSpace: number;
     trailingSpace: TrailingSpace;
+    /**
+     * extra room added to calculatedTrailingSpace at each layout, on top of
+     * trailingSpace (the bar@* hskips before and after a bar, which aren't a
+     * trailingSpace of their own)
+     */
+    extraTrailingSpace?: (ctxt: ChantContext) => number;
     /** the trailing space for the current layout */
     calculatedTrailingSpace: number;
     /**

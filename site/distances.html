@@ -305,11 +305,29 @@
       "nabc-lines: 1;\n" +
       "%%\n" +
       "(c4) (f|vi/pu) (g|ta//cl) (h|sc) (j|po)",
+    // NABC deux voix — *linesnabcheight (la 2e voix est sous la portée)
+    nabc2:
+      "nabc-lines: 2;\n" +
+      "%%\n" +
+      "(c4) a(f|vi|pe) b(g|ta|cl) c(h|sc|po) (::)",
+    // barres de chaque type — bar@* (hskips avant/après la barre)
+    barspace:
+      "(c4) a(f)(,) b(g)(^) c(h)(,?) d(i)(;) e(j)(:) f(k)(::) g(l)(;3)",
+    // idem avec une parole avant chaque barre — variantes @standalone@text
+    barspacet:
+      "(c4) a(f) la (,) b(g) re (^) c(h) mi (,?) d(i) fa (;) e(j) sol (:) " +
+      "f(k) la (::) g(l) si (;3)",
+    // signes rares (r1–r5) et ictus (') — raresignshift, vepisema*shift
+    marks:
+      "(c4) a(gr3) b(gr4) c(gr5) d(gr1) e(gr2) f(g') h(i'1) j(k)",
+    // accolades de note — bracketupshift / bracketdownshift
+    brackets:
+      "(c4) a(b[[c]]d) e(f[[e]]g) h(i[[c]]j) k(l)",
     rich: MINI_RICH_GABC,
     base: MINI_RICH_GABC
   };
 
-  // gabarit par distance (prioritaire sur la catégorie) — les 36 actives
+  // gabarit par distance (prioritaire sur la catégorie) — les actives
   var DIST_TEMPLATE = {
     intersyllablespacenotes: "words",
     interwordspacenotes: "words",
@@ -330,8 +348,22 @@
     spaceabovelines: "lines", spacelinestext: "lines",
     spacebeneathtext: "lines", abovelinestextraise: "lines",
     annotationraise: "rich", manualinitialwidth: "rich",
+    minimalinitialwidth: "rich",
+    raresignshift: "marks",
+    vepisemalowshift: "marks", vepisemahighshift: "marks",
+    bracketupshift: "brackets", bracketdownshift: "brackets",
+    abovelinesnabcraise: "nabc2", abovelinesnabcheight: "nabc2",
+    belowlinesnabcheight: "nabc2",
     nabcinterelementspace: "nabc", nabclargerspace: "nabc"
   };
+  // les bar@* consommées (P12b) partagent les gabarits « barspace » /
+  // « barspacet » selon la variante @text / @notext
+  DATA.forEach(function (e) {
+    var m = e.active && e.name.match(
+      /^bar@(virgula|virgulaparen|minimis|minima|dominican|maior|finalis)(@standalone@(no)?text)?$/);
+    if (m)
+      DIST_TEMPLATE[e.name] = m[2] === "@standalone@text" ? "barspacet" : "barspace";
+  });
 
   function templateFor(entry) {
     return entry.template || DIST_TEMPLATE[entry.name] || "base";
@@ -407,10 +439,18 @@
     manualinitialwidth: ".dropCap",
     // barres
     notebarspace: ".dividerLine",
-    divisiofinalissep: ".dividerLine"
+    divisiofinalissep: ".dividerLine",
+    // accolades de note et hauteurs NABC (P12c/d)
+    bracketupshift: ".bracket",
+    bracketdownshift: ".bracket",
+    abovelinesnabcraise: ".nabc",
+    abovelinesnabcheight: ".nabc",
+    belowlinesnabcheight: ".nabc"
   };
 
   function hlFor(entry) {
+    // les bar@* déplacent la ligne de la barre
+    if (entry.name.indexOf("bar@") === 0) return ".dividerLine";
     return entry.hl || HL[entry.name] || null;
   }
 
@@ -470,9 +510,15 @@
     return ctxt;
   }
 
+  // les distances bar@<type> « old mode » (P12b) ne sont lues que si
+  // gregorio.barSpacing === "old" — le preview bascule le mode pour elles
+  var BAR_OLD_MODE =
+    /^bar@(virgula|virgulaparen|minimis|minima|dominican|maior|finalis)$/;
+
   function buildScore(box, entry) {
     var gabc = TEMPLATES[templateFor(entry)];
     var ctxt = newContext();
+    if (BAR_OLD_MODE.test(entry.name)) ctxt.gregorio.barSpacing = "old";
     var score;
     if (gabc.indexOf("%%") >= 0) {
       var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, gabc);
@@ -762,7 +808,9 @@
       (nActiveRaw - nActive ? " (" + (nActiveRaw - nActive) + " distances groupées)" : "") +
       "</span>" +
     '<span class="stat"><b>' + nBound + "</b> liées à un champ exsurge</span>" +
-    '<span class="stat"><b>' + inactive.length + "</b> inertes — listées en bas</span>";
+    '<span class="stat"><b>' + inactive.length + "</b> inertes — listées en bas</span>" +
+    '<span class="stat"><b>' + Math.round((100 * nActiveRaw) / DATA.length) +
+      " %</b> d'héritage TeX possible (distances agissant sur le rendu)</span>";
 
   // filtre catégorie
   var catSel = document.getElementById("catfilter");

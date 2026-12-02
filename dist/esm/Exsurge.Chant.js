@@ -24,7 +24,7 @@
 //
 import { ChantLine } from "./Exsurge.Chant.ChantLine.js";
 import { isReadUpToDate, layoutSettings, LineBreaker, readFrom } from "./Exsurge.Chant.LineBreaking.js";
-import { Custos, InsertionCursor } from "./Exsurge.Chant.Signs.js";
+import { Custos, Divider, InsertionCursor, barSpaceDeltaPx } from "./Exsurge.Chant.Signs.js";
 import { gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Pitch, Rect, Step } from "./Exsurge.Core.js";
 import { Annotation, CavumGlyphCode, ChantLayoutElement, ChantNotationElement, GlyphCode, GlyphVisualizer, Lyric, LyricType, newLayoutId, QuickSvg, TextLeftRight, TextMeasuringStrategy, TextSpan } from "./Exsurge.Drawing.js";
@@ -630,6 +630,16 @@ export class ChantScore {
                 }
             }
         }
+        // bar@* distances (P12b): the hskip TeX puts before each bar glyph
+        // (\gre@writebar), added to whatever space precedes the bar.  Done here,
+        // where the notations are flat, because a bar that is its own syllable
+        // group was parsed apart from the notation before it.
+        for (let i = 1; i < this.notations.length; i++) {
+            let notation = this.notations[i];
+            if (!(notation instanceof Divider))
+                continue;
+            this.notations[i - 1].extraTrailingSpace = (ctxt) => barSpaceDeltaPx(ctxt, notation);
+        }
         // if we've reached this far and we *still* don't have a clef, then there aren't even
         // any neumes in the score. still, set the default clef just for good measure
         if (!this.startingClef)
@@ -984,15 +994,16 @@ export class ChantScore {
      * line out between these edges.)
      */
     lineExtent(ctxt, lineIndex, width) {
-        var _a;
+        var _a, _b;
         var left = 0, textLeft = 0;
         if (lineIndex === 0 || lineIndex < this.linesBesideDropCap()) {
             if (this.dropCap) {
                 var manualInitialWidth = (_a = ctxt.gregorio.distance("manualinitialwidth")) !== null && _a !== void 0 ? _a : 0;
+                // as in TeX, minimalinitialwidth only floors the automatic width
                 left =
                     (manualInitialWidth > 0
                         ? manualInitialWidth * ctxt.staffInterval
-                        : this.dropCap.bounds.width) +
+                        : Math.max(this.dropCap.bounds.width, ((_b = ctxt.gregorio.distance("minimalinitialwidth")) !== null && _b !== void 0 ? _b : 0) * ctxt.staffInterval)) +
                         this.dropCap.padding * 2;
             }
             if (this.annotation && (!ctxt.mergeAnnotationWithTextLeft || this.dropCap))

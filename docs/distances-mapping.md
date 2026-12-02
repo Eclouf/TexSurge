@@ -58,6 +58,11 @@ Notes :
 
 ## Distances enregistrées mais non encore consommées par le layout
 
+> **Statut** : ce document date de P0. Depuis P11–P12, chaque distance du
+> registre est soit consommée (liaison ou delta), soit documentée
+> « sans équivalent » — voir `docs/commandes.md` §1 pour le statut à jour.
+> Les tableaux ci-dessous restent utiles pour les équivalences numériques.
+
 Registre complet dans `GREGORIO_SPACES` (`src/Exsurge.Distances.ts`).
 Principales distances par domaine, avec leur équivalent TeX en si :
 

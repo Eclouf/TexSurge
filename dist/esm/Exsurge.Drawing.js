@@ -987,6 +987,7 @@ export class ChantContext {
         this.backgroundColor = "";
         this.clefVisibility = "visible";
         this.staffLineVisibility = "visible";
+        this.barSpacing = "new";
         this.printNotes = true;
         this.printSigns = true;
         this.modeNumberSystem = "roman-majuscule";
@@ -4242,6 +4243,10 @@ export class ChantNotationElement extends ChantLayoutElement {
             this.calculatedTrailingSpace = this.trailingSpace(ctxt);
         else
             this.calculatedTrailingSpace = this.trailingSpace;
+        // extra room added on top of trailingSpace at each layout (the bar@*
+        // hskips, which aren't a trailingSpace of their own)
+        if (this.extraTrailingSpace)
+            this.calculatedTrailingSpace += this.extraTrailingSpace(ctxt);
         // reset the bounds and the staff notations before doing a layout
         this.visualizers = [];
         this.bounds = new Rect(Infinity, Infinity, -Infinity, -Infinity);

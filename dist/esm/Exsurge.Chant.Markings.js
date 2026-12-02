@@ -24,7 +24,7 @@
 //
 import { NoteShape } from "./Exsurge.Chant.js";
 import { isOnOrBeyond, LedgerLineSpecificity } from "./ledgerLines.js";
-import { gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { ChantLayoutElement, GlyphCode, GlyphVisualizer, InclinatumGlyphTurn, MarkingPositionHint, QuickSvg, SvgShape } from "./Exsurge.Drawing.js";
 // whether a glyph is a punctum inclinatum's (other than a deminutus), solid or hollow
 function isInclinatumGlyph(glyphCode) {
@@ -41,6 +41,9 @@ export class Accent extends GlyphVisualizer {
         // this puts the acute accent either over the staff lines, or over the note if the
         // note is above the staff lines
         this.setStaffPosition(ctxt, Math.max(this.note.staffPosition + 1, 2 * ctxt.staffLineCount));
+        // TeX raises rare signs (accentus, circlus, …) by raresignshift
+        this.bounds.y -=
+            gregorioShiftDelta(ctxt, "raresignshift", "0.18302cm") * ctxt.staffInterval;
     }
 }
 /**
@@ -389,6 +392,10 @@ export class Ictus extends GlyphVisualizer {
         this.setStaffPosition(ctxt, staffPosition);
         this.bounds.x = this.note.bounds.x + horizontalOffset - this.origin.x;
         this.bounds.y += verticalOffset;
+        // TeX's glyphraisevalue case 3 adds vepisemahighshift/vepisemalowshift
+        // to a vertical episema, depending on whether it sits on a staff line
+        this.bounds.y -=
+            gregorioShiftDelta(ctxt, collisionWithStaffLine ? "vepisemahighshift" : "vepisemalowshift", collisionWithStaffLine ? "0.06634cm" : "-0.01262cm") * ctxt.staffInterval;
     }
 }
 /*
@@ -511,9 +518,15 @@ export class NoteBracket extends SvgShape {
             top = 1.056;
         }
         // and raises it a little from a low note on a staff line or below the
-        // staff, or lowers it from one in a space
+        // staff, or lowers it from one in a space (TeX's glyphraisevalue case
+        // 17: bracketupshift there, -bracketdownshift otherwise; the constants
+        // are those distances at TeX's default, so only the delta is added)
         let lowIsOnStaffLine = isOnLine(low) && !isBelowStaff(low) && !isAboveStaff(low);
-        let shift = lowIsOnStaffLine || isBelowStaff(low) ? 0.209 : -0.279;
+        let raised = lowIsOnStaffLine || isBelowStaff(low);
+        let shift = (raised ? 0.209 : -0.279) +
+            (raised
+                ? gregorioDistanceDelta(ctxt, "bracketupshift")
+                : -gregorioDistanceDelta(ctxt, "bracketdownshift"));
         let y0 = ctxt.calculateHeightFromStaffPosition(high + top + shift);
         let y1 = ctxt.calculateHeightFromStaffPosition(low - 1.444 + shift);
         this.bounds.x = 0;

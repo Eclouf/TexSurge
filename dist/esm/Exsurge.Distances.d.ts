@@ -58,6 +58,16 @@ export declare function distanceSi(ctxt: ChantContext, name: string): number | u
  */
 export declare function gregorioShiftDelta(ctxt: ChantContext, name: string, texDefault: string): number;
 /**
+ * how far a registered distance is from its TeX default, in staff
+ * intervals; 0 when the distance isn't registered or has no TeX form.
+ * Unlike gregorioShiftDelta the TeX default comes from the registry, so
+ * callers don't repeat the literal.  For distances whose JS layout does
+ * not already fold in the TeX value, callers add this delta to their own
+ * spacing: changeDim() then expresses the deviation from TeX while the
+ * default rendering is unchanged.
+ */
+export declare function gregorioDistanceDelta(ctxt: ChantContext, name: string): number;
+/**
  * the value of the ChantContext field bound to the distance `name`, in the
  * field's own units (see GregorioSpaceDef.field)
  */
@@ -125,6 +135,9 @@ export declare class GregorioControls {
     /** \gresetlines: whether the staff lines are drawn */
     get staffLineVisibility(): string;
     set staffLineVisibility(v: string);
+    /** \gresetbarspacing: which bar@* distance family the bars use */
+    get barSpacing(): "new" | "old";
+    set barSpacing(v: "new" | "old");
     /** \gresetnotes: whether note heads are drawn */
     get printNotes(): boolean;
     set printNotes(on: boolean);

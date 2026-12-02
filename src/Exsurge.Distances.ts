@@ -346,6 +346,22 @@ export function gregorioShiftDelta(ctxt: ChantContext, name: string, texDefault:
 }
 
 /**
+ * how far a registered distance is from its TeX default, in staff
+ * intervals; 0 when the distance isn't registered or has no TeX form.
+ * Unlike gregorioShiftDelta the TeX default comes from the registry, so
+ * callers don't repeat the literal.  For distances whose JS layout does
+ * not already fold in the TeX value, callers add this delta to their own
+ * spacing: changeDim() then expresses the deviation from TeX while the
+ * default rendering is unchanged.
+ */
+export function gregorioDistanceDelta(ctxt: ChantContext, name: string): number {
+  const current = distanceSi(ctxt, name);
+  const def = defsByName.get(name);
+  if (current === undefined || def?.tex === undefined) return 0;
+  return current - (texLengthToStaffIntervals(def.tex) ?? 0);
+}
+
+/**
  * the value of the ChantContext field bound to the distance `name`, in the
  * field's own units (see GregorioSpaceDef.field)
  */
@@ -575,6 +591,16 @@ export class GregorioControls {
   }
   set staffLineVisibility(v: string) {
     this.ctxt.staffLineVisibility = v as ChantContext["staffLineVisibility"];
+  }
+
+  /** \gresetbarspacing: which bar@* distance family the bars use */
+  get barSpacing(): "new" | "old" {
+    return this.ctxt.barSpacing;
+  }
+  set barSpacing(v: "new" | "old") {
+    if (v !== "new" && v !== "old")
+      throw new Error(`exsurge: gregorio.barSpacing must be "new" or "old"`);
+    this.ctxt.barSpacing = v;
   }
 
   /** \gresetnotes: whether note heads are drawn */

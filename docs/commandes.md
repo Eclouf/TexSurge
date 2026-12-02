@@ -70,6 +70,7 @@ lue par le layout (modifiable, sans effet visible pour l'instant).
 | `interwordspacenotes@alteration` | 0,1 cm + 0,07 cm − 0,01 cm | — | sans équivalent — idem, frontière de mot + altération |
 | `interwordspacenotes@euouae` | 0,19 cm + 0,1 cm − 0,05 cm | — | sans équivalent — `minNotesDistance` TeX en zone euouae ; JS connaît `<eu>` mais seulement pour interdire les coupures, pas pour l'espacement |
 | `interwordspacetext@euouae` | 0,8ex + 0,1 cm − 0,05 cm | — | sans équivalent — `minTextDistance` TeX en zone euouae |
+| `interwordspacetext@bars` (+ `@euouae`, `@notext`, `@notext@euouae`) | 0,18–0,19 cm | — | sans équivalent — `minTextDistance`/`syllablefinalskip`/`text@requirement` de l'algorithme `\gresetbarspacing` nouveau (`spaces.tex` l.283-293, 1027-1041) ; JS n'a pas de placement texte↔barre |
 
 #### Espaces de neumes (codes gabc — P4c)
 
@@ -87,6 +88,23 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `bitrivirspace` | 0,06927 cm | sans équivalent — espace automatique après bivirga/trivirga (`\GreEndOfGlyph{4}` émis par le writer C) ; JS n'insère d'espace que via les codes gabc |
 | `bitristrospace` | 0,06927 cm | sans équivalent — idem après bistropha/tristropha (`\GreEndOfGlyph{5}`) |
 | `maximumspacewithoutdash` | 0 cm | sans équivalent — TeX ajoute un trait d'union quand l'écart entre fragments de texte dépasse cette valeur (`gregoriotex-syllable.lua`) ; les connecteurs JS sont explicites |
+
+#### Kernes de glyphes composites (P12c)
+
+En TeX, le writer C émet `\GreEndOfGlyph{cas}` — un hskip horizontal choisi
+par une analyse à 27 cas (`get_punctum_inclinatum_space_case` /
+`get_punctum_inclinatum_to_nobar_space_case` dans `gregoriotex-write.c`,
+ shapes et intervales de hauteur des notes voisines) — entre les glyphes
+d'un neume. JS positionne les notes d'un neume par les bornes de leurs
+glyphes, sans kern automatique fonction de la hauteur : ces distances
+n'ont pas de site de consommation.
+
+| Distance | Défaut TeX | Consommation |
+|---|---|---|
+| `punctuminclinatumshift`, `punctuminclinatumanddebilisshift`, `punctuminclinatumdebilisshift`, `beforepunctainclinatashift`, `punctuminclinatumbigshift`, `punctuminclinatummaxshift`, `punctuminclinatumunisonshift`, `ascendingpunctuminclinatum*` (4), `descendingpunctuminclinatumascendingshift`, `ascendingpunctuminclinatumdescendingshift`, `uprightpunctuminclinatumshift` | −0,08 à 0,18 cm + | sans équivalent — kerns `\GreEndOfGlyph{3,7-15,22-26}` entre notes d'un neume (cf. ci-dessus) |
+| `descendinginclinatumtonobar{,big,max}shift`, `ascendinginclinatumtonobar{,big,max}shift` | −0,02 à 0,24 cm + | sans équivalent — idem `\GreEndOfGlyph{16-21}` (ponctum inclinatum → glyphe sans hampe, liquescent) |
+| `bracketupshift` | 0,03 cm | **Consommée** — `NoteBracket` : +delta quand la note basse est sur une ligne ou sous la portée (cas 17 « relevé » de `glyphraisevalue`) |
+| `bracketdownshift` | 0,04 cm | **Consommée** — `NoteBracket` : −delta quand elle est dans un espace (cas 17 « abaissé ») |
 
 #### Clefs et custodes
 
@@ -111,9 +129,11 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `notebarspace` | 0,31903 cm + | 1,25 si | → `noteBarSpace` — espace note↔barre |
 | `spacearoundclefbars` | 0,03645 cm + | — | sans équivalent — skip de l'algorithme `\gresetbarspacing` TeX (`signs.tex` l.440/505) ; JS n'a pas d'algorithme de placement des barres |
 | `bar@rubber` | 0 cm + 0,22787 cm − 0,02 cm | — | sans équivalent — composante rubber du calcul `bar@allocation`/`bar@shift` (`syllable.tex` l.1393/1502, `spaces.tex` l.1432) |
+| `bar@<type>` et `bar@<type>@standalone@text|notext` (familles virgula, virgulaparen, minimis, minima, dominican, maior, finalis) | 0,1823–0,29169 cm + | **Consommées** — les hskips avant/après la barre de `\gre@writebar` : la `Divider` ajoute à son `extraTrailingSpace` le delta `gregorioDistanceDelta` de sa distance, et la notation précédente aussi (dans `ChantScore`, où les notations sont à plat). La distance choisie dépend de `gregorio.barSpacing` (`\gresetbarspacing` : `"new"` → variante `standalone`, `text` si la barre a une parole ; `"old"` → `bar@<type>`), du type (`,`/`` ` `` → virgula/virgulaparen, `^` → minimis, `;` → minima, `:` → maior, `::` → finalis, `;N`/`,N` → dominican) et du parenthésage. **Non couvertes** : `bar@minor`, `bar@minimaparen` (pas de barre mineure ni de minima parenthésée en gabc JS), les variantes `@short` (le « loin » de `virgula_far_pitch` TeX), `bar@finalfinalis` (`::` final de la portée non distingué) |
 | `textbartextspace` | 0,24611 cm + | — | sans équivalent — ancien algorithme de barres TeX (`main.tex` l.1382/1388) |
 | `maxbaroffsettextleft` | 0,6 cm | — | sans équivalent — décalage max du texte par rapport à la barre, nouvel algorithme (`spaces.tex` l.1077-1089) |
 | `maxbaroffsettextright` | 0 cm | — | sans équivalent — idem côté droit |
+| `maxbaroffsettext*@nobar` / `*@eol` (4 distances) | 12 / 12 / 0 / 0 cm | — | sans équivalent — variantes sans barre / fin de ligne des limites ci-dessus (`spaces.tex` l.1077-1089) ; 12 cm = « pas de limite » |
 
 #### Signes et markings
 
@@ -126,7 +146,7 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `alterationadjustmentbar` | 0,07 cm | sans équivalent — idem |
 | `beforealterationspace` | 0,1 cm | sans équivalent — espace minimal clef↔altération au changement de clef TeX |
 | `beforelowchoralsignspace` | 0,04556 cm | sans équivalent — skip TeX avant choral sign bas, le signe JS est un overlay sans espacement propre |
-| `raresignshift` | 0,18302 cm | sans équivalent — hausse TeX « hauteur arbitraire » des signes rares (cas 6 de `glyphraisevalue`) ; JS place les signes rares (`Accent`…) par règle fixe (`note.staffPosition + 1`), pas de composite décalable |
+| `raresignshift` | 0,18302 cm | consommée — hausse des signes rares (`Accent` : accentus, circulus, semicirculus et reversus, cas 6 de `glyphraisevalue`) ; JS n'a pas de composite calqué, le delta s'ajoute à la règle `note.staffPosition + 1` |
 | `choralsigndownshift` | 0,00911 cm | consommée — abaisse un choral sign sous la note (`choralSignStaffPosition`) |
 | `choralsignupshift` | 0,04556 cm | consommée — relève un choral sign au-dessus (`choralSignStaffPosition`) |
 | `overslurshift` | 0,05 cm | consommée — accent d'accroche du slur au-dessus (`Slur.pointOnNote`, décalage par rapport au défaut TeX) |
@@ -144,8 +164,11 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `underhepisemalowshift` | 0,02763 cm | consommée — position `ul` |
 | `underhepisemahighshift` | 0,10981 cm | consommée — position `uh` |
 | `hepisemamiddleshift` | 0,07206 cm | consommée — position `m` |
-| `vepisemalowshift` | −0,01262 cm | sans équivalent — hausse TeX de l'épisème vertical hors ligne (cas 3 de `glyphraisevalue`) ; `Ictus` JS utilise un algorithme de collision propre (offsets 0.3/0.4/−0,2), pas de composite TeX décalable |
-| `vepisemahighshift` | 0,06634 cm | sans équivalent — idem sur ligne |
+| `vepisemalowshift` | −0,01262 cm | consommée — delta sur l'offset vertical de l'`Ictus` quand il ne tombe pas sur une ligne (cas 3 de `glyphraisevalue`) |
+| `vepisemahighshift` | 0,06634 cm | consommée — idem quand l'ictus tombe sur une ligne ou une ligne de ledger |
+| `linepunctummorashift`, `spacepunctummorashift` | −0,06314 / −0,02013 cm | sans équivalent — hausses `glyphraisevalue` TeX du glyphe composite `punctummora` (cas 4, branches `isonaline` : `spaces.tex` l.742-746) ; JS dessine la mora comme overlay `Mora` positionné par ses propres règles (`Markings.ts`), sans composite de neume |
+| `lineporrectuspunctummorashift`, `spaceporrectuspunctummorashift` | 0,04575 / 0 cm | sans équivalent — idem pour `porrectuspunctummora` (cas 8, `spaces.tex` l.767-771) |
+| `spaceamonepespunctummorashift` | 0,00183 cm | sans équivalent — idem pour la mora d'un ames pes en espace (cas 14, `spaces.tex` l.807) |
 
 #### Lignes, textes et annotations
 
@@ -154,6 +177,7 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `spaceabovelines` | 0,45576 cm + | **Liée** → `minSpaceAboveStaff` — marge au-dessus de la portée (aussi `spaceAboveLines` par ligne, §6) ; c'est un *minimum* : le contenu au-dessus de la portée peut le dépasser |
 | `spacelinestext` | 0,60617 cm | **Liée** → `minSpaceBelowStaff` — espace portée↔texte (TeX : fixe `3.48471ex`, JS reste en intervalles de portée) ; aussi override par ligne (§6) |
 | `spacebeneathtext` | 0 cm | **Liée** → `spaceBeneathText` — marge sous le texte ; aussi override par ligne (§6) |
+| `noteadditionalspacelinestext` | 0,14413 cm | sans équivalent — pas *par ligne* : espace additionnel sous la portée proportionnel à la profondeur des notes basses (`gregoriotex.lua` l.831-856, seuil `noteadditionalspacelinestextthreshold`) ; JS dimensionne par les bounds réels des glyphes, sans marge additionnelle |
 | `abovelinestextraise` | −0,1 cm | Consommée — delta sur le gap `0,5 si` entre portée et texte `al` (`altLineBaseline`/`altLineTextRect`) |
 | `abovelinestextheight` | 0,3 cm | sans équivalent — TeX réserve une hauteur fixe, JS mesure la hauteur réelle des glypes |
 | `translationheight` | 0,5 cm | sans équivalent — même raison (hauteur mesurée en JS) |
@@ -164,6 +188,7 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | `afterinitialshift` | 0,2457 cm | sans équivalent — kern TeX autour de la lettrine ; JS positionne le drop cap via `dropCapPlacement` |
 | `beforeinitialshift` | 0,2457 cm | sans équivalent — idem |
 | `manualinitialwidth` | 0 cm | Consommée — si > 0, remplace la largeur mesurée de la lettrine dans `lineExtent` |
+| `minimalinitialwidth` | 0 cm | Consommée — plancher de la largeur **automatique** de la lettrine dans `lineExtent` ; ignorée si `manualinitialwidth` > 0, comme TeX (`gregoriotex-main.tex` l.353) |
 | `minimalspaceatlinebeginning` | 0,05 cm | sans équivalent — sert à `\gre@calculate@bolshift` (algorithme TeX de décalage en début de ligne), absent en JS |
 | `initialraise` | 0 cm | sans équivalent — composante du positionnement TeX de l'initiale |
 
@@ -173,18 +198,26 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 |---|---|---|
 | `nabcinterelementspace` | 0,06927 cm + | Consommée — delta sur `NabcDimensions.interElementSpace` dans `NabcNeumes` (espace `/` entre glyphes NABC) |
 | `nabclargerspace` | 0,10938 cm + | Consommée — delta sur `NabcDimensions.largerSpace` (espace `//`) |
+| `abovelinesnabcraise` | 0,17351 cm | Consommée — delta ajouté à `NabcDimensions.aboveLinesRaise` dans `layoutNabcLines` (baseline du NABC au-dessus de la portée) |
+| `abovelinesnabcheight` | 0,3 cm | Consommée — delta sur `NabcDimensions.aboveLinesHeight` (hauteur réservée au-dessus de la baseline, `ChantLine.ts`) |
+| `belowlinesnabcheight` | 0,6 cm | Consommée — delta sur `NabcDimensions.belowLinesHeight` (baseline du NABC sous la portée) |
 | `parskip` | 0pt + 1pt | sans équivalent — espace *entre paragraphes* TeX ; un score = un paragraphe, JS rend un score à la fois |
 | `lineskip` | 1pt | sans équivalent — colle interligne TeX de secours quand les boîtes sont hautes ; JS empile par hauteur + `spaceBetweenSystems` |
 | `baselineskip` | 14,5pt | sans équivalent — distance baseline-à-baseline TeX ; JS n'a pas de baseline de système, l'espacement est `spaceBetweenSystems` (réglage exsurge sans distance TeX) |
 | `lineskiplimit` | 0pt | sans équivalent — seuil TeX pour basculer sur `lineskip` |
+| `emergencystretch` | 0pt | sans équivalent — paramètre de paragraphe TeX sauvegardé/remplacé le temps de la gravure (`spaces.tex` l.86-120) ; la passe d'urgence du retour à la ligne JS est déjà illimitée (`LineBreaking.plan`, seuil `Infinity` dans la boucle `pretolerance`/`tolerance`) |
+
+> Les seuils `additionaltopspacenabcthreshold`/`additionalbottomspacenabcthreshold`
+> sont des **compteurs** TeX (intervalles de portée entiers), pas des distances :
+> ils correspondent aux constantes `NabcDimensions.aboveThreshold` (4) et
+> `belowThreshold` (1), sans équivalent `changeDim`.
 
 > **Registre complet** : `gsp-default.tex` v6.2.0 déclare **164** distances et
-> `GREGORIO_SPACES` les connaît toutes. Celles sans site de consommation
-> (44 `bar@*` de l'algorithme `\gresetbarspacing`, 30 shifts
-> `punctuminclinatum*`/`inclinatumtonobar*` des glyphes composites, métriques
-> NABC, `emergencystretch`, etc.) restent enregistrées pour que
-> `changeDim()`/`createDim()` acceptent les noms TeX — voir le détail par
-> domaine dans `docs/distances-mapping.md` et `docs/commandes.md` §1.
+> `GREGORIO_SPACES` les connaît toutes. Depuis P12, chacune est soit
+> **consommée** (liaison de champ ou delta `gregorioShiftDelta`/
+> `gregorioDistanceDelta`) soit **documentée « sans équivalent »** dans les
+> tableaux ci-dessus — voir le détail par domaine dans
+> `docs/distances-mapping.md` et `docs/commandes.md` §1.
 
 ---
 
@@ -203,6 +236,7 @@ Consommées par `NeumeSpace` dans `Exsurge.Gabc.ts` : `/0`, `/!`, `/`, `//`,
 | Commande JS | Équivalent TeX | Description |
 |---|---|---|
 | `ctxt.gregorio.staffLineVisibility` (`"visible"`/`"invisible"`/`"phantom"`) | `\gresetlines{…}` | Visibilité des lignes de portée. `"invisible"`/`"phantom"` : les lignes ne sont pas dessinées mais **le layout est inchangé** (le staff garde sa hauteur — `staffLineCount = 0` reste déconseillé). |
+| `ctxt.gregorio.barSpacing` (`"new"`/`"old"`) | `\gresetbarspacing{…}` | Famille de distances `bar@*` utilisée autour des barres : `"new"` (défaut) → `bar@<type>@standalone@text|notext`, `"old"` → `bar@<type>`. L'effet passe par `changeDim` sur ces distances (voir §Barres). |
 | `ctxt.gregorio.printNotes` (booléen) | `\gresetnotes{…}` | Affiche ou masque les têtes de notes. `false` = sémantique « phantom » : les notes gardent leur place et leur espacement. |
 | `ctxt.gregorio.printSigns` (booléen) | `\greprintsigns{…}` | Affiche ou masque les signes : accidentals, épisèmes, moras, ictus, accents, choral signs, barres (toutes), parenthèses de barres, épisème de barre. Les éléments masqués gardent leur place. |
 
@@ -398,5 +432,7 @@ Documenté dans `comparaison-commandes-et-plan.md` — pas (encore) implémenté
   n'expose pas les préfixes `!` de `gregorio_space`.
 - Les 86 distances de `gsp-default.tex` absentes du registre (§1.4) —
   ajoutables sans liaison.
-- `\gresetbarspacing{new|old}` — les deux algorithmes de barres TeX
-  (`bar@*` vs `bar@*standalone*` + `maxbaroffset*`) ne sont pas couverts.
+- `\gresetbarspacing{new|old}` — partiellement couvert : `gregorio.barSpacing`
+  choisit la famille `bar@*` vs `bar@*standalone*` (voir §Barres), mais
+  l'algorithme de justification TeX (`maxbaroffset*`, `interwordspacetext@bars*`,
+  `bar@allocation`, `spacearoundclefbars`) reste sans équivalent.

@@ -26,7 +26,7 @@ import { ChantLineBreak, NoteShape, TextOnly } from "./Exsurge.Chant.js";
 import { BraceAttachment, BracePoint, BraceShape, HorizontalEpisemaAlignment, Slur, ledgerLinePosition } from "./Exsurge.Chant.Markings.js";
 import { AccidentalType, Custos, DoubleBar, FullBar } from "./Exsurge.Chant.Signs.js";
 import { hasDrawnLedgerLine } from "./ledgerLines.js";
-import { gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Point, Rect } from "./Exsurge.Core.js";
 import { ChantLayoutElement, CurlyBraceVisualizer, GlyphCode, joinFragments, Lyric, LyricArray, LyricType, MarkingPositionHint, NabcDimensions, RoundBraceVisualizer, SvgOutputs } from "./Exsurge.Drawing.js";
 import { Glyphs } from "./Exsurge.Glyphs.js";
@@ -234,6 +234,11 @@ function layoutNabcLines(ctxt, line, notations) {
     if (!voices[0].length && !voices[1].length)
         return;
     let interval = ctxt.staffInterval;
+    // the NABC heights and raise distances' deviations from TeX's defaults
+    // (NabcDimensions already holds the TeX values)
+    let nabcRaiseDelta = gregorioDistanceDelta(ctxt, "abovelinesnabcraise");
+    let nabcAboveDelta = gregorioDistanceDelta(ctxt, "abovelinesnabcheight");
+    let nabcBelowDelta = gregorioDistanceDelta(ctxt, "belowlinesnabcheight");
     // the staff positions of the highest and lowest notes (0 is c, below the bottom line)
     let high = -Infinity;
     let low = Infinity;
@@ -248,20 +253,20 @@ function layoutNabcLines(ctxt, line, notations) {
     if (voices[0].length) {
         // (keeping a staff interval clear between the glyphs and the staff)
         let baseline = -topLine * interval -
-            NabcDimensions.aboveLinesRaise * interval -
+            (NabcDimensions.aboveLinesRaise + nabcRaiseDelta) * interval -
             Math.max(0, high - topLine - NabcDimensions.aboveThreshold) * interval -
-            Math.max(0, most(voices[0], (nabc) => nabc.layout.depth) - Math.max(0, (NabcDimensions.aboveLinesHeight - 1) * interval));
+            Math.max(0, most(voices[0], (nabc) => nabc.layout.depth) - Math.max(0, (NabcDimensions.aboveLinesHeight + nabcAboveDelta - 1) * interval));
         for (let [, nabc] of voices[0])
             nabc.setBaseline(baseline);
-        let height = NabcDimensions.aboveLinesHeight * interval + most(voices[0], (nabc) => nabc.layout.raised);
+        let height = (NabcDimensions.aboveLinesHeight + nabcAboveDelta) * interval + most(voices[0], (nabc) => nabc.layout.raised);
         bounds.union(new Rect(0, baseline - height, 0, height));
     }
     if (voices[1].length) {
         // (keeping half a staff interval clear)
         let baseline = -interval +
-            NabcDimensions.belowLinesHeight * interval +
+            (NabcDimensions.belowLinesHeight + nabcBelowDelta) * interval +
             Math.max(0, 1 - low - NabcDimensions.belowThreshold) * interval +
-            Math.max(0, most(voices[1], (nabc) => nabc.layout.height) - Math.max(0, (NabcDimensions.belowLinesHeight - 0.5) * interval));
+            Math.max(0, most(voices[1], (nabc) => nabc.layout.height) - Math.max(0, (NabcDimensions.belowLinesHeight + nabcBelowDelta - 0.5) * interval));
         for (let [, nabc] of voices[1])
             nabc.setBaseline(baseline);
         bounds.union(new Rect(0, baseline, 0, most(voices[1], (nabc) => nabc.layout.lowered)));

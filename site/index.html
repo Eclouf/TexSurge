@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TexSurge-ts — chant grégorien en notation carrée</title>
-  <meta name="description" content="TexSurge-ts : bibliothèque JavaScript/TypeScript de rendu de chant grégorien, alignée sur GregorioTeX">
+  <title data-i18n="meta.title.index">TexSurge-ts — chant grégorien en notation carrée</title>
+  <meta name="description" data-i18n-content="meta.desc.index" content="TexSurge-ts : bibliothèque JavaScript/TypeScript de rendu de chant grégorien, alignée sur GregorioTeX">
   <style>
     :root {
       --bg: #0f1420; --panel: #171e2e; --panel-2: #1e2740;
@@ -107,6 +107,8 @@
 
     footer { margin-top: 50px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
   </style>
+  <script src="i18n.js"></script>
+  <script src="i18n-index.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -115,17 +117,17 @@
     <img src="logo.svg" alt="logo TexSurge">
     <span class="brand">TexSurge-ts</span>
     <span class="spacer"></span>
-    <a href="index.html" class="active">Accueil</a>
-    <a href="doc.html">Documentation</a>
-    <a href="test.html">Banc d'essai</a>
-    <a href="distances.html">Distances</a>
-    <a href="convert.html">Convertir</a>
+    <a href="index.html" class="active" data-i18n="nav.home">Accueil</a>
+    <a href="doc.html" data-i18n="nav.doc">Documentation</a>
+    <a href="test.html" data-i18n="nav.test">Banc d'essai</a>
+    <a href="distances.html" data-i18n="nav.distances">Distances</a>
+    <a href="convert.html" data-i18n="nav.convert">Convertir</a>
   </nav>
 
   <div class="hero">
     <img class="hero-logo" src="logo.svg" alt="neume TexSurge">
-    <h1>TexSurge-ts<span class="sub">chant grégorien en notation carrée — JS/TypeScript</span></h1>
-    <p>
+    <h1>TexSurge-ts<span class="sub" data-i18n="index.hero.sub">chant grégorien en notation carrée — JS/TypeScript</span></h1>
+    <p data-i18n-html="index.hero.p">
       <strong>TexSurge</strong> est la contraction de <strong>GregorioTeX</strong> et
       <strong>exsurge</strong> — le TeX et l'existant JS réunis dans une seule
       bibliothèque. Ce projet, <strong>TexSurge-ts</strong>, est le fork TypeScript
@@ -134,47 +136,47 @@
       avec une API d'alignement sur GregorioTeX — distances nommées, commandes
       <code>\grechange…</code>, couleurs, visibilité et glyphes.
     </p>
-    <span class="badge">Bêta — alignement GregorioTeX en cours</span>
+    <span class="badge" data-i18n="index.hero.badge">Bêta — alignement GregorioTeX en cours</span>
     <div class="links">
-      <a class="btn primary" href="test.html">Ouvrir le banc d'essai</a>
-      <a class="btn ghost" href="doc.html">Lire la documentation</a>
+      <a class="btn primary" href="test.html" data-i18n="index.btn.test">Ouvrir le banc d'essai</a>
+      <a class="btn ghost" href="doc.html" data-i18n="index.btn.doc">Lire la documentation</a>
       <a class="btn ghost" href="https://github.com/Eclouf/TexSurge">GitHub</a>
-      <a class="btn ghost" href="https://github.com/bbloomf/exsurge/">Repo org</a>
+      <a class="btn ghost" href="https://github.com/bbloomf/exsurge/" data-i18n="index.btn.repo">Repo org</a>
     </div>
   </div>
 
   <div class="cards">
     <div class="card">
-      <h3>Rendu</h3>
-      <p>Code <strong>gabc</strong> → SVG (ou canvas) : portées, neumes, épisses, moras,
+      <h3 data-i18n="index.card1.t">Rendu</h3>
+      <p data-i18n-html="index.card1.d">Code <strong>gabc</strong> → SVG (ou canvas) : portées, neumes, épisses, moras,
       ictus, lyriques, traductions, NABC, pagination.</p>
     </div>
     <div class="card">
-      <h3>API GregorioTeX</h3>
-      <p><code>ctxt.gregorio</code> expose ~70 distances nommées, l'échelle de portée,
+      <h3 data-i18n="index.card2.t">API GregorioTeX</h3>
+      <p data-i18n-html="index.card2.d"><code>ctxt.gregorio</code> expose ~70 distances nommées, l'échelle de portée,
       les couleurs, la visibilité et les substitutions de glyphes.</p>
     </div>
     <div class="card">
-      <h3>Banc d'essai</h3>
-      <p>Chaque commande est testable en direct, une par une, avec aperçu SVG
+      <h3 data-i18n="index.card3.t">Banc d'essai</h3>
+      <p data-i18n="index.card3.d">Chaque commande est testable en direct, une par une, avec aperçu SVG
       immédiat et journal des résultats.</p>
     </div>
     <div class="card">
-      <h3>Distances</h3>
-      <p>Les 164 distances GregorioTeX cartographiées : description, commande TeX,
+      <h3 data-i18n="index.card4.t">Distances</h3>
+      <p data-i18n-html="index.card4.d">Les 164 distances GregorioTeX cartographiées : description, commande TeX,
       liaison exsurge, bornes conseillées et <strong>aperçu SVG live</strong>
       par distance.</p>
     </div>
     <div class="card">
-      <h3>Convertisseur</h3>
-      <p>Convertit un préambule <code>.tex</code> GregorioTeX en module de
+      <h3 data-i18n="index.card5.t">Convertisseur</h3>
+      <p data-i18n-html="index.card5.d">Convertit un préambule <code>.tex</code> GregorioTeX en module de
       configuration exsurge, entièrement dans le navigateur — même moteur
       que <code>tools/tex2texsurge</code>.</p>
     </div>
   </div>
 
-  <h2>État d'avancement</h2>
-  <p style="color:var(--muted);font-size:.88rem">
+  <h2 data-i18n="index.progress.h2">État d'avancement</h2>
+  <p style="color:var(--muted);font-size:.88rem" data-i18n-html="index.progress.p">
     Alignement sur GregorioTeX (suivi détaillé dans <code>avancement.md</code>).
     Statut global : <strong>Bêta</strong> — P0–P12 livrés et vérifiés par
     ~2180 tests ; P9 et P10 restent partiels, P13 est proposée
@@ -182,36 +184,36 @@
   </p>
   <div class="progress-wrap">
     <div class="progress-label">
-      <span>Alignement GregorioTeX (estimation)</span>
+      <span data-i18n="index.progress.label">Alignement GregorioTeX (estimation)</span>
       <b>≈ 90 %</b>
     </div>
     <div class="progress"><div style="width:90%"></div></div>
     <div class="stat-chips">
-      <span class="stat-chip ok">distances actives : <b>66 / 164</b></span>
-      <span class="stat-chip">sans équivalent documenté : <b>98</b></span>
-      <span class="stat-chip ok">distances traitées : <b>164 / 164</b></span>
-      <span class="stat-chip ok">héritage TeX possible : <b>≈ 40 %</b></span>
+      <span class="stat-chip ok" data-i18n-html="index.chip1">distances actives : <b>66 / 164</b></span>
+      <span class="stat-chip" data-i18n-html="index.chip2">sans équivalent documenté : <b>98</b></span>
+      <span class="stat-chip ok" data-i18n-html="index.chip3">distances traitées : <b>164 / 164</b></span>
+      <span class="stat-chip ok" data-i18n-html="index.chip4">héritage TeX possible : <b>≈ 40 %</b></span>
     </div>
   </div>
   <table>
-    <tr><th>Phase</th><th>Contenu</th><th>Statut</th></tr>
-    <tr><td>P0</td><td>Table numérique TeX ↔ JS des distances</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P1</td><td>Registre <code>DistanceStore</code> + <code>GREGORIO_SPACES</code></td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P2</td><td>API <code>ctxt.gregorio</code> (changeDim, staffSize, couleurs…)</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P3</td><td>Unités d'entrée : longueurs TeX, px, intervalles de portée</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P4</td><td>Distances nommées liées au layout (registre complet 164/164 ; codes espace via <code>NeumeSpace</code>)</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P5</td><td>Échelle et épaisseur (<code>staffSize</code>, <code>staffLineThickness</code>)</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P6</td><td>Visibilité (<code>staffLineVisibility</code>, <code>printNotes</code>, <code>printSigns</code>)</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P7</td><td>Couleurs (<code>resolveColor</code>, <code>elementStyles</code>, fond SVG)</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P8</td><td>Distances par ligne de portée (<code>changeNextScoreLineDim</code>) + liaison globale des 3 distances</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P9</td><td>Glyphes (<code>changeGlyph</code> ; symboles greextra dans <code>&lt;v&gt;</code> avec la fonte embarquée ; <code>gregorioFont</code> : 6 specs TeX pour les glyphes à équivalent simple)</td><td class="st part">🟡 partiel</td></tr>
-    <tr><td>P10</td><td>Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st part">🟡 partiel</td></tr>
-    <tr><td>P11</td><td>Distances dormantes : 17 consommées (shifts de slur, choral signs, accolades, épisémas, lignes/textes, NABC, clef→bémol) ; le reste documenté « sans équivalent » — plus aucune distance inactive</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P12</td><td>Distances restantes — <strong>fait</strong> en 5 sous-phases : P12a signes/textes (4 consommées), P12b barres <code>bar@*</code> via <code>gregorio.barSpacing</code> (<code>\gresetbarspacing</code>), P12c kerns composites (<code>bracket*shift</code>), P12d NABC (3 hauteurs), P12e reliquat — les 164 distances sont toutes consommées ou documentées « sans équivalent »</td><td class="st ok">✅ fait</td></tr>
-    <tr><td>P13</td><td>Audit complet : cohérence docs↔API, couverture de tests, code mort, build, hygiène git</td><td class="st todo">⬜ proposé</td></tr>
+    <tr><th data-i18n="index.th.phase">Phase</th><th data-i18n="index.th.content">Contenu</th><th data-i18n="index.th.status">Statut</th></tr>
+    <tr><td>P0</td><td data-i18n-html="index.row.p0">Table numérique TeX ↔ JS des distances</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P1</td><td data-i18n-html="index.row.p1">Registre <code>DistanceStore</code> + <code>GREGORIO_SPACES</code></td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P2</td><td data-i18n-html="index.row.p2">API <code>ctxt.gregorio</code> (changeDim, staffSize, couleurs…)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P3</td><td data-i18n-html="index.row.p3">Unités d'entrée : longueurs TeX, px, intervalles de portée</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P4</td><td data-i18n-html="index.row.p4">Distances nommées liées au layout (registre complet 164/164 ; codes espace via <code>NeumeSpace</code>)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P5</td><td data-i18n-html="index.row.p5">Échelle et épaisseur (<code>staffSize</code>, <code>staffLineThickness</code>)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P6</td><td data-i18n-html="index.row.p6">Visibilité (<code>staffLineVisibility</code>, <code>printNotes</code>, <code>printSigns</code>)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P7</td><td data-i18n-html="index.row.p7">Couleurs (<code>resolveColor</code>, <code>elementStyles</code>, fond SVG)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P8</td><td data-i18n-html="index.row.p8">Distances par ligne de portée (<code>changeNextScoreLineDim</code>) + liaison globale des 3 distances</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P9</td><td data-i18n-html="index.row.p9">Glyphes (<code>changeGlyph</code> ; symboles greextra dans <code>&lt;v&gt;</code> avec la fonte embarquée ; <code>gregorioFont</code> : 6 specs TeX pour les glyphes à équivalent simple)</td><td class="st part" data-i18n="index.st.part">🟡 partiel</td></tr>
+    <tr><td>P10</td><td data-i18n-html="index.row.p10">Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st part" data-i18n="index.st.part">🟡 partiel</td></tr>
+    <tr><td>P11</td><td data-i18n-html="index.row.p11">Distances dormantes : 17 consommées (shifts de slur, choral signs, accolades, épisémas, lignes/textes, NABC, clef→bémol) ; le reste documenté « sans équivalent » — plus aucune distance inactive</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P12</td><td data-i18n-html="index.row.p12">Distances restantes — <strong>fait</strong> en 5 sous-phases : P12a signes/textes (4 consommées), P12b barres <code>bar@*</code> via <code>gregorio.barSpacing</code> (<code>\gresetbarspacing</code>), P12c kerns composites (<code>bracket*shift</code>), P12d NABC (3 hauteurs), P12e reliquat — les 164 distances sont toutes consommées ou documentées « sans équivalent »</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P13</td><td data-i18n-html="index.row.p13">Audit complet : cohérence docs↔API, couverture de tests, code mort, build, hygiène git</td><td class="st todo" data-i18n="index.st.todo">⬜ proposé</td></tr>
   </table>
 
-  <footer>
+  <footer data-i18n-html="index.footer">
     TexSurge-ts — fork de <a href="https://github.com/bbloomf/exsurge/" style="color:var(--accent)">bbloomf/exsurge</a>
     (exsurge-ts est le nom de la bibliothèque d'origine)
     · licence MIT / OFL-1.1

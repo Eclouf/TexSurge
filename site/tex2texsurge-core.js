@@ -10,6 +10,111 @@ import { GREGORIO_DISTANCE_NAMES } from "./gregorio-distance-names.js";
 
 const KNOWN_DISTANCES = new Set(GREGORIO_DISTANCE_NAMES);
 
+// ---------------------------------------------------------------------------
+// i18n — opts.lang === "en" translates report headings and warning reasons.
+// Any other value keeps the historical French output (CLI default unchanged).
+// ---------------------------------------------------------------------------
+
+// exact-match translations of the static French warning reasons
+const REASON_EN_EXACT = {
+  "font/color ignorés (taille par la portée)": "font/color ignored (size comes from staff spacing)",
+  "le mode TeX n'a pas de TextStyle JS dédié": "the TeX mode has no dedicated JS TextStyle",
+  "idem modeline": "same as modeline",
+  "pas de style commentary dans exsurge": "no commentary style in exsurge",
+  "pas de style elision dans exsurge": "no elision style in exsurge",
+  "géré par nabcFonts/nabcSize": "handled by nabcFonts/nabcSize",
+  "seule la couleur est supportée (elementStyles) — fonte/taille ignorées":
+    "only color is supported (elementStyles) — font/size ignored",
+  "arguments manquants": "missing arguments",
+  "distance inconnue d'exsurge": "unknown exsurge distance",
+  "valeur attendue true/false": "expected value true/false",
+  "nombre attendu": "expected number",
+  "attendu vowel|syllable|firstletter": "expected vowel|syllable|firstletter",
+  "attendu roman-majuscule|roman-minuscule|arabic": "expected roman-majuscule|roman-minuscule|arabic",
+  "attendu left|center": "expected left|center",
+  "pas d'équivalent direct — voir ctxt.lyricTie": "no direct equivalent — see ctxt.lyricTie",
+  "entier attendu": "expected integer",
+  "valeur inconnue": "unknown value",
+  "lettrine ornée : pas d'équivalent JS (_dropCap n'accepte qu'un glyphe texte)_":
+    "ornate drop cap: no JS equivalent (_dropCap only accepts a text glyph)_",
+  "nom de fonte attendu": "expected font name",
+  "facteur d'échelle de fonte non supporté — utiliser gregorioFont":
+    "font scale factor not supported — use gregorioFont",
+  "attendu visible|invisible|phantom": "expected visible|invisible|phantom",
+  "valeur de visibilité inconnue": "unknown visibility value",
+  "couleur non résolue": "unresolved color",
+  "commentary TeX : pas de destination JS dédiée": "TeX commentary: no dedicated JS destination",
+  "nom manquant": "missing name",
+  "symboles personnalisés non supportés": "custom symbols not supported",
+  "glyphes changés non supportés": "changed glyphs not supported",
+  "glyphes cavum changés non supportés": "changed cavum glyphs not supported",
+  "notes globales : pas d'équivalent JS": "global notes: no JS equivalent",
+  "pas d'équivalent JS": "no JS equivalent",
+  "algorithme de barres TeX non couvert (voir feature-gap)":
+    "TeX bar algorithm not covered (see feature-gap)",
+  "cavum global : pas d'équivalent JS": "global cavum: no JS equivalent",
+  "réglages d'épisème non couverts": "episema settings not covered",
+  "visibilité abovelinestext : pas de champ JS dédié": "abovelinestext visibility: no dedicated JS field",
+  "alignement abovelinestext : pas de champ JS": "abovelinestext alignment: no JS field",
+  "visibilité des paroles : pas de champ JS dédié": "lyrics visibility: no dedicated JS field",
+  "réécriture de syllabes : pas d'équivalent JS": "syllable rewriting: no JS equivalent",
+  "centrage forcé gabc : pas de champ JS": "forced gabc centering: no JS field",
+  "hyphen premier syllabe : pas de champ JS": "first-syllable hyphen: no JS field",
+  "glyphe de césure : pas d'équivalent JS": "hyphen glyph: no JS equivalent",
+  "protrusion césure : pas de champ JS": "hyphen protrusion: no JS field",
+  "facteur de protrusion : voir ctxt.defaultProtrusionFactor":
+    "protrusion factor: see ctxt.defaultProtrusionFactor",
+  "alignement clivis : pas de champ JS": "clivis alignment: no JS field",
+  "rendu des accolades : pas d'équivalent JS": "brace rendering: no JS equivalent",
+  "largeur accolades : pas de champ JS": "brace width: no JS field",
+  "nabc : partiellement couvert par ctxt.nabc*": "nabc: partially covered by ctxt.nabc*",
+  "nabc alignment : voir ctxt.nabcAlignment": "nabc alignment: see ctxt.nabcAlignment",
+  "nabc fonts : voir ctxt.nabcFonts": "nabc fonts: see ctxt.nabcFonts",
+  "type de clef : pas d'équivalent JS": "clef type: no JS equivalent",
+  "clef bol : pas d'équivalent JS": "bol clef: no JS equivalent",
+  "accolades MetaPost : pas d'équivalent JS": "MetaPost braces: no JS equivalent",
+  "glyphes texte : pas d'équivalent JS": "text glyphs: no JS equivalent",
+  "croix alternée : pas d'équivalent JS": "alternate cross: no JS equivalent",
+  "greextra : partiellement couvert par les commandes <v>":
+    "greextra: partially covered by <v> commands",
+  "alignement : pas d'équivalent JS": "alignment: no JS equivalent",
+  "style texte de ligne : pas d'équivalent JS": "line text style: no JS equivalent",
+  "étoile de hauteur : pas d'équivalent JS": "height star: no JS equivalent",
+  "fonts hole/hollow : gérées par gregorioFont (tables hole/hollow)":
+    "hole/hollow fonts: handled by gregorioFont (hole/hollow tables)",
+  "eol custos : partiellement couvert par ctxt.eolCustos":
+    "eol custos: partially covered by ctxt.eolCustos",
+  "comportement de césure non couvert": "hyphenation behavior not covered",
+  "custos alteration : pas d'équivalent JS": "custos alteration: no JS equivalent",
+  "comportement dernière ligne : pas de champ JS": "last-line behavior: no JS field",
+  "uniform/variable : pas de champ JS": "uniform/variable: no JS field",
+  "annotation par ligne du haut/bas : pas de champ JS":
+    "top/bottom line annotation: no JS field",
+  "annotationvalign : pas de champ JS": "annotationvalign: no JS field",
+  "utiliser ctxt.textStyles.annotation.separation":
+    "use ctxt.textStyles.annotation.separation",
+  "modèle de couleur non supporté": "unsupported color model",
+  "commande non gérée": "unhandled command"
+};
+
+// ordered rules for templated reasons (capture groups → English)
+const REASON_EN_PATTERNS = [
+  [/^élément inconnu "(.*)"$/, (m) => `unknown element "${m[1]}"`],
+  [/^code TeX non traduit : (.*)$/, (m) => `untranslated TeX code: ${m[1]}`],
+  [/^taille non convertible : (.*)$/, (m) => `size not convertible: ${m[1]}`],
+  [/^fichier (.+) introuvable$/, (m) => `file ${m[1]} not found`]
+];
+
+function translateReason(reason, lang) {
+  if (lang !== "en" || typeof reason !== "string") return reason;
+  if (REASON_EN_EXACT[reason] !== undefined) return REASON_EN_EXACT[reason];
+  for (const [re, fn] of REASON_EN_PATTERNS) {
+    const m = re.exec(reason);
+    if (m) return fn(m);
+  }
+  return reason; // unmatched: pass through (already technical)
+}
+
 function baseName(p) {
   const s = String(p).replace(/\\/g, "/");
   return s.slice(s.lastIndexOf("/") + 1);
@@ -225,7 +330,8 @@ function modelToCss(model, spec) {
 
 // io: { exists(path), readFile(path), writeFile(path, content) }
 // texDir/out are posix-style prefixes; the browser passes an in-memory io.
-export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texDir = "", out = "tex2texsurge-out" } = {}) {
+export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texDir = "", out = "tex2texsurge-out", lang: langOpt = "fr" } = {}) {
+  const lang = langOpt === "en" ? "en" : "fr";
   const texPathAbs = texName;
   const raw = texText;
   const tex = stripComments(raw);
@@ -239,7 +345,8 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
   const annotations = [];
   const specials = {};
 
-  const warn = (cmd, arg, reason) => warnings.push({ cmd, arg: arg ?? "", reason });
+  const warn = (cmd, arg, reason) =>
+    warnings.push({ cmd, arg: arg ?? "", reason: translateReason(reason, lang) });
 
   function resolveColor(spec) {
     // spec: a name, #hex, rgb(), or a \definecolor name
@@ -906,7 +1013,7 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
     if (!/\.gabc$/i.test(g)) g += ".gabc";
     const p = joinPath(texDir, g);
     if (io.exists(p)) gabcFiles.push({ src: p, name: baseName(g) });
-    else warnings.push({ cmd: "gregorioscore", arg: s.name, reason: `fichier ${g} introuvable` });
+    else warnings.push({ cmd: "gregorioscore", arg: s.name, reason: translateReason(`fichier ${g} introuvable`, lang) });
     s.resolved = io.exists(p) ? baseName(g) : null;
   });
 
@@ -955,31 +1062,64 @@ ${stmts.map((s) => "  " + s).join("\n")}${annotationStmt}${specialStmt}
 
   io.writeFile(joinPath(out, "config.js"), configJs);
 
+  // report headings — French values are byte-identical to the historical
+  // output; English is selected by opts.lang === "en"
+  const R = {
+    fr: {
+      title: `# tex2texsurge — ${baseName(texPathAbs)}`,
+      source: `- source : \`${texPathAbs}\``,
+      noGabc: "aucun trouvé",
+      decls: `- déclarations appliquées : ${stmts.length}`,
+      warns: `- avertissements : ${warnings.length}`,
+      translated: "## Commandes traduites",
+      warnings: "## Avertissements",
+      none: "- aucun",
+      fonts: "## Polices (\\newfontfamily)",
+      noFonts: "- aucune",
+      colors: "## Couleurs (\\definecolor)",
+      noColors: "- aucune"
+    },
+    en: {
+      title: `# tex2texsurge — ${baseName(texPathAbs)}`,
+      source: `- source : \`${texPathAbs}\``,
+      noGabc: "none found",
+      decls: `- declarations applied : ${stmts.length}`,
+      warns: `- warnings : ${warnings.length}`,
+      translated: "## Translated commands",
+      warnings: "## Warnings",
+      none: "- none",
+      fonts: "## Fonts (\\newfontfamily)",
+      noFonts: "- none",
+      colors: "## Colors (\\definecolor)",
+      noColors: "- none"
+    }
+  };
+  const r = R[lang];
   const report = [
-    `# tex2texsurge — ${baseName(texPathAbs)}`,
+    r.title,
     ``,
-    `- source : \`${texPathAbs}\``,
-    `- .gabc   : ${gabcFiles.map((g) => `\`${g.name}\``).join(", ") || "aucun trouvé"}`,
-    `- déclarations appliquées : ${stmts.length}`,
-    `- avertissements : ${warnings.length}`,
+    r.source,
+    `- .gabc   : ${gabcFiles.map((g) => `\`${g.name}\``).join(", ") || r.noGabc}`,
+    r.decls,
+    r.warns,
     ``,
-    `## Commandes traduites`,
+    r.translated,
     ...stmts.map((s) => `- \`${s}\``),
     ``,
-    `## Avertissements`,
+    r.warnings,
     ...(warnings.length
       ? warnings.map((w) => `- \`${w.cmd}\` ${w.arg ? `(${w.arg})` : ""} — ${w.reason}`)
-      : ["- aucun"]),
+      : [r.none]),
     ``,
-    `## Polices (\\newfontfamily)`,
+    r.fonts,
     ...(Object.keys(fonts).length
       ? Object.entries(fonts).map(([k, v]) => `- ${k} → ${v}`)
-      : ["- aucune"]),
+      : [r.noFonts]),
     ``,
-    `## Couleurs (\\definecolor)`,
+    r.colors,
     ...(Object.keys(colors).length
       ? Object.entries(colors).map(([k, v]) => `- ${k} → ${v}`)
-      : ["- aucune"]),
+      : [r.noColors]),
     ``
   ].join("\n");
   io.writeFile(joinPath(out, "report.md"), report);

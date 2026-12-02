@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TexSurge-ts — distances nommées</title>
-  <meta name="description" content="Les 164 distances GregorioTeX d'exsurge : description, équivalent TeX, héritage exsurge et aperçu en direct">
+  <title data-i18n="dist.meta.title">TexSurge-ts — distances nommées</title>
+  <meta name="description" data-i18n-content="dist.meta.desc" content="Les 164 distances GregorioTeX d'exsurge : description, équivalent TeX, héritage exsurge et aperçu en direct">
   <link href='https://fonts.googleapis.com/css?family=Crimson+Text:400,700,700italic,400italic' rel='stylesheet' type='text/css'>
   <style>
     :root {
@@ -188,26 +188,28 @@
       main { padding: 14px 10px 50px; }
     }
   </style>
+  <script src="i18n-distances.js"></script>
+  <script src="i18n.js"></script>
 </head>
 
 <body>
 
 <header>
   <img src="logo.svg" alt="logo TexSurge">
-  <h1>TexSurge-ts <span class="sub">— les 164 distances nommées GregorioTeX</span></h1>
+  <h1>TexSurge-ts <span class="sub" data-i18n="dist.header.sub">— les 164 distances nommées GregorioTeX</span></h1>
   <span class="spacer"></span>
   <nav>
-    <a href="index.html">Accueil</a>
-    <a href="doc.html">Doc</a>
-    <a href="test.html">Banc d'essai</a>
-    <a href="convert.html">Convertir</a>
+    <a href="index.html" data-i18n="nav.home">Accueil</a>
+    <a href="doc.html" data-i18n="nav.doc">Doc</a>
+    <a href="test.html" data-i18n="nav.test">Banc d'essai</a>
+    <a href="convert.html" data-i18n="nav.convert">Convertir</a>
   </nav>
   <span class="pill">GregorioTeX alignment</span>
   <span class="pill">UMD local</span>
 </header>
 
 <main>
-  <p class="intro">
+  <p class="intro" data-i18n-html="dist.intro">
     Chaque distance de <code>gsp-default.tex</code> a sa fiche : ce qu'elle modifie,
     sa commande TeX (<code>\grechangedim</code> / <code>\grecreatedim</code>), son
     héritage exsurge (<code>→ champ ctxt.*</code> quand elle est liée) et un
@@ -223,8 +225,8 @@
   <div class="stats" id="stats"></div>
 
   <div class="toolbar">
-    <input type="search" id="q" placeholder="filtrer par nom, description ou catégorie…">
-    <select id="catfilter"><option value="">toutes les catégories</option></select>
+    <input type="search" id="q" data-i18n-placeholder="dist.search.placeholder" placeholder="filtrer par nom, description ou catégorie…">
+    <select id="catfilter"><option value="" data-i18n="dist.filter.all">toutes les catégories</option></select>
   </div>
 
   <div id="list"></div>
@@ -233,15 +235,29 @@
 <script type="text/javascript" src="exsurge.min.js"></script>
 <script type="text/javascript" src="nabc-gresgmodern.min.js"></script>
 <script type="text/javascript" src="distances-data.js"></script>
+<script type="text/javascript" src="distances-data.en.js"></script>
 <script type="text/javascript">
 (function () {
   "use strict";
 
-  var DATA = window.DISTANCES_DATA || [];
+  // i18n : le jeu de données dépend de la langue courante ; toute la liste
+  // est reconstruite sur "texsurge:langchange" (voir buildAll plus bas)
+  var DATA = [];
+  var cats = [];
+  var byCat = {};
+  var inactive = [];
+  var entries = [];
+  var catSel = document.getElementById("catfilter");
 
-  // valeur par défaut effective (intervalles de portée) de chaque distance,
-  // lue sur un contexte sonde — distance() ne demande aucun layout
-  (function probeDefaults() {
+  function tt(key, vars) { return TexI18n.t(key, vars); }
+
+  function loadData() {
+    DATA = (TexI18n.lang === "en" && window.DISTANCES_DATA_EN)
+      ? window.DISTANCES_DATA_EN
+      : (window.DISTANCES_DATA || []);
+    assignBarTemplates();
+    // valeur par défaut effective (intervalles de portée) de chaque distance,
+    // lue sur un contexte sonde — distance() ne demande aucun layout
     try {
       var probe = new exsurge.ChantContext();
       DATA.forEach(function (e) {
@@ -253,7 +269,7 @@
         e.dfltSi = e.value === null ? 1 : e.value;
       });
     }
-  })();
+  }
 
   // ------------------------------------------------------------------
   //  gabarits gabc des aperçus, par catégorie
@@ -357,13 +373,16 @@
     nabcinterelementspace: "nabc", nabclargerspace: "nabc"
   };
   // les bar@* consommées (P12b) partagent les gabarits « barspace » /
-  // « barspacet » selon la variante @text / @notext
-  DATA.forEach(function (e) {
-    var m = e.active && e.name.match(
-      /^bar@(virgula|virgulaparen|minimis|minima|dominican|maior|finalis)(@standalone@(no)?text)?$/);
-    if (m)
-      DIST_TEMPLATE[e.name] = m[2] === "@standalone@text" ? "barspacet" : "barspace";
-  });
+  // « barspacet » selon la variante @text / @notext — (refait à chaque
+  // chargement de DATA dans loadData, idempotent)
+  function assignBarTemplates() {
+    DATA.forEach(function (e) {
+      var m = e.active && e.name.match(
+        /^bar@(virgula|virgulaparen|minimis|minima|dominican|maior|finalis)(@standalone@(no)?text)?$/);
+      if (m)
+        DIST_TEMPLATE[e.name] = m[2] === "@standalone@text" ? "barspacet" : "barspace";
+    });
+  }
 
   function templateFor(entry) {
     return entry.template || DIST_TEMPLATE[entry.name] || "base";
@@ -374,23 +393,12 @@
   var GROUPS = [
     {
       names: ["choralsigndownshift", "choralsignupshift"],
-      desc: "Cale les choral signs `[cs:]` par rapport à la note : " +
-        "`choralsignupshift` relève ceux placés au-dessus, " +
-        "`choralsigndownshift` abaisse ceux placés en dessous — " +
-        "même mécanisme (`choralSignStaffPosition`). " +
-        "Le curseur règle les deux distances à la fois.",
-      limit: "nécessite un choral sign [cs:]",
-      category: "Signes et markings",
+      key: "dist.group.choral",
       template: "signs"
     },
     {
       names: ["overslurshift", "underslurshift"],
-      desc: "Cale les liures : `overslurshift` décale les liures " +
-        "au-dessus `[oslur:]`, `underslurshift` celles " +
-        "en dessous `[uslur:]`. Le curseur règle les deux " +
-        "distances à la fois.",
-      limit: "nécessite une liure [oslur:]/[uslur:]",
-      category: "Signes et markings",
+      key: "dist.group.slur",
       template: "signs"
     },
     {
@@ -399,13 +407,7 @@
         "overhepisemahighshift", "underhepisemalowshift",
         "underhepisemahighshift"
       ],
-      desc: "Cale les épisémas accordés `[oh:…]`/`[uh:…]` " +
-        "selon leur position : `hepisemamiddleshift` (m), " +
-        "`overhepisemalowshift` (ol), `overhepisemahighshift` (oh), " +
-        "`underhepisemalowshift` (ul), `underhepisemahighshift` (uh). " +
-        "Le curseur règle les cinq distances à la fois.",
-      limit: "nécessite des épisémas accordés, toutes positions",
-      category: "Épisèmes et moras",
+      key: "dist.group.episema",
       template: "epis"
     }
   ];
@@ -478,9 +480,9 @@
       out.push({
         name: g.names.join(" + "),
         names: g.names.slice(),
-        desc: g.desc,
-        limit: g.limit,
-        category: g.category,
+        desc: tt(g.key + ".desc"),
+        limit: tt(g.key + ".limit"),
+        category: tt(g.key + ".category"),
         template: g.template,
         tex: members.map(function (m) { return m.tex; }).filter(Boolean).join(" · "),
         value: null, field: null, unit: null, scalable: true,
@@ -567,7 +569,7 @@
     if (!box || previews.has(card)) return;
     var hint = document.createElement("div");
     hint.className = "pv-hint";
-    hint.textContent = "aperçu…";
+    hint.textContent = tt("dist.preview.loading");
     box.appendChild(hint);
     try {
       var pv = buildScore(box, entry);
@@ -576,7 +578,7 @@
       drawPreview(pv);
       wireControls(card, pv);
     } catch (e) {
-      hint.textContent = "aperçu impossible : " + e.message;
+      hint.textContent = tt("dist.preview.failed") + e.message;
       hint.style.color = "var(--danger)";
     }
   }
@@ -623,8 +625,7 @@
       if (!isFinite(v)) return;
       var clamped = Math.min(b.hi, Math.max(b.lo, v));
       if (clamped !== v) {
-        flashWarn("plage conseillée " + b.lo + " – " + b.hi +
-          " si — valeur bornée (l'API accepte au-delà)");
+        flashWarn(tt("dist.warn.clamped", { lo: b.lo, hi: b.hi }));
         v = clamped;
       }
       if (fromRange) num.value = v.toFixed(2);
@@ -686,23 +687,23 @@
 
     var badges = "";
     if (entry.field)
-      badges += '<span class="badge ex">exsurge → ' + esc(entry.field) + "</span>";
+      badges += '<span class="badge ex">' + tt("dist.badge.exsurge") + esc(entry.field) + "</span>";
     if (!entry.scalable)
-      badges += '<span class="badge fixed">fixe (ne scale pas)</span>';
+      badges += '<span class="badge fixed">' + tt("dist.badge.fixed") + "</span>";
 
     // défaut effectif en intervalles de portée (sonde au démarrage)
     var jsDef = entry.dfltSi;
 
     var meta = "";
     meta += "<span>TeX <b>" + esc(entry.tex || "—") + "</b></span>";
-    meta += "<span>défaut <b>" + jsDef.toFixed(2) + " si</b></span>";
-    meta += "<span>modifiable en TeX via <b>\\grechangedim{" + esc(entry.name) +
+    meta += "<span>" + tt("dist.meta.default") + " <b>" + jsDef.toFixed(2) + " si</b></span>";
+    meta += "<span>" + tt("dist.meta.texEditable") + " <b>\\grechangedim{" + esc(entry.name) +
       "}{…}</b></span>";
     if (entry.limit)
       meta += "<span style='color:var(--warn)'>⚠ " + esc(entry.limit) + "</span>";
     if (entry.bounds)
-      meta += "<span>plage conseillée <b>" + entry.bounds[0] + " – " +
-        entry.bounds[1] + " si</b> (l'API accepte au-delà)</span>";
+      meta += "<span>" + tt("dist.meta.recommendedRange") + " <b>" + entry.bounds[0] + " – " +
+        entry.bounds[1] + " si</b> " + tt("dist.meta.apiBeyond") + "</span>";
 
     // bornes du curseur autour du défaut effectif
     var d = jsDef;
@@ -718,24 +719,32 @@
         '<div class="ctl">' +
           '<input type="range" min="' + b.lo + '" max="' + b.hi + '" step="0.02" value="' + d + '">' +
           '<input type="number" min="' + b.lo + '" max="' + b.hi + '" step="0.05" value="' + d.toFixed(2) + '">' +
-          '<span class="unit">intervalles de portée</span>' +
-          '<button class="ghost" data-reset>réinit.</button>' +
+          '<span class="unit">' + tt("dist.unit.staffIntervals") + "</span>" +
+          '<button class="ghost" data-reset>' + tt("dist.btn.reset") + "</button>" +
           '<span class="limwarn" style="display:none"></span>' +
         "</div>" +
       "</div>" +
-      '<div class="card-pv"><div class="pv"><div class="pv-hint">aperçu au premier affichage…</div></div></div>';
+      '<div class="card-pv"><div class="pv"><div class="pv-hint">' + tt("dist.preview.lazy") + "</div></div></div>";
 
     return card;
   }
 
   // ------------------------------------------------------------------
-  //  assembly + filtres
+  //  assembly + filtres — tout est reconstruit par buildAll() : dataset
+  //  (FR/EN), catégories, cartes, stats et options du filtre. Appelé au
+  //  démarrage et sur "texsurge:langchange".
   // ------------------------------------------------------------------
-  var list = document.getElementById("list");
-  var cats = [];
-  var byCat = {};
-  var inactive = [];
-  var entries = mergeGroups(DATA);
+  function buildAll() {
+    loadData();
+
+    var list = document.getElementById("list");
+    list.innerHTML = "";
+    document.getElementById("stats").innerHTML = "";
+
+    cats = [];
+    byCat = {};
+    inactive = [];
+    entries = mergeGroups(DATA);
   entries.forEach(function (e) {
     if (!e.active) { inactive.push(e); return; }
     if (!byCat[e.category]) { byCat[e.category] = []; cats.push(e.category); }
@@ -767,7 +776,7 @@
     var det = document.createElement("details");
     det.className = "cat";
     var sum = document.createElement("summary");
-    sum.innerHTML = "Distances inertes — enregistrées, pas encore lues par le layout" +
+    sum.innerHTML = tt("dist.inert.title") +
       '<span class="count">' + inactive.length + "</span>";
     det.appendChild(sum);
     var body = document.createElement("div");
@@ -802,23 +811,30 @@
   var nActiveRaw = DATA.filter(function (e) { return e.active; }).length;
   var nActive = entries.filter(function (e) { return e.active; }).length;
   var nBound = DATA.filter(function (e) { return e.field; }).length;
+  var nGrouped = nActiveRaw - nActive;
   document.getElementById("stats").innerHTML =
-    '<span class="stat"><b>' + DATA.length + "</b> distances au registre</span>" +
-    '<span class="stat"><b>' + nActive + "</b> fiches actives" +
-      (nActiveRaw - nActive ? " (" + (nActiveRaw - nActive) + " distances groupées)" : "") +
+    '<span class="stat">' + tt("dist.stats.registry", { n: "<b>" + DATA.length + "</b>" }) + "</span>" +
+    '<span class="stat">' + tt("dist.stats.activeFiches", { n: "<b>" + nActive + "</b>" }) +
+      (nGrouped ? " " + tt("dist.stats.grouped", { n: nGrouped }) : "") +
       "</span>" +
-    '<span class="stat"><b>' + nBound + "</b> liées à un champ exsurge</span>" +
-    '<span class="stat"><b>' + inactive.length + "</b> inertes — listées en bas</span>" +
-    '<span class="stat"><b>' + Math.round((100 * nActiveRaw) / DATA.length) +
-      " %</b> d'héritage TeX possible (distances agissant sur le rendu)</span>";
+    '<span class="stat">' + tt("dist.stats.linked", { n: "<b>" + nBound + "</b>" }) + "</span>" +
+    '<span class="stat">' + tt("dist.stats.inert", { n: "<b>" + inactive.length + "</b>" }) + "</span>" +
+    '<span class="stat">' + tt("dist.stats.texInheritance", {
+      p: "<b>" + Math.round((100 * nActiveRaw) / DATA.length) + " %</b>"
+    }) + "</span>";
 
-  // filtre catégorie
-  var catSel = document.getElementById("catfilter");
+  // filtre catégorie — options reconstruites à chaque buildAll()
+  catSel.innerHTML = "";
+  var oAll = document.createElement("option");
+  oAll.value = "";
+  oAll.textContent = tt("dist.filter.all");
+  catSel.appendChild(oAll);
   cats.forEach(function (c) {
     var o = document.createElement("option");
     o.value = c; o.textContent = c + " (" + byCat[c].length + ")";
     catSel.appendChild(o);
   });
+  } // fin buildAll()
 
   function applyFilter() {
     var q = document.getElementById("q").value.trim().toLowerCase();
@@ -845,6 +861,18 @@
   }
   document.getElementById("q").addEventListener("input", applyFilter);
   catSel.addEventListener("change", applyFilter);
+
+  buildAll();
+
+  // changement de langue : autre dataset + autres libellés → reconstruction
+  // complète (cartes, stats, filtre). Les aperçus déjà montés sont perdus ;
+  // la Map et l'IntersectionObserver sont réinitialisés et les nouvelles
+  // cartes sont ré-observées (rendu paresseux conservé).
+  document.addEventListener("texsurge:langchange", function () {
+    previews.clear();
+    io.disconnect();
+    buildAll();
+  });
 })();
 </script>
 </body>

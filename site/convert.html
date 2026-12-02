@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TexSurge-ts — convertir GregorioTeX</title>
-  <meta name="description" content="Convertit un préambule GregorioTeX (.tex) en module de configuration exsurge, dans le navigateur">
+  <title data-i18n="conv.meta.title">TexSurge-ts — convertir GregorioTeX</title>
+  <meta name="description" data-i18n-content="conv.meta.desc" content="Convertit un préambule GregorioTeX (.tex) en module de configuration exsurge, dans le navigateur">
   <link href='https://fonts.googleapis.com/css?family=Crimson+Text:400,700,700italic,400italic' rel='stylesheet' type='text/css'>
   <style>
     :root {
@@ -189,21 +189,23 @@
     }
     .ok-msg { color: var(--accent-2); font-size: 0.8rem; }
   </style>
+  <script src="i18n.js"></script>
+  <script src="i18n-convert.js"></script>
 </head>
 <body>
   <header>
-    <h1>TexSurge-ts — convertir GregorioTeX</h1>
+    <h1 data-i18n="conv.header.title">TexSurge-ts — convertir GregorioTeX</h1>
     <span class="spacer"></span>
     <nav>
-      <a href="index.html">Accueil</a>
-      <a href="doc.html">Doc</a>
-      <a href="test.html">Banc d'essai</a>
-      <a href="distances.html">Distances</a>
-      <a href="convert.html" class="active">Convertir</a>
+      <a href="index.html" data-i18n="nav.home">Accueil</a>
+      <a href="doc.html" data-i18n="nav.doc">Doc</a>
+      <a href="test.html" data-i18n="nav.test">Banc d'essai</a>
+      <a href="distances.html" data-i18n="nav.distances">Distances</a>
+      <a href="convert.html" class="active" data-i18n="nav.convert">Convertir</a>
     </nav>
   </header>
   <main>
-    <p class="intro">
+    <p class="intro" data-i18n-html="conv.intro">
       Collez ou déposez un fichier <code>.tex</code> GregorioTeX (preamble +
       <code>\gregorioscore</code>) et les <code>.gabc</code> référencés.
       La conversion — même moteur que <code>tools/tex2texsurge</code> — produit
@@ -214,35 +216,36 @@
 
     <div class="grid2">
       <div class="panel">
-        <h2>1 · Fichier .tex</h2>
-        <div class="hint">preamble GregorioTeX — les commandes \gre* sont traduites</div>
+        <h2 data-i18n="conv.sec.tex">1 · Fichier .tex</h2>
+        <div class="hint" data-i18n="conv.hint.tex">preamble GregorioTeX — les commandes \gre* sont traduites</div>
         <div class="file-row">
           <input type="file" id="tex-file" accept=".tex,.txt">
-          <button class="btn ghost" id="tex-example">exemple</button>
-          <button class="btn ghost" id="tex-clear">vider</button>
+          <button class="btn ghost" id="tex-example" data-i18n="conv.btn.example">exemple</button>
+          <button class="btn ghost" id="tex-clear" data-i18n="conv.btn.clear">vider</button>
         </div>
         <textarea id="tex-input" class="tex" spellcheck="false"
           placeholder="\documentclass{article}&#10;\usepackage{gregoriotex}&#10;\grechangedim{interwordspacenotes}{0.5cm}&#10;\gregorioscore{mon-score.gabc}"></textarea>
       </div>
 
       <div class="panel">
-        <h2>2 · Fichiers .gabc</h2>
-        <div class="hint">notation — les fichiers cités par \gregorioscore sont recherchés ici</div>
+        <h2 data-i18n="conv.sec.gabc">2 · Fichiers .gabc</h2>
+        <div class="hint" data-i18n="conv.hint.gabc">notation — les fichiers cités par \gregorioscore sont recherchés ici</div>
         <div class="file-row">
           <input type="file" id="gabc-file" accept=".gabc,.txt" multiple>
-          <button class="btn ghost" id="gabc-clear">vider</button>
+          <button class="btn ghost" id="gabc-clear" data-i18n="conv.btn.clear">vider</button>
         </div>
         <div id="gabc-list"></div>
         <textarea id="gabc-input" class="gabc" spellcheck="false"
+          data-i18n-placeholder="conv.gabc.placeholder"
           placeholder="Notation de secours : si \gregorioscore{X.gabc} ne correspond à aucun fichier chargé, ce contenu est utilisé pour X.gabc"></textarea>
-        <div class="hint" style="margin-top:6px">Le contenu du champ sert de notation « X.gabc » quand aucun fichier du même nom n'est fourni.</div>
+        <div class="hint" style="margin-top:6px" data-i18n="conv.hint.gabcFallback">Le contenu du champ sert de notation « X.gabc » quand aucun fichier du même nom n'est fourni.</div>
       </div>
     </div>
 
     <div class="actions">
-      <button class="btn" id="convert-btn">Convertir</button>
+      <button class="btn" id="convert-btn" data-i18n="conv.convert">Convertir</button>
       <span id="score-picker" style="display:none; align-items:center; gap:8px; font-size:0.8rem; color:var(--muted)">
-        score :
+        <span data-i18n="conv.score.label">score :</span>
         <select id="score-select" style="background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:0.8rem"></select>
       </span>
       <span id="status" class="ok-msg"></span>
@@ -253,28 +256,28 @@
       <div class="stats" id="stats"></div>
 
       <details class="sec" open>
-        <summary>Aperçu SVG <span class="count" id="pv-count"></span></summary>
-        <div class="sec-body"><div class="pv" id="preview"><div class="pv-hint">rendu…</div></div></div>
+        <summary><span data-i18n="conv.sec.preview">Aperçu SVG</span> <span class="count" id="pv-count"></span></summary>
+        <div class="sec-body"><div class="pv" id="preview"><div class="pv-hint" data-i18n="conv.rendering">rendu…</div></div></div>
       </details>
 
       <details class="sec">
-        <summary>config.js généré <span class="count" id="cfg-count"></span></summary>
+        <summary><span data-i18n="conv.sec.config">config.js généré</span> <span class="count" id="cfg-count"></span></summary>
         <div class="sec-body">
           <div class="actions" style="margin-top:0">
-            <button class="btn ghost" id="dl-config">télécharger config.js</button>
-            <button class="btn ghost" id="dl-report">télécharger report.md</button>
+            <button class="btn ghost" id="dl-config" data-i18n="conv.dl.config">télécharger config.js</button>
+            <button class="btn ghost" id="dl-report" data-i18n="conv.dl.report">télécharger report.md</button>
           </div>
           <pre class="code" id="config-out"></pre>
         </div>
       </details>
 
       <details class="sec" id="gabc-sec">
-        <summary>Fichiers .gabc copiés</summary>
+        <summary data-i18n="conv.sec.gabcOut">Fichiers .gabc copiés</summary>
         <div class="sec-body" id="gabc-out"></div>
       </details>
 
       <details class="sec" id="warn-sec">
-        <summary>Avertissements &amp; non couvert <span class="count" id="warn-count"></span></summary>
+        <summary><span data-i18n="conv.sec.warnings">Avertissements &amp; non couvert</span> <span class="count" id="warn-count"></span></summary>
         <div class="sec-body" id="warn-out"></div>
       </details>
 
@@ -312,10 +315,10 @@
       gabcFiles.forEach(function (f, name) {
         var span = document.createElement("span");
         span.className = "fname";
-        span.textContent = name + " (" + f.content.length + " o)";
+        span.textContent = name + " (" + TexI18n.t("conv.bytes", { n: f.content.length }) + ")";
         var btn = document.createElement("button");
         btn.textContent = "×";
-        btn.title = "retirer";
+        btn.title = TexI18n.t("conv.remove");
         btn.onclick = function () { gabcFiles.delete(name); refreshGabcList(); };
         span.appendChild(btn);
         gabcList.appendChild(span);
@@ -409,7 +412,7 @@
         },
         readFile: function (p) {
           var c = byName(p);
-          if (c === undefined) throw new Error("fichier introuvable : " + p);
+          if (c === undefined) throw new Error(TexI18n.t("conv.fileNotFound") + p);
           return c;
         },
         writeFile: function (p, c) { written.set(norm(p), c); },
@@ -459,7 +462,7 @@
       errors.innerHTML = "";
       status.textContent = "";
       if (!tex.trim()) {
-        errors.innerHTML = '<div class="err">Collez d\'abord un fichier .tex (ou cliquez « exemple »).</div>';
+        errors.innerHTML = '<div class="err">' + TexI18n.t("conv.errNoTex").replace(/</g, "&lt;") + "</div>";
         return;
       }
 
@@ -495,14 +498,14 @@
 
       var scoreIndex = parseInt(document.getElementById("score-select").value || "0", 10);
       try {
-        lastResult = convertTexToExsurge("score.tex", tex, io, { scoreIndex, texDir: "", out: "tex2texsurge-out" });
+        lastResult = convertTexToExsurge("score.tex", tex, io, { scoreIndex, texDir: "", out: "tex2texsurge-out", lang: TexI18n.lang });
       } catch (e) {
         errors.innerHTML = '<div class="err">' + String(e && e.stack || e).replace(/</g, "&lt;") + "</div>";
         return;
       }
 
       renderResults(lastResult, tex, files, written);
-      status.textContent = "conversion OK";
+      status.textContent = TexI18n.t("conv.statusOk");
     };
 
     // ------------------------------------------------------------------
@@ -521,16 +524,16 @@
         s.innerHTML = label + " : <b>" + val + "</b>";
         stats.appendChild(s);
       }
-      stat("déclarations appliquées", res.stmts.length, "ok");
-      stat("avertissements", warn.length, warn.length ? "warn" : "ok");
-      stat("fichiers .gabc", res.gabcFiles.length);
-      stat("polices", Object.keys(res.fonts || {}).length);
-      stat("couleurs", Object.keys(res.colors || {}).length);
+      stat(TexI18n.t("conv.stat.decls"), res.stmts.length, "ok");
+      stat(TexI18n.t("conv.stat.warnings"), warn.length, warn.length ? "warn" : "ok");
+      stat(TexI18n.t("conv.stat.gabc"), res.gabcFiles.length);
+      stat(TexI18n.t("conv.stat.fonts"), Object.keys(res.fonts || {}).length);
+      stat(TexI18n.t("conv.stat.colors"), Object.keys(res.colors || {}).length);
 
       // config.js
       document.getElementById("config-out").textContent = res.configJs;
       document.getElementById("cfg-count").textContent =
-        res.configJs.split("\n").length + " lignes";
+        TexI18n.t("conv.lines", { n: res.configJs.split("\n").length });
       document.getElementById("dl-config").onclick = function () {
         download("config.js", res.configJs, "text/javascript");
       };
@@ -546,12 +549,13 @@
         row.style.cssText = "display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap";
         var nm = document.createElement("span");
         nm.className = "fname"; nm.style.cssText = "font-family:var(--font-mono);font-size:.75rem;color:var(--accent-2)";
-        nm.textContent = "tex2texsurge-out/" + g.name + " (" + (g.content || "").length + " o)";
+        nm.textContent = "tex2texsurge-out/" + g.name + " (" +
+          TexI18n.t("conv.bytes", { n: (g.content || "").length }) + ")";
         var dl = document.createElement("button");
-        dl.className = "btn ghost"; dl.textContent = "télécharger";
+        dl.className = "btn ghost"; dl.textContent = TexI18n.t("conv.download");
         dl.onclick = function () { download(g.name, g.content || "", "text/plain"); };
         var pv = document.createElement("button");
-        pv.className = "btn ghost"; pv.textContent = "aperçu";
+        pv.className = "btn ghost"; pv.textContent = TexI18n.t("conv.preview");
         pv.onclick = function () { showGabc(g.name, g.content || ""); };
         row.append(nm, dl, pv);
         gOut.appendChild(row);
@@ -598,7 +602,7 @@
     // ------------------------------------------------------------------
     async function renderPreview(res) {
       var pv = document.getElementById("preview");
-      pv.innerHTML = '<div class="pv-hint">rendu…</div>';
+      pv.innerHTML = '<div class="pv-hint">' + TexI18n.t("conv.rendering").replace(/</g, "&lt;") + "</div>";
       try {
         var mod = await import(URL.createObjectURL(
           new Blob([res.configJs], { type: "text/javascript" })));
@@ -614,8 +618,8 @@
         }
         if (gabcContent === null && gabcInput.value.trim()) gabcContent = gabcInput.value;
         if (gabcContent === null) {
-          pv.innerHTML = '<div class="pv-hint">aucune notation .gabc trouvée pour « ' +
-            String(gabcName) + " » — ajoutez le fichier correspondant.</div>";
+          pv.innerHTML = '<div class="pv-hint">' +
+            TexI18n.t("conv.noGabc", { name: String(gabcName) }).replace(/</g, "&lt;") + "</div>";
           return;
         }
 
@@ -654,13 +658,48 @@
 
         pv.innerHTML = "";
         pv.appendChild(score.createSvgNode(ctxt));
+        lastPvDecls = res.stmts.length;
         document.getElementById("pv-count").textContent =
-          (res.stmts.length + " déclarations appliquées");
+          TexI18n.t("conv.pvCount", { n: lastPvDecls });
       } catch (e) {
-        pv.innerHTML = '<div class="err">aperçu impossible : ' +
+        pv.innerHTML = '<div class="err">' + TexI18n.t("conv.previewFail") +
           String(e && e.message || e).replace(/</g, "&lt;") + "</div>";
       }
     }
+
+    // ------------------------------------------------------------------
+    // changement de langue : les parties fixes sont mises à jour par
+    // i18n.js (data-i18n*) ; ici on ne retraduit que les compteurs
+    // dynamiques. Les résultats déjà générés (config.js, report.md,
+    // avertissements) gardent la langue de leur conversion — il suffit
+    // de recliquer « Convertir » pour les régénérer.
+    // ------------------------------------------------------------------
+    var lastPvDecls = 0;
+    document.addEventListener("texsurge:langchange", function () {
+      var res = lastResult;
+      if (!res) return;
+      var stats = document.getElementById("stats");
+      if (stats && stats.children.length === 5) {
+        var labels = [
+          [TexI18n.t("conv.stat.decls"), res.stmts.length, "ok"],
+          [TexI18n.t("conv.stat.warnings"), (res.warnings || []).length,
+            (res.warnings || []).length ? "warn" : "ok"],
+          [TexI18n.t("conv.stat.gabc"), res.gabcFiles.length, ""],
+          [TexI18n.t("conv.stat.fonts"), Object.keys(res.fonts || {}).length, ""],
+          [TexI18n.t("conv.stat.colors"), Object.keys(res.colors || {}).length, ""]
+        ];
+        stats.innerHTML = "";
+        labels.forEach(function (l) {
+          var s = document.createElement("span");
+          s.className = "stat" + (l[2] ? " " + l[2] : "");
+          s.innerHTML = l[0] + " : <b>" + l[1] + "</b>";
+          stats.appendChild(s);
+        });
+      }
+      if (lastPvDecls)
+        document.getElementById("pv-count").textContent =
+          TexI18n.t("conv.pvCount", { n: lastPvDecls });
+    });
   </script>
 </body>
 </html>

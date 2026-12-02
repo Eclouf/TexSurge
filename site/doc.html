@@ -4,8 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TexSurge-ts — référence des commandes</title>
-  <meta name="description" content="Référence complète des commandes et réglages de TexSurge-ts : distances nommées GregorioTeX, visibilité, couleurs, glyphes et API d'origine">
+  <title data-i18n="doc.title">TexSurge-ts — référence des commandes</title>
+  <meta name="description" data-i18n-content="doc.desc" content="Référence complète des commandes et réglages de TexSurge-ts : distances nommées GregorioTeX, visibilité, couleurs, glyphes et API d'origine">
+  <script src="i18n.js"></script>
+  <script src="i18n-doc.js"></script>
   <style>
     :root {
       --bg: #0f1420; --panel: #171e2e; --panel-2: #1e2740;
@@ -109,11 +111,11 @@
   <span class="brand">TexSurge-ts</span>
   <span class="spacer"></span>
   <nav>
-    <a href="index.html">Accueil</a>
-    <a href="doc.html" class="active">Documentation</a>
-    <a href="test.html">Banc d'essai</a>
-    <a href="distances.html">Distances</a>
-    <a href="convert.html">Convertir</a>
+    <a href="index.html" data-i18n="nav.home">Accueil</a>
+    <a href="doc.html" class="active" data-i18n="nav.doc">Documentation</a>
+    <a href="test.html" data-i18n="nav.test">Banc d'essai</a>
+    <a href="distances.html" data-i18n="nav.distances">Distances</a>
+    <a href="convert.html" data-i18n="nav.convert">Convertir</a>
   </nav>
 </header>
 
@@ -121,31 +123,31 @@
 
   <!-- ==================== VOLET LATÉRAL ==================== -->
   <aside id="toc">
-    <div class="toc-title">Référence</div>
-    <a href="#unites">Unités &amp; calculs</a>
-    <a href="#s1">1. Distances nommées</a>
-    <a class="sub" href="#s1-commandes">Commandes du registre</a>
-    <a class="sub" href="#s1-compteurs">Compteurs</a>
-    <a class="sub" href="#s1-flags">Flags fixed/scalable/inherited</a>
-    <a class="sub" href="#s1-inventaire">Inventaire des 164 distances</a>
-    <a href="#s2">2. Dimensions &amp; compteurs</a>
-    <a href="#s3">3. Visibilité</a>
-    <a href="#s4">4. Couleurs &amp; styles</a>
-    <a href="#s5">5. Par ligne</a>
-    <a href="#s6">6. Glyphes</a>
-    <a href="#s7">7. API exsurge d'origine</a>
-    <a class="sub" href="#s7-contexte">Contexte &amp; fonte</a>
-    <a class="sub" href="#s7-espacement">Espacement &amp; mise en page</a>
-    <a class="sub" href="#s7-couleurs">Couleurs &amp; styles</a>
-    <a class="sub" href="#s7-portee">Portée, lignes &amp; NABC</a>
-    <a class="sub" href="#s7-score">Score &amp; rendu</a>
-    <a href="#s8">8. Sans équivalent TeX</a>
+    <div class="toc-title" data-i18n="doc.toc.title">Référence</div>
+    <a href="#unites" data-i18n="doc.toc.units">Unités &amp; calculs</a>
+    <a href="#s1" data-i18n="doc.toc.s1">1. Distances nommées</a>
+    <a class="sub" href="#s1-commandes" data-i18n="doc.toc.s1cmd">Commandes du registre</a>
+    <a class="sub" href="#s1-compteurs" data-i18n="doc.toc.s1count">Compteurs</a>
+    <a class="sub" href="#s1-flags" data-i18n="doc.toc.s1flags">Flags fixed/scalable/inherited</a>
+    <a class="sub" href="#s1-inventaire" data-i18n="doc.toc.s1inv">Inventaire des 164 distances</a>
+    <a href="#s2" data-i18n="doc.toc.s2">2. Dimensions &amp; compteurs</a>
+    <a href="#s3" data-i18n="doc.toc.s3">3. Visibilité</a>
+    <a href="#s4" data-i18n="doc.toc.s4">4. Couleurs &amp; styles</a>
+    <a href="#s5" data-i18n="doc.toc.s5">5. Par ligne</a>
+    <a href="#s6" data-i18n="doc.toc.s6">6. Glyphes</a>
+    <a href="#s7" data-i18n="doc.toc.s7">7. API exsurge d'origine</a>
+    <a class="sub" href="#s7-contexte" data-i18n="doc.toc.s7ctx">Contexte &amp; fonte</a>
+    <a class="sub" href="#s7-espacement" data-i18n="doc.toc.s7esp">Espacement &amp; mise en page</a>
+    <a class="sub" href="#s7-couleurs" data-i18n="doc.toc.s7col">Couleurs &amp; styles</a>
+    <a class="sub" href="#s7-portee" data-i18n="doc.toc.s7portee">Portée, lignes &amp; NABC</a>
+    <a class="sub" href="#s7-score" data-i18n="doc.toc.s7score">Score &amp; rendu</a>
+    <a href="#s8" data-i18n="doc.toc.s8">8. Sans équivalent TeX</a>
   </aside>
 
   <!-- ==================== CONTENU ==================== -->
   <main>
-    <h1>Commandes et réglages de TexSurge-ts</h1>
-    <p>
+    <h1 data-i18n-html="doc.main.h1">Commandes et réglages de TexSurge-ts</h1>
+    <p data-i18n-html="doc.main.p1">
       Référence complète des commandes exposées par TexSurge (exsurge-ts),
       regroupées par section — miroir de <code>docs/commandes.md</code>.
       Chaque commande indique sa <strong>filiation</strong> :
@@ -153,7 +155,7 @@
       primitive TeX de Gregorio (via <code>ctxt.gregorio</code>) ;
       <span class="fil ex">exsurge</span> = API JavaScript d'origine.
     </p>
-    <p>
+    <p data-i18n-html="doc.main.p2">
       Les distances nommées forment un registre (<code>ctxt.distances</code>)
       qui reprend <code>gsp-default.tex</code> de GregorioTeX (v6.2.0). Une
       distance <strong>liée</strong> agit sur un champ de
@@ -162,28 +164,29 @@
     </p>
 
     <!-- ============ UNITÉS ============ -->
-    <h2 id="unites">Unités et calculs</h2>
+    <h2 id="unites" data-i18n-html="doc.units.h2">Unités et calculs</h2>
 
-    <h3>L'intervalle de portée (<code>staffInterval</code>)</h3>
-    <p>
+    <h3 data-i18n-html="doc.units.staffint.h3">L'intervalle de portée (<code>staffInterval</code>)</h3>
+    <p data-i18n-html="doc.units.staffint.p">
       Les distances sont stockées en <strong>intervalles de portée</strong>
       (staff intervals, « si ») — la moitié de la distance entre deux lignes de
       portée. Une distance « scalable » suit automatiquement la taille de la
       portée.
     </p>
-    <pre>staffInterval    = glyphPunctumWidth × glyphScaling   <span class="c">// 100 × 1/16 = 6,25 par défaut</span>
+    <pre data-i18n-html="doc.units.staffint.pre">staffInterval    = glyphPunctumWidth × glyphScaling   <span class="c">// 100 × 1/16 = 6,25 par défaut</span>
 intraNeumeSpacing = staffInterval / 2                  <span class="c">// 3,125</span></pre>
 
-    <h3>Taille de portée — <code>\grechangestaffsize{n}</code></h3>
-    <p>
+    <h3 data-i18n-html="doc.units.staffsize.h3">Taille de portée — <code>\grechangestaffsize{n}</code></h3>
+    <p data-i18n-html="doc.units.staffsize.p">
       GregorioTeX compte la taille en <strong>17 pour la taille par défaut</strong>.
       <code>gregorio.staffSize = n</code> applique un facteur <code>n/17</code>
       sur l'échelle des glyphes.
     </p>
-    <pre><span class="c">// équivalent :</span>
+    <pre data-i18n-html="doc.units.staffsize.pre"><span class="c">// équivalent :</span>
 ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1,176</span></pre>
 
-    <h3>Formats de valeur acceptés</h3>
+    <h3 data-i18n-html="doc.units.formats.h3">Formats de valeur acceptés</h3>
+    <div data-i18n-html="doc.units.formats.table">
     <table>
       <tr><th>Entrée</th><th>Interprétation</th><th>Exemple</th></tr>
       <tr><td>nombre</td><td>intervalles de portée (si)</td><td><code>changeDim("interglyphspace", 0.5)</code></td></tr>
@@ -192,20 +195,22 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td>chaîne nombre</td><td>nombre d'intervalles de portée</td><td><code>"2"</code></td></tr>
       <tr><td>drapeau</td><td><code>"fixed"</code> | <code>"scalable"</code> | <code>"inherited"</code></td><td>comportement d'échelle</td></tr>
     </table>
-    <div class="note">
+    </div>
+    <div class="note" data-i18n-html="doc.units.formats.note">
       Pour les <strong>champs liés</strong>, un nombre nu est exprimé dans
       l'unité du champ (<code>staffIntervals</code> ou
       <code>intraNeumeSpacing</code>) — ex.
       <code>ctxt.interSyllabicMultiplier = 4</code> = 4 × intraNeumeSpacing.
     </div>
 
-    <h3>Conversion TeX → intervalles de portée</h3>
-    <p>
+    <h3 data-i18n-html="doc.units.texconv.h3">Conversion TeX → intervalles de portée</h3>
+    <p data-i18n-html="doc.units.texconv.p">
       <code>texLengthToStaffIntervals()</code> convertit à la taille de portée
       Gregorio par défaut (<code>\gre@factor 17</code>) ; le glue
       <code>plus</code>/<code>minus</code> est ignoré (pas de justification
       horizontale en exsurge).
     </p>
+    <div data-i18n-html="doc.units.texconv.table">
     <table>
       <tr><th>Unité TeX</th><th>Points TeX (sp)</th><th>si</th></tr>
       <tr><td>1 cm</td><td>1 864 567</td><td>6,9625</td></tr>
@@ -213,9 +218,10 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td>1 ex (cmr10)</td><td>282 215</td><td>1,0539</td></tr>
       <tr><td>1 intervalle TeX</td><td>267 750</td><td>1</td></tr>
     </table>
+    </div>
 
-    <h3>Scalable vs fixe</h3>
-    <ul>
+    <h3 data-i18n-html="doc.units.scalable.h3">Scalable vs fixe</h3>
+    <ul data-i18n-html="doc.units.scalable.ul">
       <li><strong>scalable</strong> (défaut) : valeur en si → suit la taille de portée.</li>
       <li><strong>fixed</strong> : taille absolue en px mémorisée → ne suit pas le redimensionnement.</li>
       <li><strong>inherited</strong> : alias vers une autre distance (sa valeur courante).</li>
@@ -223,8 +229,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </ul>
 
     <!-- ============ 1. DISTANCES ============ -->
-    <h2 id="s1"><span class="num">1.</span>Distances nommées (registre)</h2>
+    <h2 id="s1" data-i18n-html="doc.s1.h2"><span class="num">1.</span>Distances nommées (registre)</h2>
 
+    <div data-i18n-html="doc.s1.cmds">
     <h3 id="s1-commandes">1.1 Commandes du registre</h3>
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
@@ -269,7 +276,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td>Applique une configuration enregistrée. <code>"gsp-default"</code> charge les défauts TeX — <strong>change le rendu</strong> là où les défauts JS différaient. Retourne <code>false</code> si inconnu.</td>
       </tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.counts">
     <h3 id="s1-compteurs">1.2 Compteurs</h3>
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
@@ -284,16 +293,19 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td>Valeur d'un compteur, ou <code>undefined</code>.</td>
       </tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.flags">
     <h3 id="s1-flags">1.3 Flags des distances</h3>
     <ul>
       <li><strong><code>scalable</code></strong> (défaut) : en si, suit <code>staffSize</code>/<code>setStaffHeight</code> — comme les <code>\gre@dimen</code> scalables TeX.</li>
       <li><strong><code>fixed</code></strong> : taille absolue en px (comme les distances fixes TeX, non multipliées par <code>\gre@factor</code>) ; <code>distance()</code> la redivise par l'intervalle courant pour comparaison.</li>
       <li><strong><code>inherited</code></strong> : alias vers une autre distance — <code>createDim("b", "a", "inherited")</code> : <code>b</code> prend la valeur de <code>a</code>.</li>
     </ul>
+    </div>
 
-    <h3 id="s1-inventaire">1.4 Inventaire des distances modifiables</h3>
-    <p>
+    <h3 id="s1-inventaire" data-i18n-html="doc.s1.inv.h3">1.4 Inventaire des distances modifiables</h3>
+    <p data-i18n-html="doc.s1.inv.p">
       Les <strong>164 distances</strong> du registre (= les 164 de
       <code>gsp-default.tex</code> v6.2.0), avec la valeur TeX par défaut
       et la liaison éventuelle.
@@ -301,6 +313,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       auditée : TeX a un comportement mais JS n'a pas de site équivalent.
     </p>
 
+    <div data-i18n-html="doc.s1.inv.spaces">
     <h4>Espaces entre notes et syllabes</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
@@ -314,7 +327,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>interwordspacenotes@euouae</code></td><td>0,19 cm + 0,1 cm − 0,05 cm</td><td>—</td><td class="tag">sans équivalent — <code>minNotesDistance</code> en zone euouae (JS : <code>&lt;eu&gt;</code> interdit les coupures, pas l'espacement)</td></tr>
       <tr><td><code>interwordspacetext@euouae</code></td><td>0,8ex + 0,1 cm − 0,05 cm</td><td>—</td><td class="tag">sans équivalent — <code>minTextDistance</code> en zone euouae</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.neumes">
     <h4>Espaces de neumes (codes gabc — P4c)</h4>
     <p>
       Consommées par <code>NeumeSpace</code> (<code>Exsurge.Gabc.ts</code>) :
@@ -333,7 +348,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>bitristrospace</code></td><td>0,06927 cm</td><td class="tag">sans équivalent — idem (bistropha/tristropha)</td></tr>
       <tr><td><code>maximumspacewithoutdash</code></td><td>0 cm</td><td class="tag">sans équivalent — tiret lyrique automatique TeX vs connecteurs JS explicites</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.clefs">
     <h4>Clefs et custodes</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
@@ -348,7 +365,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>additionallineswidth</code></td><td>0,14584 cm</td><td>1,0157 si</td><td>→ <code>ledgerLineOverhang</code></td></tr>
       <tr><td><code>additionalcustoslineswidth</code></td><td>0,09114 cm</td><td>0,6347 si</td><td>→ <code>custosLedgerLineOverhang</code></td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.bars">
     <h4>Barres et séparations</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>JS par défaut</th><th>Liaison / consommation</th></tr>
@@ -363,7 +382,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>maxbaroffsettext*@nobar/@eol</code> (4)</td><td>12 / 0 cm</td><td>—</td><td class="tag">sans équivalent — variantes sans barre / fin de ligne des limites ci-dessus</td></tr>
       <tr><td><code>interwordspacetext@bars*</code> (4)</td><td>0,18–0,19 cm</td><td>—</td><td class="tag">sans équivalent — <code>minTextDistance</code>/<code>syllablefinalskip</code> de l'algorithme <code>\gresetbarspacing</code> nouveau</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.signs">
     <h4>Signes et markings</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
@@ -383,7 +404,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>curlybraceaccentusshift</code></td><td>−0,05 cm</td><td>consommée — hausse de l'accent de l'accolade courbe (<code>CurlyBraceVisualizer</code>)</td></tr>
       <tr><td><code>clivisalignmentmin</code></td><td>0,3 cm</td><td class="tag">sans équivalent — seuil de choix de glyphe clivis (<code>\gre@handleclivisspecialalignment</code>), pas de mécanisme JS</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.episemes">
     <h4>Épisèmes et moras (shifts TeX)</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
@@ -398,7 +421,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>lineporrectuspunctummorashift</code>, <code>spaceporrectuspunctummorashift</code></td><td>0,046 / 0 cm</td><td class="tag">sans équivalent — idem pour <code>porrectuspunctummora</code> (cas 8)</td></tr>
       <tr><td><code>spaceamonepespunctummorashift</code></td><td>0,00183 cm</td><td class="tag">sans équivalent — idem pour la mora d'un ames pes en espace (cas 14)</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.glyphs">
     <h4>Glyphes composites (kerns TeX)</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
@@ -406,7 +431,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>bracketupshift</code></td><td>0,03 cm</td><td>consommée — <code>NoteBracket</code> : +delta quand la note basse est sur une ligne ou sous la portée (cas 17 « relevé » de <code>glyphraisevalue</code>)</td></tr>
       <tr><td><code>bracketdownshift</code></td><td>0,04 cm</td><td>consommée — <code>NoteBracket</code> : −delta quand elle est dans un espace (cas 17 « abaissé »)</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.lines">
     <h4>Lignes, textes et annotations</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>Liaison / consommation</th></tr>
@@ -428,7 +455,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>minimalspaceatlinebeginning</code></td><td>0,05 cm</td><td class="tag">sans équivalent — sert <code>\gre@calculate@bolshift</code>, absent en JS</td></tr>
       <tr><td><code>initialraise</code></td><td>0 cm</td><td class="tag">sans équivalent — positionnement TeX de l'initiale</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s1.inv.nabc">
     <h4>NABC et paramètres de paragraphe</h4>
     <table>
       <tr><th>Distance</th><th>Défaut TeX</th><th>Consommation</th></tr>
@@ -443,7 +472,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>lineskiplimit</code></td><td>0pt</td><td class="tag">sans équivalent — seuil TeX pour basculer sur <code>lineskip</code></td></tr>
       <tr><td><code>emergencystretch</code></td><td>0pt</td><td class="tag">sans équivalent — paramètre de paragraphe TeX sauvegardé/restauré pendant la gravure ; la passe d'urgence du retour à la ligne JS est déjà illimitée</td></tr>
     </table>
-    <p class="muted" style="font-size:.85rem">
+    </div>
+    <p class="muted" style="font-size:.85rem" data-i18n-html="doc.s1.inv.thresholds">
       Les seuils <code>additionaltopspacenabcthreshold</code> /
       <code>additionalbottomspacenabcthreshold</code> sont des
       <strong>compteurs</strong> TeX (intervalles de portée entiers), pas des
@@ -452,7 +482,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <code>belowThreshold</code> (1), sans équivalent <code>changeDim</code>.
     </p>
 
-    <div class="note warn-note">
+    <div class="note warn-note" data-i18n-html="doc.s1.inv.note">
       <strong>Registre complet</strong> : <code>gsp-default.tex</code> v6.2.0
       déclare <strong>164 distances</strong> et <code>GREGORIO_SPACES</code>
       les connaît toutes — <code>changeDim()</code>/<code>createDim()</code>
@@ -469,7 +499,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </div>
 
     <!-- ============ 2. DIMENSIONS ============ -->
-    <h2 id="s2"><span class="num">2.</span>Dimensions et compteurs</h2>
+    <h2 id="s2" data-i18n-html="doc.s2.h2"><span class="num">2.</span>Dimensions et compteurs</h2>
+    <div data-i18n-html="doc.s2.table">
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
       <tr>
@@ -488,9 +519,11 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td>Facteur sur <code>staffLineWeight</code> (défaut 1). <strong>Persistant</strong> à travers <code>setGlyphScaling</code>/<code>setStaffHeight</code> ; <code>neumeLineWeight</code>, <code>dividerLineWeight</code>, <code>episemaLineWeight</code> en dérivent.</td>
       </tr>
     </table>
+    </div>
 
     <!-- ============ 3. VISIBILITÉ ============ -->
-    <h2 id="s3"><span class="num">3.</span>Visibilité</h2>
+    <h2 id="s3" data-i18n-html="doc.s3.h2"><span class="num">3.</span>Visibilité</h2>
+    <div data-i18n-html="doc.s3.table">
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
       <tr>
@@ -514,7 +547,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td>Famille de distances <code>bar@*</code> lue autour des barres : <code>"new"</code> (défaut) → <code>bar@&lt;type&gt;@standalone@text|notext</code>, <code>"old"</code> → <code>bar@&lt;type&gt;</code>. L'effet passe par <code>changeDim</code> sur ces distances.</td>
       </tr>
     </table>
-    <p>
+    </div>
+    <p data-i18n-html="doc.s3.p">
       Couvert par <code>printSigns</code> : markings des notes,
       <code>DividerLineVisualizer</code> (toutes les barres), parenthèses et
       épisème de barre. <strong>Non couvert</strong> (toujours dessinés) :
@@ -522,8 +556,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </p>
 
     <!-- ============ 4. COULEURS ============ -->
-    <h2 id="s4"><span class="num">4.</span>Couleurs &amp; styles</h2>
-    <p>
+    <h2 id="s4" data-i18n-html="doc.s4.h2"><span class="num">4.</span>Couleurs &amp; styles</h2>
+    <p data-i18n-html="doc.s4.p">
       <code>resolveColor</code> (<code>src/colors.ts</code>) traduit les noms
       xcolor TeX en CSS (<code>red</code>→<code>#ff0000</code>,
       <code>darkgray</code>→<code>#a9a9a9</code>, ~25 noms épinglés) ;
@@ -535,6 +569,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <code>rubricColor</code>, <code>backgroundColor</code>) acceptent donc les
       noms TeX à l'affectation directe.
     </p>
+    <div data-i18n-html="doc.s4.table">
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
       <tr><td><code>ctxt.gregorio.lineColor</code></td><td><code>\gresetlinecolor{couleur}</code></td><td>Couleur des lignes de portée → <code>staffLineColor</code>.</td></tr>
@@ -553,9 +588,11 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       </tr>
       <tr><td><code>ctxt.gregorio.resetStyle(élément)</code></td><td>—</td><td>Retire le style d'une famille.</td></tr>
     </table>
+    </div>
 
     <!-- ============ 5. PAR LIGNE ============ -->
-    <h2 id="s5"><span class="num">5.</span>Par ligne</h2>
+    <h2 id="s5" data-i18n-html="doc.s5.h2"><span class="num">5.</span>Par ligne</h2>
+    <div data-i18n-html="doc.s5.table">
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
       <tr>
@@ -569,7 +606,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
         <td>Annule les dims en attente.</td>
       </tr>
     </table>
-    <p>
+    </div>
+    <p data-i18n-html="doc.s5.p">
       Correspondances : <code>spaceabovelines</code>→marge haute
       (<code>minSpaceAboveStaff</code>), <code>spacelinestext</code>→espace
       portée↔texte (<code>minSpaceBelowStaff</code>),
@@ -581,7 +619,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </p>
 
     <!-- ============ 6. GLYPHES ============ -->
-    <h2 id="s6"><span class="num">6.</span>Glyphes <span class="tag">(partiel)</span></h2>
+    <h2 id="s6" data-i18n-html="doc.s6.h2"><span class="num">6.</span>Glyphes <span class="tag">(partiel)</span></h2>
+    <div data-i18n-html="doc.s6.table">
     <table>
       <tr><th>Commande JS</th><th>Équivalent TeX</th><th>Description</th></tr>
       <tr>
@@ -592,23 +631,24 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.gregorio.resetGlyph(glyphe)</code></td><td>—</td><td>Oublie une substitution.</td></tr>
       <tr><td><code>ctxt.gregorio.glyphSubstitutions</code> (get)</td><td>—</td><td>Table de substitution courante <code>{ GlyphCode: GlyphCode }</code>.</td></tr>
     </table>
+    </div>
 
-    <h3>Symboles greextra dans le texte <code>&lt;v&gt;</code></h3>
-    <p>
+    <h3 data-i18n-html="doc.s6.syms.h3">Symboles greextra dans le texte <code>&lt;v&gt;</code></h3>
+    <p data-i18n-html="doc.s6.syms.p">
       La fonte <code>greextra</code> de GregorioTeX est embarquée
       (<code>src/greextraFont.ts</code>, data URI base64, SIL OFL) et chargée
       via <code>document.fonts</code>/<code>FontFace</code>. Les commandes de
       <code>gregoriotex-symbols.tex</code> sont reconnues dans le texte verbatim
       TeX <code>&lt;v&gt;…&lt;/v&gt;</code>, <strong>insensibles à la casse</strong> :
     </p>
-    <ul>
+    <ul data-i18n-html="doc.s6.syms.ul">
       <li><code>\greextra{Nom}</code> — glyphe greextra par nom ;</li>
       <li><code>\grecross</code>, <code>\grealtcross</code>, <code>\gredagger</code>, <code>\greheightstar</code>, <code>\gresixstar</code>/<code>\GreStar</code>, <code>\gothrbar</code>, <code>\gothvbar</code> ;</li>
       <li>les 30 symboles de barres <code>\gre{A,R,V}Bar…</code> (Slant, SC, Small, Caption, Alt) ;</li>
       <li>les filets <code>\greLineOne</code>…<code>\greLineFive</code> et les ornements <code>\greOrnamentOne</code>/<code>\greOrnamentTwo</code> ;</li>
       <li>les dispatchers <code>\greseparator{n}{taille}</code> et <code>\greornamentation{n}{taille}</code> — le <code>{taille}</code> est ignoré (taille du texte courant).</li>
     </ul>
-    <p>
+    <p data-i18n-html="doc.s6.syms.limits">
       <strong>Limites</strong> : TeX nomme une <em>fonte</em> + un
       <em>codepoint</em> ; les glyphes exsurge sont des chemins SVG — le
       remplacement est un autre <code>GlyphCode</code> (les formes
@@ -621,13 +661,14 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </p>
 
     <!-- ============ 7. API EXSURGE ============ -->
-    <h2 id="s7"><span class="num">7.</span>API exsurge d'origine</h2>
-    <p>
+    <h2 id="s7" data-i18n-html="doc.s7.h2"><span class="num">7.</span>API exsurge d'origine</h2>
+    <p data-i18n-html="doc.s7.p">
       Commandes et champs qui existaient avant l'alignement GregorioTeX —
       pas de commande TeX directe, ou seulement une correspondance
       approximative.
     </p>
 
+    <div data-i18n-html="doc.s7.ctx">
     <h3 id="s7-contexte">Contexte et fonte</h3>
     <table>
       <tr><th>Champ / méthode</th><th>Description</th></tr>
@@ -637,7 +678,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.textStyles</code> / styles par <code>TextType</code></td><td>Taille, fonte, couleur de chaque type de texte. <code>setFont</code> les réinitialise sauf <code>textStyles.dropCap.size</code>.</td></tr>
       <tr><td><code>ctxt.fontStyleDictionary</code></td><td>Styles spéciaux (ex. <code>specialCharProperties</code>).</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s7.esp">
     <h3 id="s7-espacement">Espacement et mise en page (champs non liés)</h3>
     <table>
       <tr><th>Champ</th><th>Défaut</th><th>Description</th></tr>
@@ -656,7 +699,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.finalHyphenDemerits</code></td><td>0</td><td>Démérites pour couper dans un mot en dernière ligne (<code>5000</code> = Gregorio)</td></tr>
       <tr><td><code>ctxt.lineBreaking</code></td><td><code>"greedy"</code></td><td><code>"optimal"</code> = coupure par démerites (comme TeX/<code>LineBreaker</code>)</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s7.col">
     <h3 id="s7-couleurs">Couleurs et styles (champs historiques)</h3>
     <table>
       <tr><th>Champ</th><th>Défaut</th><th>Description</th></tr>
@@ -668,7 +713,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.rubricColor</code></td><td><code>"#d00"</code></td><td>Rubriques (<code>#d00</code> conservé vs <code>#e5352c</code> TeX en attente)</td></tr>
       <tr><td><code>ctxt.backgroundColor</code></td><td><code>""</code></td><td>Fond SVG — voir §4</td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s7.portee">
     <h3 id="s7-portee">Portée, lignes et NABC</h3>
     <table>
       <tr><th>Champ / méthode</th><th>Description</th></tr>
@@ -681,7 +728,9 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.custosLedgerLineOverhang</code></td><td><strong>Lié</strong> à <code>additionalcustoslineswidth</code></td></tr>
       <tr><td><code>ctxt.ledgerLineOverhang</code></td><td><strong>Lié</strong> à <code>additionallineswidth</code></td></tr>
     </table>
+    </div>
 
+    <div data-i18n-html="doc.s7.score">
     <h3 id="s7-score">Score et rendu</h3>
     <table>
       <tr><th>Méthode</th><th>Description</th></tr>
@@ -694,10 +743,11 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>Gabc.applyHeader(score, ctxt, new GabcHeader(src), opts)</code></td><td>Applique l'en-tête gabc : <code>annotation</code>, <code>mode</code>, <code>staff-lines</code>, <code>language</code>, <code>legacy</code> (<code>initial-style</code>, <code>centering-scheme</code>)</td></tr>
       <tr><td><code>score.titles.setTitle/setSupertitle/setSubtitle/setTextLeft/setTextRight</code></td><td>Titres et textes de la page</td></tr>
     </table>
+    </div>
 
     <!-- ============ 8. SANS ÉQUIVALENT ============ -->
-    <h2 id="s8"><span class="num">8.</span>Commandes GregorioTeX connues mais <strong>sans équivalent</strong></h2>
-    <ul>
+    <h2 id="s8" data-i18n-html="doc.s8.h2"><span class="num">8.</span>Commandes GregorioTeX connues mais <strong>sans équivalent</strong></h2>
+    <ul data-i18n-html="doc.s8.ul">
       <li><code>gregoriofont</code> — fontes de glyphes de neumes commutables (les glyphes exsurge sont des chemins SVG). <code>defsymbol</code> est partiellement couvert : les commandes greextra de <code>gregoriotex-symbols.tex</code> sont supportées dans <code>&lt;v&gt;</code> (§6), mais pas les définitions <code>\gredefsymbol</code> personnalisées.</li>
       <li><code>\greprintsigns</code> complet — clefs, custodes, slurs, NABC et textes restent toujours dessinés.</li>
       <li>Variantes no-break des codes espace (<code>/0!</code>, <code>//!</code>…) — le parseur gabc n'expose pas les préfixes <code>!</code> de <code>gregorio_space</code>.</li>
@@ -706,8 +756,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <li><code>\definecolor</code> / <code>\color{nom}</code> — couleurs custom non résolues.</li>
     </ul>
 
-    <h2 id="s9"><span class="num">9.</span>Convertisseur GregorioTeX → exsurge</h2>
-    <p>
+    <h2 id="s9" data-i18n-html="doc.s9.h2"><span class="num">9.</span>Convertisseur GregorioTeX → exsurge</h2>
+    <p data-i18n-html="doc.s9.p">
       L'outil <code>tools/tex2texsurge</code> traduit le préambule d'une
       partition GregorioTeX (<code>.tex</code>) en module de configuration
       exsurge (<code>config.js</code>) : distances (<code>\grechangedim</code>,
@@ -716,7 +766,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       (<code>\definecolor</code>, <code>\color</code>) et textes
       (<code>\gresetspecial</code>, <code>\greannotation</code>).
     </p>
-    <ul>
+    <ul data-i18n-html="doc.s9.ul">
       <li><strong>En ligne</strong> : la page <a href="convert.html">Convertir</a>
         exécute le même moteur dans le navigateur — collez le <code>.tex</code>
         et les <code>.gabc</code>, obtenez <code>config.js</code>,
@@ -733,7 +783,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     </ul>
 
     <hr>
-    <p class="tag">
+    <p class="tag" data-i18n-html="doc.s9.sources">
       Sources : <code>docs/commandes.md</code>, <code>src/Exsurge.Distances.ts</code>,
       <code>src/Exsurge.Drawing.ts</code>, <code>src/texLengths.ts</code>,
       <code>avancement.md</code>.

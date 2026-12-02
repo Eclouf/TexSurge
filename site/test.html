@@ -4,8 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TexSurge-ts — test des commandes gregorio</title>
-  <meta name="description" content="Test en direct des commandes ctxt.gregorio d'exsurge (alignement GregorioTeX)">
+  <title data-i18n="test.meta.title">TexSurge-ts — test des commandes gregorio</title>
+  <meta name="description" data-i18n-content="test.meta.desc" content="Test en direct des commandes ctxt.gregorio d'exsurge (alignement GregorioTeX)">
+  <script src="i18n.js"></script>
+  <script src="i18n-test.js"></script>
   <link href='https://fonts.googleapis.com/css?family=Crimson+Text:400,700,700italic,400italic' rel='stylesheet' type='text/css'>
   <style>
     :root {
@@ -228,13 +230,13 @@
 
 <header>
   <img src="logo.svg" alt="logo TexSurge">
-  <h1>TexSurge-ts <span class="sub">— banc d'essai : toutes les commandes <span class="badge-tex" style="margin-left:4px">TeX</span> = GregorioTeX, sans pastille = API exsurge</span></h1>
+  <h1>TexSurge-ts <span class="sub" data-i18n-html="test.header.sub">— banc d'essai : toutes les commandes <span class="badge-tex" style="margin-left:4px">TeX</span> = GregorioTeX, sans pastille = API exsurge</span></h1>
   <span class="spacer"></span>
   <nav>
-    <a href="index.html">Accueil</a>
-    <a href="doc.html">Doc</a>
-    <a href="distances.html">Distances</a>
-    <a href="convert.html">Convertir</a>
+    <a href="index.html" data-i18n="nav.home">Accueil</a>
+    <a href="doc.html" data-i18n="test.nav.doc">Doc</a>
+    <a href="distances.html" data-i18n="nav.distances">Distances</a>
+    <a href="convert.html" data-i18n="nav.convert">Convertir</a>
   </nav>
   <span class="pill">GregorioTeX alignment</span>
   <span class="pill" id="build-pill">UMD local</span>
@@ -246,7 +248,7 @@
   <aside id="panel">
 
     <details class="sec" open>
-      <summary>Source GABC <span class="tex">gabc → SVG</span></summary>
+      <summary><span data-i18n="test.sec.gabc">Source GABC</span> <span class="tex">gabc → SVG</span></summary>
       <div class="sec-body">
         <div class="row">
           <div class="row-body">
@@ -257,22 +259,22 @@
     </details>
 
     <div class="toolbar">
-      <button class="ghost" onclick="toggleAll(true)">tout déplier</button>
-      <button class="ghost" onclick="toggleAll(false)">tout replier</button>
+      <button class="ghost" onclick="toggleAll(true)" data-i18n="test.btn.expand">tout déplier</button>
+      <button class="ghost" onclick="toggleAll(false)" data-i18n="test.btn.collapse">tout replier</button>
     </div>
     <div id="sections"></div>
 
     <div id="console">
       <div class="console-head">
-        Journal des commandes
+        <span data-i18n="test.console.title">Journal des commandes</span>
         <span class="spacer"></span>
-        <button class="ghost" style="padding:2px 8px;font-size:.68rem" onclick="clearLog()">effacer</button>
+        <button class="ghost" style="padding:2px 8px;font-size:.68rem" onclick="clearLog()" data-i18n="test.btn.clear">effacer</button>
       </div>
       <div id="log"></div>
     </div>
 
     <div style="margin-top:10px; text-align:right">
-      <button class="warn" onclick="location.reload()">Réinitialiser tous les paramètres</button>
+      <button class="warn" onclick="location.reload()" data-i18n="test.btn.reset">Réinitialiser tous les paramètres</button>
     </div>
   </aside>
 
@@ -287,7 +289,7 @@
     </div>
     <div id="stage">
       <div id="chant-container"></div>
-      <div id="empty">Aucun rendu pour le moment.</div>
+      <div id="empty" data-i18n="test.empty">Aucun rendu pour le moment.</div>
     </div>
   </main>
 </div>
@@ -353,7 +355,7 @@
         }
         applyGabcHeader();
       } catch (e) {
-        logGregorio('ERR parse gabc — ' + e.message, 'err');
+        logGregorio(TexI18n.t('test.log.errParse', { msg: e.message }), 'err');
         return;
       }
       layoutChant();
@@ -386,10 +388,10 @@
       var g = ctxt.gregorio;
       el('state').innerHTML =
         'staffSize <b>' + g.staffSize.toFixed(2) + '</b>' +
-        '<span class="sep">|</span>épaisseur <b>' + g.staffLineThickness + '</b>' +
-        '<span class="sep">|</span>lignes <b>' + g.staffLineVisibility + '</b>' +
-        '<span class="sep">|</span>notes <b>' + g.printNotes + '</b>' +
-        '<span class="sep">|</span>signes <b>' + g.printSigns + '</b>';
+        '<span class="sep">|</span>' + TexI18n.t('test.state.thickness') + ' <b>' + g.staffLineThickness + '</b>' +
+        '<span class="sep">|</span>' + TexI18n.t('test.state.lines') + ' <b>' + g.staffLineVisibility + '</b>' +
+        '<span class="sep">|</span>' + TexI18n.t('test.state.notes') + ' <b>' + g.printNotes + '</b>' +
+        '<span class="sep">|</span>' + TexI18n.t('test.state.signs') + ' <b>' + g.printSigns + '</b>';
       el('state-extra').textContent =
         'lineColor=' + g.lineColor + '  color=' + g.color +
         '  textColor=' + g.textColor + '  bg=' + (g.backgroundColor || 'transparent') +
@@ -466,7 +468,7 @@
       else if (f.kind === 'number') v = inp.value === '' ? undefined : Number(inp.value);
       else if (f.kind === 'json') {
         try { v = JSON.parse(inp.value); }
-        catch (e) { logGregorio('✗ JSON invalide — ' + e.message, 'err'); return; }
+        catch (e) { logGregorio(TexI18n.t('test.log.errJson', { msg: e.message }), 'err'); return; }
       }
       else if (f.kind === 'select' && f.num) v = Number(inp.value);
       else v = inp.value;
@@ -604,14 +606,13 @@
       var b = el('p-dbadge'), n = str('p-dn');
       if (!b) return;
       if (CONSUMED_DIMS[n]) {
-        b.textContent = 'active';
+        b.textContent = TexI18n.t('test.dim.active');
         b.className = 'dim-badge on';
-        b.title = 'cette distance est lue par la mise en page';
+        b.title = TexI18n.t('test.dim.activeTip');
       } else {
-        b.textContent = 'inactive';
+        b.textContent = TexI18n.t('test.dim.inactive');
         b.className = 'dim-badge off';
-        b.title = 'enregistrée mais pas encore consommée par le layout — ' +
-          'modifiable, sans effet visible (voir docs/commandes.md)';
+        b.title = TexI18n.t('test.dim.inactiveTip');
       }
     }
 
@@ -620,14 +621,26 @@
     // ------------------------------------------------------------------
     var G = function(id) { return num(id); };
 
-    section('Échelle & traits de portée', '\\grechangestaffsize · \\grechangestafflinethickness · \\gresetlines', [
+    // distances du registre (164 noms — filtrables) ; rempli une fois,
+    // utilisé par le select de la section « Distances nommées »
+    var DIST_NAMES = ctxt.gregorio.distanceNames();
+
+    // (re)construit toutes les sections de commandes dans la langue
+    // courante — appelé au chargement et à chaque "texsurge:langchange"
+    function buildSections() {
+      // mémorise la distance et le filtre choisis pour les restaurer après rebuild
+      var prevDim = el('p-dn') ? el('p-dn').value : null;
+      var prevFilter = el('p-dfilter') ? el('p-dfilter').value : '';
+      el('sections').innerHTML = '';
+
+    section(TexI18n.t('test.sec.staff'), '\\grechangestaffsize · \\grechangestafflinethickness · \\gresetlines', [
       {
         label: 'gregorio.staffSize', hint: '\\grechangestaffsize{n} — n/17',
         controls: '<input type="number" id="p-ss" step="0.1" value="17" style="width:6em">',
         live: function(g) { g.staffSize = num('p-ss'); }
       },
       {
-        label: 'gregorio.staffLineThickness', hint: '\\grechangestafflinethickness{n} — facteur',
+        label: 'gregorio.staffLineThickness', hint: TexI18n.t('test.hint.staffLineThickness'),
         controls: '<input type="number" id="p-slt" step="0.1" min="0" value="1" style="width:6em">',
         live: function(g) { g.staffLineThickness = num('p-slt'); }
       },
@@ -640,9 +653,9 @@
       }
     ], true);
 
-    section('Visibilité des éléments', '\\gresetnotes · \\greprintsigns', [
+    section(TexI18n.t('test.sec.visibility'), '\\gresetnotes · \\greprintsigns', [
       {
-        label: 'printNotes / printSigns', hint: 'notes et signes gardent leur place mais ne sont pas dessinés',
+        label: 'printNotes / printSigns', hint: TexI18n.t('test.hint.notesSigns'),
         controls:
           '<label class="chk"><input type="checkbox" id="p-pn" checked> printNotes</label>' +
           '<label class="chk"><input type="checkbox" id="p-ps" checked> printSigns</label>',
@@ -653,29 +666,29 @@
       }
     ], true);
 
-    section('Couleurs', '\\gresetlinecolor · \\gregoriocolor · texte · fond', [
-      { label: 'gregorio.lineColor', hint: '\\gresetlinecolor — lignes de portée',
-        controls: '<input type="text" id="p-lc" placeholder="black, #rrggbb, red…" style="width:16em">',
+    section(TexI18n.t('test.sec.colors'), TexI18n.t('test.sec.colorsTex'), [
+      { label: 'gregorio.lineColor', hint: TexI18n.t('test.hint.lineColor'),
+        controls: '<input type="text" id="p-lc" placeholder="black, #rrggbb, red…" data-i18n-placeholder="test.ph.color" style="width:16em">',
         live: function(g) { g.lineColor = str('p-lc'); } },
-      { label: 'gregorio.color', hint: '\\gregoriocolor — traits de neumes & signes',
-        controls: '<input type="text" id="p-nc" placeholder="black, #rrggbb, red…" style="width:16em">',
+      { label: 'gregorio.color', hint: TexI18n.t('test.hint.neumeColor'),
+        controls: '<input type="text" id="p-nc" placeholder="black, #rrggbb, red…" data-i18n-placeholder="test.ph.color" style="width:16em">',
         live: function(g) { g.color = str('p-nc'); } },
-      { label: 'gregorio.textColor', hint: 'couleur des textes (lyrics, rubriques…)',
-        controls: '<input type="text" id="p-tc" placeholder="(défaut)" style="width:16em">',
+      { label: 'gregorio.textColor', hint: TexI18n.t('test.hint.textColorDesc'),
+        controls: '<input type="text" id="p-tc" placeholder="(défaut)" data-i18n-placeholder="test.ph.default" style="width:16em">',
         live: function(g) { if (str('p-tc')) g.textColor = str('p-tc'); } },
-      { label: 'gregorio.backgroundColor', hint: '\\grebackgroundcolor — fond du score (vide = transparent)',
-        controls: '<input type="text" id="p-bc" placeholder="(transparent)" style="width:16em">',
+      { label: 'gregorio.backgroundColor', hint: TexI18n.t('test.hint.bgColor'),
+        controls: '<input type="text" id="p-bc" placeholder="(transparent)" data-i18n-placeholder="test.ph.transparent" style="width:16em">',
         live: function(g) { g.backgroundColor = str('p-bc'); } }
     ], true);
 
-    section('Styles par élément', '\\grechangestyle{élément}{code}', [
+    section(TexI18n.t('test.sec.styles'), TexI18n.t('test.sec.stylesTex'), [
       {
-        label: 'gregorio.changeStyle / resetStyle', hint: 'seule la propriété "color" est comprise',
+        label: 'gregorio.changeStyle / resetStyle', hint: TexI18n.t('test.hint.onlyColor'),
         controls:
           '<select id="p-se">' +
             ['staffLines','neumes','dividers'].map(function(v){return '<option>'+v+'</option>';}).join('') +
           '</select>' +
-          '<input type="text" id="p-sc" placeholder="red, #e5352c, rgb(…)" style="width:12em">',
+          '<input type="text" id="p-sc" placeholder="red, #e5352c, rgb(…)" data-i18n-placeholder="test.ph.styleColor" style="width:12em">',
         actions: [
           { label: 'changeStyle', apply: function(g) {
               g.changeStyle(str('p-se'), str('p-sc'));
@@ -685,20 +698,20 @@
               g.resetStyle(str('p-se'));
               return JSON.stringify(g.elementStyles);
             } },
-          { label: 'voir styles', kind: 'ghost',
+          { label: TexI18n.t('test.act.viewStyles'), kind: 'ghost',
             apply: function(g) { return JSON.stringify(g.elementStyles); },
             log: 'elementStyles' }
         ]
       }
     ], true);
 
-    section('Distances nommées', '\\grechangedim · \\grecreatedim · \\grescaledim · \\greloadspaceconf', [
+    section(TexI18n.t('test.sec.dims'), '\\grechangedim · \\grecreatedim · \\grescaledim · \\greloadspaceconf', [
       {
-        label: 'changeDim / createDim / scaleDim', hint: 'valeur = intervalles de portée, nombre, ou longueur TeX ("0.3cm", "12px") ; flag ignored si hérité',
+        label: 'changeDim / createDim / scaleDim', hint: TexI18n.t('test.hint.dimValue'),
         controls:
           '<select id="p-dn" style="max-width:15em"></select>' +
           '<span class="dim-badge" id="p-dbadge"></span>' +
-          '<input type="text" id="p-dv" placeholder="0.5 ou 0.3cm" style="width:7em">' +
+          '<input type="text" id="p-dv" placeholder="0.5 ou 0.3cm" data-i18n-placeholder="test.ph.dimValue" style="width:7em">' +
           '<select id="p-df">' +
             ['scalable','fixed','inherited'].map(function(v){return '<option>'+v+'</option>';}).join('') +
           '</select>' +
@@ -728,49 +741,49 @@
         ]
       },
       {
-        label: 'loadSpaceConf / registerSpaceConf', hint: '"gsp-default" = défauts TeX de Gregorio',
+        label: 'loadSpaceConf / registerSpaceConf', hint: TexI18n.t('test.hint.spaceConf'),
         controls: '<input type="text" id="p-cf" value="gsp-default" style="width:12em">',
         actions: [
           { label: 'loadSpaceConf', apply: function(g) {
               var ok = g.loadSpaceConf(str('p-cf'));
               return ok + ' (' + str('p-cf') + ')';
             } },
-          { label: 'register ex.', kind: 'ghost', apply: function(g) {
+          { label: TexI18n.t('test.act.registerEx'), kind: 'ghost', apply: function(g) {
               g.registerSpaceConf(str('p-cf'), { interglyphspace: '0.2cm', halfspace: '1', largerspace: '0.3cm' });
-              return 'enregistré: ' + str('p-cf');
+              return TexI18n.t('test.log.registered', { name: str('p-cf') });
             } }
         ]
       }
-    ], true, '<input type="text" id="p-dfilter" class="dim-filter" placeholder="filtrer les 164 distances…">');
+    ], true, '<input type="text" id="p-dfilter" class="dim-filter" placeholder="filtrer les 164 distances…" data-i18n-placeholder="test.ph.dimFilter">');
 
-    section('Dimensions par ligne de portée', '\\grechangenextscorelinedim{n}{nom}{valeur}', [
+    section(TexI18n.t('test.sec.linedims'), '\\grechangenextscorelinedim{n}{nom}{valeur}', [
       {
-        label: 'changeNextScoreLineDim', hint: 'consommé une fois par le prochain layout — n est 1-based',
+        label: 'changeNextScoreLineDim', hint: TexI18n.t('test.hint.nextLineDim'),
         controls:
           '<input type="number" id="p-ln" value="1" min="1" style="width:4.5em">' +
           '<select id="p-lname">' +
             ['spaceabovelines','spacelinestext','spacebeneathtext']
               .map(function(v){return '<option>'+v+'</option>';}).join('') +
           '</select>' +
-          '<input type="text" id="p-lval" placeholder="0.3cm" style="width:7em">',
+          '<input type="text" id="p-lval" placeholder="0.3cm" data-i18n-placeholder="test.ph.texLen" style="width:7em">',
         actions: [
-          { label: 'set (ligne suivante)', apply: function(g) {
+          { label: TexI18n.t('test.act.setNextLine'), apply: function(g) {
               g.changeNextScoreLineDim(num('p-ln'), str('p-lname'), str('p-lval'));
-              return 'ligne ' + num('p-ln') + ' ' + str('p-lname') + ' = ' + str('p-lval');
+              return TexI18n.t('test.log.lineSet', { n: num('p-ln'), name: str('p-lname'), v: str('p-lval') });
             } },
           { label: 'resetNextScoreLineDims', kind: 'warn', apply: function(g) {
               g.resetNextScoreLineDims();
-              return 'pending annulés';
+              return TexI18n.t('test.log.pendingCleared');
             } }
         ]
       }
     ], true);
 
-    section('Compteurs', '\\grechangecount{nom}{entier}', [
+    section(TexI18n.t('test.sec.counts'), '\\grechangecount{nom}{entier}', [
       {
         label: 'changeCount / getCount',
         controls:
-          '<input type="text" id="p-cn" placeholder="nom du compteur" style="width:12em">' +
+          '<input type="text" id="p-cn" placeholder="nom du compteur" data-i18n-placeholder="test.ph.counterName" style="width:12em">' +
           '<input type="number" id="p-cv" value="0" style="width:6em">',
         actions: [
           { label: 'changeCount', apply: function(g) {
@@ -784,9 +797,9 @@
       }
     ], true);
 
-    section('Glyphes & fontes', '\\grechangeglyph · \\gresetgregoriofont', [
+    section(TexI18n.t('test.sec.glyphs'), '\\grechangeglyph · \\gresetgregoriofont', [
       {
-        label: 'changeGlyph / resetGlyph', hint: 'le remplacement est un autre GlyphCode exsurge (Punctum, PunctumCavum, PodatusLower…)',
+        label: 'changeGlyph / resetGlyph', hint: TexI18n.t('test.hint.glyphReplace'),
         controls:
           '<input type="text" id="p-gg" placeholder="Punctum" style="width:11em">' +
           '<input type="text" id="p-gr" placeholder="PunctumCavum" style="width:13em">',
@@ -805,22 +818,22 @@
         ]
       },
       {
-        label: 'gregorio.gregorioFont', hint: '\\gresetgregoriofont — fonte de glyphes TeX ; vide = glyphes JS intégrés',
+        label: 'gregorio.gregorioFont', hint: TexI18n.t('test.hint.gregorioFont'),
         controls:
-          '<input type="text" id="p-gf" list="p-gf-list" placeholder="(glyphes JS)" style="width:15em">' +
+          '<input type="text" id="p-gf" list="p-gf-list" placeholder="(glyphes JS)" data-i18n-placeholder="test.ph.jsGlyphs" style="width:15em">' +
           '<datalist id="p-gf-list">' +
             ['greciliae','gregorio','granapadano','greciliae-op','gregorio-op','granapadano-op']
               .map(function(v){ return '<option value="' + v + '">'; }).join('') +
           '</datalist>',
         actions: [
-          { label: 'appliquer', apply: function(g) {
+          { label: TexI18n.t('test.act.apply'), apply: function(g) {
               g.gregorioFont = str('p-gf') || undefined;
-              return 'gregorioFont = ' + (g.gregorioFont || '(défaut JS)');
+              return 'gregorioFont = ' + (g.gregorioFont || TexI18n.t('test.log.jsDefault'));
             } },
           { label: 'reset', kind: 'ghost', apply: function(g) {
               g.gregorioFont = undefined;
               el('p-gf').value = '';
-              return 'glyphes JS';
+              return TexI18n.t('test.log.jsGlyphs');
             } }
         ]
       }
@@ -829,12 +842,12 @@
     // ------------------------------------------------------------------
     //  sections exsurge (API d'origine — champs ctxt.*, sans pastille TeX)
     // ------------------------------------------------------------------
-    section('Contexte & fonte', 'ctxt.setFont · setGlyphScaling · setStaffHeight', [
+    section(TexI18n.t('test.sec.context'), 'ctxt.setFont · setGlyphScaling · setStaffHeight', [
       {
-        label: 'setFont / setGlyphScaling / setStaffHeight', hint: 'setFont réinitialise les textStyles (sauf dropCap.size)',
+        label: 'setFont / setGlyphScaling / setStaffHeight', hint: TexI18n.t('test.hint.setFont'),
         controls:
           '<input type="text" id="p-ff" value="\'Crimson Text\', serif" style="width:15em">' +
-          '<input type="number" id="p-fs" step="0.1" value="19.2" style="width:6em" title="taille">' +
+          '<input type="number" id="p-fs" step="0.1" value="19.2" style="width:6em" title="taille" data-i18n-title="test.tt.size">' +
           '<input type="number" id="p-gsc" step="0.05" value="1" style="width:5em" title="glyphScaling">' +
           '<input type="number" id="p-ssh" step="1" placeholder="px" style="width:5em" title="staffHeight px">',
         actions: [
@@ -846,20 +859,20 @@
               c.setGlyphScaling(num('p-gsc'));
             } },
           { label: 'setStaffHeight', ctx: true, apply: function(c) {
-              if (!str('p-ssh')) throw new Error('hauteur px requise');
+              if (!str('p-ssh')) throw new Error(TexI18n.t('test.err.staffHeight'));
               c.setStaffHeight(num('p-ssh'));
             } }
         ]
       }
     ]);
 
-    section('Espacement & césure', 'champs ctxt.* — certaines distances TeX sont liées (§ doc)', [
-      fld('intraNeumeSpacing', 'unité de base des micro-espacements'),
-      fld('interSyllabicMultiplier', 'lié à intersyllablespacenotes'),
-      fld('interVerbalMultiplier', 'lié à interwordspacenotes'),
-      fld('accidentalSpaceMultiplier', 'lié à alterationspace'),
+    section(TexI18n.t('test.sec.spacing'), TexI18n.t('test.sec.spacingTex'), [
+      fld('intraNeumeSpacing', TexI18n.t('test.hint.baseUnit')),
+      fld('interSyllabicMultiplier', TexI18n.t('test.hint.linked', { name: 'intersyllablespacenotes' })),
+      fld('interVerbalMultiplier', TexI18n.t('test.hint.linked', { name: 'interwordspacenotes' })),
+      fld('accidentalSpaceMultiplier', TexI18n.t('test.hint.linked', { name: 'alterationspace' })),
       {
-        label: 'ctxt.neumeSpaceMultipliers', hint: 'codes /0 · /! · / · // · espace — actif seulement si la table est customisée',
+        label: 'ctxt.neumeSpaceMultipliers', hint: TexI18n.t('test.hint.neumeSpaceMult'),
         controls:
           '<span class="hint">/0</span><input type="number" id="nm-0" step="0.1" style="width:4.5em">' +
           '<span class="hint">/!</span><input type="number" id="nm-1" step="0.1" style="width:4.5em">' +
@@ -867,7 +880,7 @@
           '<span class="hint">//</span><input type="number" id="nm-3" step="0.1" style="width:4.5em">' +
           '<span class="hint">␣</span><input type="number" id="nm-4" step="0.1" style="width:4.5em">',
         actions: [{
-          label: 'appliquer', ctx: true, apply: function(c) {
+          label: TexI18n.t('test.act.apply'), ctx: true, apply: function(c) {
             var m = {};
             m['/0'] = num('nm-0'); m['/!'] = num('nm-1'); m['/'] = num('nm-2');
             m['//'] = num('nm-3'); m[' '] = num('nm-4');
@@ -876,136 +889,158 @@
           }
         }]
       },
-      fld('spaceBetweenSystems', 'entre systèmes — pas de distance TeX (glue de paragraphe)'),
-      fld('minSpaceAboveStaff', 'lié à spaceabovelines'),
-      fld('minSpaceBelowStaff', 'lié à spacelinestext'),
-      fld('spaceBeneathText', 'lié à spacebeneathtext'),
-      fld('maxExtraSpaceInStaffIntervals', 'espace max condensable'),
-      fld('condensingTolerance', 'tolérance de condensation'),
-      fld('hyphenWidth', 'largeur du trait d\'union'),
-      fld('minLyricWordSpacing', 'espacement minimal des mots'),
-      fld('finalHyphenDemerits', 'coupure dans un mot en dernière ligne — 5000 = Gregorio'),
-      fld('lineBreaking', 'coupure des lignes de portée', { kind: 'select', options: ['greedy', 'optimal'] }),
-      fld('clefChangeSpace', 'lié à clefchangespace'),
-      fld('divisioFinalisSeparation', 'lié à divisiofinalissep — en × intraNeumeSpacing'),
-      fld('spaceAfterLineClef', 'lié'),
-      fld('spaceBeforeEolCustos', 'lié'),
-      fld('spaceBeforeInlineCustos', 'lié'),
-      fld('noteBarSpace', 'lié'),
-      fld('glyphPunctumWidth', 'largeur du glyphe de référence — staffInterval = × glyphScaling (via setGlyphScaling)'),
-      fld('glyphPunctumHeight', 'hauteur du glyphe de référence')
+      fld('spaceBetweenSystems', TexI18n.t('test.hint.spaceBetweenSystems')),
+      fld('minSpaceAboveStaff', TexI18n.t('test.hint.linked', { name: 'spaceabovelines' })),
+      fld('minSpaceBelowStaff', TexI18n.t('test.hint.linked', { name: 'spacelinestext' })),
+      fld('spaceBeneathText', TexI18n.t('test.hint.linked', { name: 'spacebeneathtext' })),
+      fld('maxExtraSpaceInStaffIntervals', TexI18n.t('test.hint.maxExtraSpace')),
+      fld('condensingTolerance', TexI18n.t('test.hint.condensingTol')),
+      fld('hyphenWidth', TexI18n.t('test.hint.hyphenWidth')),
+      fld('minLyricWordSpacing', TexI18n.t('test.hint.minWordSpacing')),
+      fld('finalHyphenDemerits', TexI18n.t('test.hint.finalHyphenDemerits')),
+      fld('lineBreaking', TexI18n.t('test.hint.lineBreaking'), { kind: 'select', options: ['greedy', 'optimal'] }),
+      fld('clefChangeSpace', TexI18n.t('test.hint.linked', { name: 'clefchangespace' })),
+      fld('divisioFinalisSeparation', TexI18n.t('test.hint.linkedX', { name: 'divisiofinalissep' })),
+      fld('spaceAfterLineClef', TexI18n.t('test.hint.linkedShort')),
+      fld('spaceBeforeEolCustos', TexI18n.t('test.hint.linkedShort')),
+      fld('spaceBeforeInlineCustos', TexI18n.t('test.hint.linkedShort')),
+      fld('noteBarSpace', TexI18n.t('test.hint.linkedShort')),
+      fld('glyphPunctumWidth', TexI18n.t('test.hint.glyphPunctumWidth')),
+      fld('glyphPunctumHeight', TexI18n.t('test.hint.glyphPunctumHeight'))
     ]);
 
-    section('Portée, lignes & clefs', 'champs ctxt.* / score.*', [
+    section(TexI18n.t('test.sec.stafflines'), 'champs ctxt.* / score.*', [
       {
-        label: 'score.staffLineCount', hint: 'nombre de lignes de portée — préférer staffLineVisibility pour masquer',
+        label: 'score.staffLineCount', hint: TexI18n.t('test.hint.staffLineCount'),
         controls: '<input type="number" id="p-slc" min="2" max="5" step="1" style="width:5em">',
-        actions: [{ label: 'appliquer', ctx: true, apply: function(c) {
-            if (!score) throw new Error('aucun score');
+        actions: [{ label: TexI18n.t('test.act.apply'), ctx: true, apply: function(c) {
+            if (!score) throw new Error(TexI18n.t('test.err.noScore'));
             score.staffLineCount = num('p-slc');
             return 'staffLineCount = ' + num('p-slc');
           } }]
       },
-      fld('clefVisibility', 'visibilité des clefs', { kind: 'select', options: ['visible', 'invisible', 'phantom'] }),
-      fld('minLedgerSeparation', 'séparation min des lignes supplémentaires (× staffInterval)'),
-      fld('ledgerLineOverhang', 'lié à additionallineswidth'),
-      fld('custosLedgerLineOverhang', 'lié à additionalcustoslineswidth'),
-      fld('ledgerLineHeuristic', 'heuristique des lignes supplémentaires', { kind: 'checkbox' }),
-      fld('staffLineWeight', 'épaisseur portée en px — recalculée par setStaffHeight/setGlyphScaling'),
-      fld('neumeLineWeight', 'poids des traits de neumes — idem'),
-      fld('dividerLineWeight', 'poids des barres — idem'),
-      fld('episemaLineWeight', 'poids des épisémas — idem')
+      fld('clefVisibility', TexI18n.t('test.hint.clefVisibility'), { kind: 'select', options: ['visible', 'invisible', 'phantom'] }),
+      fld('minLedgerSeparation', TexI18n.t('test.hint.minLedgerSeparation')),
+      fld('ledgerLineOverhang', TexI18n.t('test.hint.linked', { name: 'additionallineswidth' })),
+      fld('custosLedgerLineOverhang', TexI18n.t('test.hint.linked', { name: 'additionalcustoslineswidth' })),
+      fld('ledgerLineHeuristic', TexI18n.t('test.hint.ledgerHeuristic'), { kind: 'checkbox' }),
+      fld('staffLineWeight', TexI18n.t('test.hint.staffLineWeight')),
+      fld('neumeLineWeight', TexI18n.t('test.hint.neumeLineWeight')),
+      fld('dividerLineWeight', TexI18n.t('test.hint.dividerLineWeight')),
+      fld('episemaLineWeight', TexI18n.t('test.hint.episemaLineWeight'))
     ]);
 
-    section('Paroles, césure & mode', 'champs ctxt.*', [
-      fld('lyricCentering', 'centrage des paroles', { kind: 'select', options: ['vowel', 'syllable', 'firstletter'] }),
-      fld('lyricTie', 'liaison entre syllabes', { kind: 'select', options: ['space', 'undertie', 'overtie', 'doubletie'] }),
-      fld('translationCentering', 'centrage des traductions', { kind: 'select', options: ['left', 'center'] }),
-      fld('syllableConnector', 'connecteur de syllabe (trait d\'union)', { kind: 'text' }),
-      fld('eolCustos', 'custos en fin de ligne', { kind: 'select', options: ['auto', 'manual'] }),
-      fld('modeNumberSystem', 'chiffres du mode', { kind: 'select', options: ['roman-majuscule', 'roman-minuscule', 'arabic'] }),
-      fld('minNotesLastLine', 'minimum de notes en dernière ligne'),
-      fld('minSyllablesLastLine', 'minimum de syllabes en dernière ligne'),
-      fld('lyricLines', 'nombre de lignes de paroles réservées'),
-      fld('defaultProtrusionFactor', 'facteur de protrusion par défaut des glyphes'),
-      fld('repeatVerseNumbers', 'répéter les numéros de verset', { kind: 'checkbox' }),
-      fld('italicMeansElision', 'l\'italique marque une élision', { kind: 'checkbox' }),
-      fld('inclinatumLeaning', 'inclinaison des puncta inclinata', { kind: 'checkbox' })
+    section(TexI18n.t('test.sec.lyrics'), 'champs ctxt.*', [
+      fld('lyricCentering', TexI18n.t('test.hint.lyricCentering'), { kind: 'select', options: ['vowel', 'syllable', 'firstletter'] }),
+      fld('lyricTie', TexI18n.t('test.hint.lyricTie'), { kind: 'select', options: ['space', 'undertie', 'overtie', 'doubletie'] }),
+      fld('translationCentering', TexI18n.t('test.hint.translationCentering'), { kind: 'select', options: ['left', 'center'] }),
+      fld('syllableConnector', TexI18n.t('test.hint.syllableConnector'), { kind: 'text' }),
+      fld('eolCustos', TexI18n.t('test.hint.eolCustos'), { kind: 'select', options: ['auto', 'manual'] }),
+      fld('modeNumberSystem', TexI18n.t('test.hint.modeNumberSystem'), { kind: 'select', options: ['roman-majuscule', 'roman-minuscule', 'arabic'] }),
+      fld('minNotesLastLine', TexI18n.t('test.hint.minNotesLastLine')),
+      fld('minSyllablesLastLine', TexI18n.t('test.hint.minSyllablesLastLine')),
+      fld('lyricLines', TexI18n.t('test.hint.lyricLines')),
+      fld('defaultProtrusionFactor', TexI18n.t('test.hint.defaultProtrusion')),
+      fld('repeatVerseNumbers', TexI18n.t('test.hint.repeatVerseNumbers'), { kind: 'checkbox' }),
+      fld('italicMeansElision', TexI18n.t('test.hint.italicElision'), { kind: 'checkbox' }),
+      fld('inclinatumLeaning', TexI18n.t('test.hint.inclinatumLeaning'), { kind: 'checkbox' })
     ]);
 
-    section('Lettrine (drop cap)', 'champs ctxt.*', [
-      fld('dropCapLines', 'nombre de lignes occupées par la lettrine'),
-      fld('dropCapPosition', 'ancrage vertical', { kind: 'select', options: ['firsttop', 'firstbaseline', 'lastbaseline', 'lastbottom'] }),
-      fld('dropCapAnchor', 'point d\'ancrage', { kind: 'select', options: ['top', 'baseline', 'bottom'] })
+    section(TexI18n.t('test.sec.dropcap'), 'champs ctxt.*', [
+      fld('dropCapLines', TexI18n.t('test.hint.dropCapLines')),
+      fld('dropCapPosition', TexI18n.t('test.hint.dropCapPosition'), { kind: 'select', options: ['firsttop', 'firstbaseline', 'lastbaseline', 'lastbottom'] }),
+      fld('dropCapAnchor', TexI18n.t('test.hint.dropCapAnchor'), { kind: 'select', options: ['top', 'baseline', 'bottom'] })
     ]);
 
-    section('Couleurs (champs historiques)', 'sous elementStyles — priorité : style > champ > défaut', [
-      fld('neumeLineColor', 'traits de neumes', { kind: 'text' }),
-      fld('staffLineColor', 'lignes de portée', { kind: 'text' }),
-      fld('dividerLineColor', 'barres', { kind: 'text' }),
-      fld('negativeFillColor', 'remplissage des contre-espaces (masquage)', { kind: 'text' }),
-      fld('textColor', 'textes', { kind: 'text' }),
-      fld('rubricColor', 'rubriques — défaut #d00', { kind: 'text' }),
-      fld('backgroundColor', 'fond — vide = transparent', { kind: 'text' })
+    section(TexI18n.t('test.sec.colors2'), TexI18n.t('test.sec.colors2Tex'), [
+      fld('neumeLineColor', TexI18n.t('test.hint.neumeLineColor'), { kind: 'text' }),
+      fld('staffLineColor', TexI18n.t('test.hint.staffLineColor'), { kind: 'text' }),
+      fld('dividerLineColor', TexI18n.t('test.hint.dividerLineColor'), { kind: 'text' }),
+      fld('negativeFillColor', TexI18n.t('test.hint.negativeFillColor'), { kind: 'text' }),
+      fld('textColor', TexI18n.t('test.hint.textsColor'), { kind: 'text' }),
+      fld('rubricColor', TexI18n.t('test.hint.rubricColor'), { kind: 'text' }),
+      fld('backgroundColor', TexI18n.t('test.hint.backgroundColor'), { kind: 'text' })
     ]);
 
-    section('NABC', 'champs ctxt.* — les fontes nabcFonts se chargent via nabc-*.min.js', [
-      fld('nabcLines', 'lignes NABC (0 = désactivé ; aussi lu depuis l\'en-tête nabc-lines:)'),
-      fld('nabcSize', 'taille NABC'),
-      fld('nabcAlignment', 'alignement', { kind: 'select', options: ['full', 'neume'] }),
-      fld('nabcVisibility', 'visibilité par voix (tableau visible/invisible/phantom)', { kind: 'json' })
+    section('NABC', TexI18n.t('test.sec.nabcTex'), [
+      fld('nabcLines', TexI18n.t('test.hint.nabcLines')),
+      fld('nabcSize', TexI18n.t('test.hint.nabcSize')),
+      fld('nabcAlignment', TexI18n.t('test.hint.nabcAlignment'), { kind: 'select', options: ['full', 'neume'] }),
+      fld('nabcVisibility', TexI18n.t('test.hint.nabcVisibility'), { kind: 'json' })
     ]);
 
-    section('Texte & mesure', 'champs ctxt.*', [
-      fld('textMeasuringStrategy', 'mesure du texte', {
+    section(TexI18n.t('test.sec.measure'), 'champs ctxt.*', [
+      fld('textMeasuringStrategy', TexI18n.t('test.hint.textMeasuring'), {
         kind: 'select', num: true,
         options: [{ value: 0, label: 'Svg' }, { value: 1, label: 'Canvas' }, { value: 2, label: 'OpenTypeJS' }]
       }),
-      fld('fontLoadTimeout', 'attente max des fontes web (ms)'),
-      fld('pixelRatio', 'ratio de pixels pour le canvas'),
-      fld('scaleDefs', 'defs SVG à l\'échelle glyphScaling', { kind: 'checkbox' }),
-      fld('autoColor', 'couleur automatique des directives', { kind: 'checkbox' }),
-      fld('useExtraTextOnly', 'n\'utiliser que les textes supplémentaires', { kind: 'checkbox' }),
-      fld('startExtraTextOnlyFromFirst', 'textes supplémentaires dès la 1re ligne', { kind: 'checkbox' }),
-      fld('setFontFamilyAttributes', 'attributs de famille de fonte', { kind: 'checkbox' }),
+      fld('fontLoadTimeout', TexI18n.t('test.hint.fontLoadTimeout')),
+      fld('pixelRatio', TexI18n.t('test.hint.pixelRatio')),
+      fld('scaleDefs', TexI18n.t('test.hint.scaleDefs'), { kind: 'checkbox' }),
+      fld('autoColor', TexI18n.t('test.hint.autoColor'), { kind: 'checkbox' }),
+      fld('useExtraTextOnly', TexI18n.t('test.hint.useExtraTextOnly'), { kind: 'checkbox' }),
+      fld('startExtraTextOnlyFromFirst', TexI18n.t('test.hint.startExtraTextOnly'), { kind: 'checkbox' }),
+      fld('setFontFamilyAttributes', TexI18n.t('test.hint.setFontFamilyAttributes'), { kind: 'checkbox' }),
       {
-        label: 'ctxt.defaultLanguage', hint: 'langue par défaut (segmentation des voyelles, césure…)',
+        label: 'ctxt.defaultLanguage', hint: TexI18n.t('test.hint.defaultLanguage'),
         controls:
           '<select id="p-lang">' +
             ['english', 'latin', 'spanish', 'churchSlavonic', 'hungarian']
               .map(function(v) { return '<option value="' + v + '">' + v + '</option>'; }).join('') +
           '</select>',
-        actions: [{ label: 'appliquer', ctx: true, apply: function(c) {
+        actions: [{ label: TexI18n.t('test.act.apply'), ctx: true, apply: function(c) {
             var langs = (window.exsurge && exsurge.language) || {};
             var l = langs[str('p-lang')];
-            if (!l) throw new Error('langue inconnue: ' + str('p-lang'));
+            if (!l) throw new Error(TexI18n.t('test.err.unknownLang', { name: str('p-lang') }));
             c.defaultLanguage = l;
             return 'defaultLanguage = ' + str('p-lang');
           } }]
       }
     ]);
 
-    section('Rendu & debug', 'champs ctxt.*', [
-      fld('drawGuides', 'guides de debug', { kind: 'checkbox' }),
-      fld('drawDebuggingBounds', 'boîtes de debug', { kind: 'checkbox' })
+    section(TexI18n.t('test.sec.debug'), 'champs ctxt.*', [
+      fld('drawGuides', TexI18n.t('test.hint.drawGuides'), { kind: 'checkbox' }),
+      fld('drawDebuggingBounds', TexI18n.t('test.hint.drawDebuggingBounds'), { kind: 'checkbox' })
     ]);
 
-    section('Avancé (JSON)', 'objets ctxt.* remplacés en entier — exporter la valeur avant d\'éditer', [
-      fld('textStyles', 'tailles/fontes/couleurs de chaque type de texte', { kind: 'json' }),
-      fld('fontStyleDictionary', 'styles spéciaux (ex. specialCharProperties)', { kind: 'json' }),
-      fld('firstWordStyle', 'style CSS du premier mot', { kind: 'json' }),
-      fld('firstSyllableStyle', 'style CSS de la première syllabe', { kind: 'json' }),
-      fld('firstSyllableInitialStyle', 'style CSS de l\'initiale de la 1re syllabe', { kind: 'json' }),
-      fld('baseTextStyle', 'style de base de tout le texte', { kind: 'json' }),
-      fld('specialCharProperties', 'style CSS des caractères spéciaux', { kind: 'json' }),
-      fld('asteriskProperties', 'style CSS des *', { kind: 'json' }),
-      fld('plusProperties', 'style CSS des +', { kind: 'json' }),
-      fld('specialCharMap', 'caractère → code de glyphe spécial', { kind: 'json' }),
-      fld('specials', 'nom → caractère spécial', { kind: 'json' }),
-      fld('markupSymbolDictionary', 'symbole de balisage → caractère', { kind: 'json' }),
-      fld('textBeforeSpecialChar', 'texte avant un caractère spécial', { kind: 'text' }),
-      fld('textAfterSpecialChar', 'texte après un caractère spécial', { kind: 'text' })
+    section(TexI18n.t('test.sec.advanced'), TexI18n.t('test.sec.advancedTex'), [
+      fld('textStyles', TexI18n.t('test.hint.textStyles'), { kind: 'json' }),
+      fld('fontStyleDictionary', TexI18n.t('test.hint.fontStyleDictionary'), { kind: 'json' }),
+      fld('firstWordStyle', TexI18n.t('test.hint.firstWordStyle'), { kind: 'json' }),
+      fld('firstSyllableStyle', TexI18n.t('test.hint.firstSyllableStyle'), { kind: 'json' }),
+      fld('firstSyllableInitialStyle', TexI18n.t('test.hint.firstSyllableInitialStyle'), { kind: 'json' }),
+      fld('baseTextStyle', TexI18n.t('test.hint.baseTextStyle'), { kind: 'json' }),
+      fld('specialCharProperties', TexI18n.t('test.hint.specialCharProperties'), { kind: 'json' }),
+      fld('asteriskProperties', TexI18n.t('test.hint.asteriskProperties'), { kind: 'json' }),
+      fld('plusProperties', TexI18n.t('test.hint.plusProperties'), { kind: 'json' }),
+      fld('specialCharMap', TexI18n.t('test.hint.specialCharMap'), { kind: 'json' }),
+      fld('specials', TexI18n.t('test.hint.specials'), { kind: 'json' }),
+      fld('markupSymbolDictionary', TexI18n.t('test.hint.markupSymbolDictionary'), { kind: 'json' }),
+      fld('textBeforeSpecialChar', TexI18n.t('test.hint.textBeforeSpecialChar'), { kind: 'text' }),
+      fld('textAfterSpecialChar', TexI18n.t('test.hint.textAfterSpecialChar'), { kind: 'text' })
     ]);
+
+      // fin de rebuild : synchronise les contrôles avec l'état réel et
+      // restaure la distance/le filtre choisis avant le rebuild
+      fillDimSelect(prevFilter);
+      if (prevDim && DIST_NAMES.indexOf(prevDim) >= 0) el('p-dn').value = prevDim;
+      else el('p-dn').value = 'intersyllablespacenotes';
+      updateDimBadge();
+      el('p-dn').addEventListener('change', updateDimBadge);
+      el('p-dfilter').addEventListener('input', function() { fillDimSelect(this.value); });
+      if (prevFilter) el('p-dfilter').value = prevFilter;
+      el('p-pn').checked = ctxt.gregorio.printNotes;
+      el('p-ps').checked = ctxt.gregorio.printSigns;
+      el('p-lvis').value = ctxt.gregorio.staffLineVisibility;
+      (function() {
+        var m = ctxt.neumeSpaceMultipliers || {};
+        var keys = ['/0', '/!', '/', '//', ' '];
+        for (var i = 0; i < 5; i++) el('nm-' + i).value = m[keys[i]] !== undefined ? m[keys[i]] : '';
+      })();
+      if (score) el('p-slc').value = score.staffLineCount;
+      // applique les data-i18n-* présents dans le HTML généré (placeholders…)
+      TexI18n.apply(el('sections'));
+    }
 
     // ------------------------------------------------------------------
     //  initialisation
@@ -1024,7 +1059,6 @@
     ].join("\n");
 
     // selects de distances (164 noms — filtrables)
-    var DIST_NAMES = ctxt.gregorio.distanceNames();
     function fillDimSelect(filter) {
       var sel = el('p-dn'), cur = sel.value, q = (filter || '').toLowerCase();
       sel.innerHTML = '';
@@ -1032,39 +1066,29 @@
         if (q && n.toLowerCase().indexOf(q) < 0) return;
         var o = document.createElement('option');
         o.value = n;
-        o.textContent = n + (CONSUMED_DIMS[n] ? '' : '  (inactive)');
+        o.textContent = n + (CONSUMED_DIMS[n] ? '' : TexI18n.t('test.dim.inactiveSuffix'));
         sel.appendChild(o);
       });
       if (DIST_NAMES.indexOf(cur) >= 0) sel.value = cur;
       updateDimBadge();
     }
-    (function() {
-      fillDimSelect();
-      // présélection : une distance liée pour un effet visible
-      el('p-dn').value = 'intersyllablespacenotes';
-      updateDimBadge();
-      el('p-dn').addEventListener('change', updateDimBadge);
-      el('p-dfilter').addEventListener('input', function() { fillDimSelect(this.value); });
-    })();
 
-    // cases à cocher synchronisées avec l'état réel
-    el('p-pn').checked = ctxt.gregorio.printNotes;
-    el('p-ps').checked = ctxt.gregorio.printSigns;
-    el('p-lvis').value = ctxt.gregorio.staffLineVisibility;
+    // premier build des sections, puis re-build à chaque changement de langue
+    // (les inputs du panneau sont recréés ; la source GABC est préservée
+    // car le textarea #gabc est hors de #sections)
+    buildSections();
 
-    // valeurs initiales des champs exsurge
-    (function() {
-      var m = ctxt.neumeSpaceMultipliers || {};
-      var keys = ['/0', '/!', '/', '//', ' '];
-      for (var i = 0; i < 5; i++) el('nm-' + i).value = m[keys[i]] !== undefined ? m[keys[i]] : '';
-    })();
+    document.addEventListener('texsurge:langchange', function() {
+      buildSections();
+      refreshState();
+      updateChant();
+    });
 
     gabcEl.addEventListener('input', updateChant);
 
     refreshState();
-    logGregorio('Prêt — ' + DIST_NAMES.length + ' distances connues. Modifiez les paramètres à gauche : le chant se met à jour en direct.', 'dim');
+    logGregorio(TexI18n.t('test.log.ready', { n: DIST_NAMES.length }), 'dim');
     updateChant();
-    if (score) el('p-slc').value = score.staffLineCount;
   </script>
 </body>
 </html>

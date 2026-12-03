@@ -3,14 +3,14 @@
 // the timings are of exsurge rather than of a font engine.
 //
 // usage: npm run bench -- [file.gabc ...]
-// which builds dist/exsurge.js and times that.
+// which builds dist/texsurge.js and times that.
 // It then times an editor's edit cycle (see editCycle()): a note changed at the
 // start, in the middle and at the end of the score, and changed back.
 // With no files, a built-in passage is repeated to make a long score.
 // To time real fonts as well, set BENCH_FONT to a .ttf or .otf file and
 // BENCH_FONTKIT and/or BENCH_OPENTYPE to where fontkit or opentype.js is installed.
 var fs = require('fs');
-var exsurge = require('../dist/exsurge.js');
+var exsurge = require('../dist/texsurge.js');
 var Chant = exsurge, Drawing = exsurge, Gabc = exsurge.Gabc;
 
 var passage =

@@ -24,8 +24,14 @@ const OUT = join(ROOT, "site", "distances-data.en.js");
 // ---------------------------------------------------------------------------
 // chargement de distances-data.js (script non-module : var DISTANCES_DATA)
 // ---------------------------------------------------------------------------
+// distances-data.js est `var DISTANCES_DATA = <JSON>;` — on isole le tableau
 const srcCode = readFileSync(SRC, "utf8");
-const DISTANCES_DATA = new Function(srcCode + "\nreturn DISTANCES_DATA;")();
+const start = srcCode.indexOf("[");
+const end = srcCode.lastIndexOf("]");
+if (start < 0 || end <= start) {
+  throw new Error("distances-data.js : tableau DISTANCES_DATA introuvable");
+}
+const DISTANCES_DATA = JSON.parse(srcCode.slice(start, end + 1));
 if (!Array.isArray(DISTANCES_DATA) || !DISTANCES_DATA.length) {
   throw new Error("distances-data.js : DISTANCES_DATA introuvable ou vide");
 }

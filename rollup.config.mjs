@@ -1,4 +1,4 @@
-// The UMD build: dist/exsurge.js, and minified, dist/exsurge.min.js (the
+// The UMD build: dist/texsurge.js, and minified, dist/texsurge.min.js (the
 // package's main), and a bundle of the glyph data of each NABC font,
 // dist/nabc-<font>.min.js, which isn't in exsurge's (see
 // src/Exsurge.Nabc.ts).  tsc makes the ES module build, dist/esm (see
@@ -49,10 +49,10 @@ export default [
       if (warning.code !== "CIRCULAR_DEPENDENCY") warn(warning);
     },
     output: [
-      { ...umd, file: "dist/exsurge.js" },
+      { ...umd, file: "dist/texsurge.js" },
       {
         ...umd,
-        file: "dist/exsurge.min.js",
+        file: "dist/texsurge.min.js",
         plugins: [
           terser({
             ecma: 2017,

@@ -7,7 +7,7 @@
     "allowJs": true,
     "types": ["node", "opentype.js"],
     "paths": {
-      "exsurge": ["../src/index.ts"]
+      "texsurge": ["../src/index.ts"]
     }
   },
   "include": ["**/*.ts"]

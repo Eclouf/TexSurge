@@ -5,92 +5,95 @@
 <h1 align="center">TexSurge-ts</h1>
 
 <p align="center">
-  <em>Rendu de chant grégorien en notation carrée — JavaScript / TypeScript,
-  aligné sur GregorioTeX.</em>
+  <em>Rendering Gregorian chant in square notation — JavaScript / TypeScript,
+  aligned with GregorioTeX.</em>
 </p>
 
 <p align="center">
-  <strong>TexSurge</strong> = contraction de <strong>GregorioTeX</strong> et
-  <strong>exsurge</strong> : le TeX et l'existant JS réunis dans une seule
-  bibliothèque. <strong>TexSurge-ts</strong> est le nom de ce projet — le fork
-  TypeScript d'<a href="https://github.com/bbloomf/exsurge">exsurge</a>
-  (exsurge-ts), qui rend le chant grégorien en SVG à partir de code
-  <a href="https://gregorio-project.github.io">gabc</a>.
+  <strong>TexSurge</strong> = contraction of <strong>GregorioTeX</strong> and
+  <strong>exsurge</strong>: the TeX and the existing JS brought together in a
+  single library. <strong>TexSurge-ts</strong> is the name of this project —
+  the TypeScript fork of <a href="https://github.com/bbloomf/exsurge">exsurge</a>
+  (exsurge-ts), which renders Gregorian chant as SVG from
+  <a href="https://gregorio-project.github.io">gabc</a> code.
 </p>
 
 <p align="center">
-  <strong>Statut : Bêta</strong> — le rendu est fonctionnel et vérifié par
-  ~2100 tests ; l'alignement sur GregorioTeX est en cours (voir
+  <strong>Status: Beta</strong> — rendering is functional and verified by
+  ~2180 tests; alignment with GregorioTeX is ongoing (see
   <a href="avancement.md">avancement.md</a>).
 </p>
 
 ---
 
-## Le site
+## The site
 
-Un mini-site statique dans [`site/`](site/) permet d'essayer la bibliothèque
-dans le navigateur (aucune installation) :
+A small static site in [`site/`](site/) lets you try the library in the
+browser (no installation required):
 
-| Page | Contenu |
+| Page | Content |
 |---|---|
-| [`site/index.html`](site/index.html) | Présentation du projet et état d'avancement par phase (P0–P12 livrés, P13 proposée) |
-| [`site/doc.html`](site/doc.html) | Référence des commandes : distances nommées, visibilité, couleurs, glyphes, convertisseur TeX→exsurge, API d'origine — avec volet latéral |
-| [`site/test.html`](site/test.html) | Banc d'essai : chaque commande `ctxt.gregorio` testable en direct, une par une, avec aperçu SVG immédiat |
-| [`site/distances.html`](site/distances.html) | Les 164 distances nommées : description, commande TeX, héritage exsurge, plage conseillée et aperçu SVG live par distance — régénérer les données avec `node tools/build-distances-data.mjs` |
-| [`site/convert.html`](site/convert.html) | Convertisseur GregorioTeX → exsurge en ligne : collez le `.tex` et les `.gabc`, obtenez `config.js`, `report.md` et un aperçu SVG |
+| [`site/index.html`](site/index.html) | Project overview and per-phase progress status (P0–P13 delivered) |
+| [`site/doc.html`](site/doc.html) | Command reference: named distances, visibility, colors, glyphs, TeX→exsurge converter, original API — with a sidebar |
+| [`site/test.html`](site/test.html) | Test bench: every `ctxt.gregorio` command testable live, one by one, with immediate SVG preview |
+| [`site/distances.html`](site/distances.html) | The 164 named distances: description, TeX command, exsurge binding, recommended range and live SVG preview per distance — regenerate the data with `node tools/build-distances-data.mjs` (and `node tools/build-distances-data-en.mjs` for English) |
+| [`site/convert.html`](site/convert.html) | Online GregorioTeX → exsurge converter: paste the `.tex` and `.gabc` files, get `config.js`, `report.md` and an SVG preview |
 
-Pour le lancer : `npx serve site` (ou n'importe quel serveur statique) puis
-ouvrir `index.html`. `site/exsurge.min.js` est une copie du build UMD —
-le régénérer avec `npm run build:umd` puis copier `dist/exsurge.min.js` et
-son `.map` dans `site/`.
+To run it: `npx serve site` (or any static server) then open `index.html`.
+`site/texsurge.min.js` is a copy of the UMD build — regenerate it with
+`npm run build` then `npm run site:sync` (or copy `dist/texsurge.min.js`
+and its `.map` into `site/`).
 
-## Fonctionnalités
+The whole site is available in French and English: the language is detected
+from `?lang=`, `localStorage` or the browser locale (French fallback), and a
+switcher is injected into each page's navigation.
 
-- **Rendu gabc → SVG** (ou canvas, ou nœud DOM) : portées, neumes, épisses,
-  moras, ictus, lyriques, traductions, NABC, pagination, custodes, clefs.
-- **API `ctxt.gregorio`** : alignement sur les commandes GregorioTeX —
-  **164 distances nommées** (`\grechangedim`, `\grecreatedim`, `\grescaledim`,
-  `\greloadspaceconf`), échelle de portée (`\grechangestaffsize`),
-  épaisseur et visibilité des lignes, `printNotes`/`printSigns`, couleurs
-  (`\gresetlinecolor`, `\gregoriocolor`, `\grebackgroundcolor`), styles par
-  élément, dimensions par ligne (`\grechangenextscorelinedim`), compteurs et
-  substitutions de glyphes.
-- **Distances liées** : les ~20 distances consommées par le layout agissent sur
-  les champs de `ChantContext` (`interSyllabicMultiplier`,
-  `spaceAfterLineClef`, `divisioFinalisSeparation`…) — les modifier par
-  `changeDim` modifie le rendu, et inversement. Les autres distances restent
-  enregistrées pour compatibilité des noms (voir `docs/commandes.md` §8).
-- **Fontes de neumes** : `gregorio.gregorioFont` commute les 6 specs TeX
-  (`greciliae`/`gregorio`/`granapadano` × `-op`) pour les glyphes simples —
-  extraites des TTF GregorioTeX par `tools/gregorio-fonts/` ; la fonte
-  `greextra` (ornements `<v>`) est embarquée en data URI.
-- **Convertisseur TeX → exsurge** : `tools/tex2texsurge` traduit le préambule
-  `.tex` d'une partition GregorioTeX en `config.js` (distances, styles,
-  couleurs, `\gresetspecial`…) et copie le `.gabc` ; le même moteur tourne
-  dans le navigateur sur `site/convert.html`.
-- **NABC** : neumes de Saint-Gall et de Laon (gregall, gresgmodern, grelaon)
-  convertis depuis les fontes de Gregorio.
+## Features
 
-La référence complète des commandes et réglages est dans
-[docs/commandes.md](docs/commandes.md) ; le suivi détaillé de
-l'alignement GregorioTeX est dans [avancement.md](avancement.md) et
+- **gabc → SVG rendering** (or canvas, or DOM node): staves, neumes, episemata,
+  morae, ictus, lyrics, translations, NABC, pagination, custodes, clefs.
+- **`ctxt.gregorio` API**: alignment with GregorioTeX commands —
+  **164 named distances** (`\grechangedim`, `\grecreatedim`, `\grescaledim`,
+  `\greloadspaceconf`), staff scale (`\grechangestaffsize`),
+  line thickness and visibility, `printNotes`/`printSigns`, colors
+  (`\gresetlinecolor`, `\gregoriocolor`, `\grebackgroundcolor`), per-element
+  styles, per-line dimensions (`\grechangenextscorelinedim`), counters and
+  glyph substitutions.
+- **Bound distances**: the ~20 distances consumed by the layout act on
+  `ChantContext` fields (`interSyllabicMultiplier`,
+  `spaceAfterLineClef`, `divisioFinalisSeparation`…) — changing them via
+  `changeDim` changes the rendering, and vice versa. The other distances
+  remain registered for name compatibility (see `docs/commandes.md` §8).
+- **Neume fonts**: `gregorio.gregorioFont` switches the 6 TeX specs
+  (`greciliae`/`gregorio`/`granapadano` × `-op`) for simple glyphs —
+  extracted from the GregorioTeX TTFs by `tools/gregorio-fonts/`; the
+  `greextra` font (ornaments `<v>`) is embedded as a data URI.
+- **TeX → exsurge converter**: `tools/tex2texsurge` translates the `.tex`
+  preamble of a GregorioTeX score into a `config.js` (distances, styles,
+  colors, `\gresetspecial`…) and copies the `.gabc`; the same engine runs
+  in the browser on `site/convert.html`.
+- **NABC**: St. Gall and Laon neumes (gregall, gresgmodern, grelaon)
+  converted from Gregorio's fonts.
+
+The full reference of commands and settings is in
+[docs/commandes.md](docs/commandes.md); the detailed GregorioTeX alignment
+tracking is in [avancement.md](avancement.md) and
 [comparaison-commandes-et-plan.md](comparaison-commandes-et-plan.md).
 
 ## Synopsis
 
-TexSurge-ts permet aux développeurs de créer des images SVG de notation
-carrée à partir de code gabc. Ces SVG peuvent être insérés dans le DOM ou
-utilisés pour la présentation.
+TexSurge-ts lets developers create square-notation SVG images from gabc
+code. These SVGs can be inserted into the DOM or used for presentation.
 
-### Exemple de code
+### Code example
 
-D'abord, créer un `ChantContext` qui contient les réglages de rendu :
+First, create a `ChantContext` holding the rendering settings:
 
 ```javascript
 var ctxt = new exsurge.ChantContext();
 ```
 
-Puis, créer un `ChantScore` depuis du code gabc :
+Then, create a `ChantScore` from gabc code:
 
 ```javascript
 var gabc = "(f3) EC(ce!fg)CE(f) *(,) ad(fe~)vé(f!gwhf)nit(f) (,)"
@@ -98,7 +101,7 @@ var mappings = exsurge.Gabc.createMappingsFromSource(ctxt, gabc);
 var score = new exsurge.ChantScore(ctxt, mappings, true);
 ```
 
-Enfin, laisser le `ChantScore` gérer la mise en page et utiliser le SVG :
+Finally, let the `ChantScore` handle layout and use the SVG:
 
 ```javascript
 // perform layout on the chant
@@ -114,202 +117,194 @@ score.performLayout(ctxt, function() {
 });
 ```
 
-### Commandes GregorioTeX
+### GregorioTeX commands
 
-Les commandes `ctxt.gregorio` reprennent la syntaxe TeX de Gregorio. Par
-exemple, `\grechangestaffsize{20}` en TeX correspond à :
+The `ctxt.gregorio` commands mirror Gregorio's TeX syntax. For example,
+`\grechangestaffsize{20}` in TeX corresponds to:
 
 ```javascript
-ctxt.gregorio.staffSize = 20;   // taille de portée en 17èmes (17 = défaut)
+ctxt.gregorio.staffSize = 20;   // staff size in seventeenths (17 = default)
 ```
 
-et `\grechangedim{largerspace}{0.3cm}` à :
+and `\grechangedim{largerspace}{0.3cm}` to:
 
 ```javascript
 ctxt.gregorio.changeDim("largerspace", "0.3cm");
 ```
 
-Les valeurs acceptées sont les intervalles de portée (nombres), les longueurs
-TeX (`"0.3cm"`, `"14.5pt"`, `"1ex"` — glue `plus`/`minus` ignoré) et les
-longueurs absolues `"12px"` pour les distances fixes.
+Accepted values are staff intervals (numbers), TeX lengths
+(`"0.3cm"`, `"14.5pt"`, `"1ex"` — `plus`/`minus` glue ignored) and absolute
+`"12px"` lengths for fixed distances.
 
-### Neumes NABC (Saint-Gall / Laon)
+### NABC neumes (St. Gall / Laon)
 
-TexSurge-ts dessine le NABC de Gregorio — les neumes de Saint-Gall ou de Laon
-que le gabc avec un en-tête `nabc-lines` place après les `|` dans les notes,
-au-dessus de la portée (et une seconde ligne en dessous), à condition de lui
-donner une fonte. Les fontes sont converties de Gregorio : gregall et
-gresgmodern pour les neumes de Saint-Gall, grelaon pour ceux de Laon. Elles
-sont sous licence SIL Open Font License (voir plus bas), donc absentes du
-bundle : importez-les depuis `exsurge-ts/nabc-gregall`,
-`exsurge-ts/nabc-gresgmodern` ou `exsurge-ts/nabc-grelaon`, ou chargez
-`dist/nabc-gregall.min.js` (et ainsi de suite) après exsurge, ce qui définit
-`exsurgeNabcGregall` (et ainsi de suite).
+TexSurge-ts draws Gregorio's NABC — the St. Gall or Laon neumes that gabc
+with a `nabc-lines` header places after the `|` in notes, above the staff
+(and a second line below), provided it is given a font. The fonts are
+converted from Gregorio: gregall and gresgmodern for the St. Gall neumes,
+grelaon for the Laon ones. They are under the SIL Open Font License (see
+below), so they are absent from the bundle: import them from
+`texsurge/nabc-gregall`, `texsurge/nabc-gresgmodern` or
+`texsurge/nabc-grelaon`, or load `dist/nabc-gregall.min.js` (and so on)
+after texsurge, which defines `exsurgeNabcGregall` (and so on).
 
 ```javascript
-import { gregall } from "exsurge-ts/nabc-gregall";
+import { gregall } from "texsurge/nabc-gregall";
 
 ctxt.nabcFonts = [gregall];
 var gabc = "nabc-lines: 1;\n%%\n(f3) AL(ef~|ta>)le(fg/hggf|peclhgpi)lú(ef~|ta>)ia.(f.|ta-) (,)";
 ```
 
-`ctxt.nabcSize`, `ctxt.nabcAlignment` et `ctxt.nabcVisibility` changent sa
-taille, son alignement avec les notes et la visibilité de chaque ligne, comme
-les `\gresetnabcfont`, `\gresetnabcalignment` et `\gresetnabc` de Gregorio.
+`ctxt.nabcSize`, `ctxt.nabcAlignment` and `ctxt.nabcVisibility` change its
+size, its alignment with the notes and the visibility of each line, like
+Gregorio's `\gresetnabcfont`, `\gresetnabcalignment` and `\gresetnabc`.
 
 ## Motivation
 
-Très peu de logiciels de gravure de chant conviennent aux développeurs.
-TexSurge-ts permet aux développeurs web d'insérer du chant soigné dans leur
-workflow avec la simplicité d'un peu de JavaScript — et d'aligner le résultat
-sur GregorioTeX, la référence.
+Very few chant engraving tools suit developers. TexSurge-ts lets web
+developers insert polished chant into their workflow with the simplicity of
+a little JavaScript — and align the result with GregorioTeX, the reference.
 
-## Stack technique
+## Tech stack
 
-- **TypeScript** (~6.0) — toute la bibliothèque dans `src/`.
-- **Rollup** + `@rollup/plugin-typescript` + `@rollup/plugin-terser` — bundle
-  UMD minifié (`dist/exsurge.min.js`) ; `tsc` produit les modules ES et les
-  typages (`dist/esm/`).
-- **Vitest** + **jsdom** — tests unitaires et golden tests SVG/canvas.
+- **TypeScript** (~6.0) — the whole library in `src/`.
+- **Rollup** + `@rollup/plugin-typescript` + `@rollup/plugin-terser` —
+  minified UMD bundle (`dist/texsurge.min.js`); `tsc` produces the ES
+  modules and typings (`dist/esm/`).
+- **Vitest** + **jsdom** — unit tests and SVG/canvas golden tests.
 - **ESLint** + **typescript-eslint** — lint.
-- **fontkit** / **opentype.js** — mesure des largeurs de texte et conversion
-  des fontes NABC (`tools/convert-nabc-font.mjs`).
-- **Python + fontTools** — extraction des glyphes des fontes GregorioTeX
-  (`tools/gregorio-fonts/`) et conversion TTF → modules TS.
-- **tslib**, **conventional-changelog-cli** — runtime helpers et génération
-  du CHANGELOG.
-- Site statique (`site/`) sans framework : HTML/CSS/JS vanilla, dont le
-  moteur de conversion `site/tex2texsurge-core.js` partagé avec
+- **fontkit** / **opentype.js** — text width measurement and NABC font
+  conversion (`tools/convert-nabc-font.mjs`).
+- **Python + fontTools** — glyph extraction from the GregorioTeX fonts
+  (`tools/gregorio-fonts/`) and TTF → TS module conversion.
+- **tslib**, **conventional-changelog-cli** — runtime helpers and CHANGELOG
+  generation.
+- Static site (`site/`) with no framework: vanilla HTML/CSS/JS, including
+  the `site/tex2texsurge-core.js` conversion engine shared with
   `tools/tex2texsurge`.
 
-## Installation développeur
+## Developer installation
 
-TexSurge-ts est écrit en TypeScript dans `src/`. Après avoir récupéré le
-dépôt, un simple `npm` suffit à le construire :
+TexSurge-ts is written in TypeScript in `src/`. After cloning the
+repository, a plain `npm` is enough to build it:
 
 ```
 npm install
 npm run build
 ```
 
-Cela produit :
+This produces:
 
-- `dist/esm/` : modules ES avec leurs typages, pointés par `module` et `types`
-- `dist/exsurge.min.js` : bundle UMD minifié, pointé par `main` (et
-  `dist/exsurge.js`, le même non minifié)
-- `dist/nabc-gregall.min.js`, `dist/nabc-gresgmodern.min.js` et
-  `dist/nabc-grelaon.min.js` (et `dist/esm/nabc/`) : les glyphes du NABC de
-  Gregorio, hors du bundle principal, pointés par les entry points
-  `exsurge-ts/nabc-*` (voir la licence ci-dessous)
+- `dist/esm/` : ES modules with their typings, pointed to by `module` and `types`
+- `dist/texsurge.min.js` : minified UMD bundle, pointed to by `main` (and
+  `dist/texsurge.js`, the same unminified)
+- `dist/nabc-gregall.min.js`, `dist/nabc-gresgmodern.min.js` and
+  `dist/nabc-grelaon.min.js` (and `dist/esm/nabc/`) : Gregorio's NABC
+  glyphs, outside the main bundle, pointed to by the `texsurge/nabc-*`
+  entry points (see the license below)
 
-`src/nabc/` est converti depuis les fontes de
-[Gregorio](https://github.com/gregorio-project/gregorio) par
+`src/nabc/` is converted from
+[Gregorio](https://github.com/gregorio-project/gregorio)'s fonts by
 `tools/convert-nabc-font.mjs`.
 
-Alternativement, `npm run dev` surveille et reconstruit le bundle UMD à
-chaque sauvegarde. `test/index.html` est une page pour essayer TexSurge-ts
-dans un navigateur une fois construit ; `site/test.html` est le banc d'essai
-moderne (recommandé).
+Alternatively, `npm run dev` watches and rebuilds the UMD bundle on every
+save. `test/index.html` is a page to try TexSurge-ts in a browser once
+built; `site/test.html` is the modern test bench (recommended).
 
-## Référence API
+## API reference
 
-La référence complète des commandes et réglages — l'API JavaScript
-d'origine et les commandes alignées GregorioTeX (`\grechangedim`,
-`\gresetlines`, couleurs, dimensions par ligne, glyphes…) — est dans
-[docs/commandes.md](docs/commandes.md), avec la table complète des 164
-distances nommées modifiables, et résumée dans
-[site/doc.html](site/doc.html).
+The full reference of commands and settings — the original JavaScript API
+and the GregorioTeX-aligned commands (`\grechangedim`, `\gresetlines`,
+colors, per-line dimensions, glyphs…) — is in
+[docs/commandes.md](docs/commandes.md), with the complete table of the 164
+modifiable named distances, and summarized in [site/doc.html](site/doc.html).
 
-### Hauteurs chantées lors des changements de clef
+### Sung pitches on clef changes
 
-`score.getPlaybackPitches()` retourne une `Map<Note, number>` de la hauteur
-chantée de chaque note, en demi-tons. Les clients de lecture devraient
-l'utiliser pour le son comme pour la tessiture, plutôt que le `pitch.toInt()`
-écrit des notes : les deux diffèrent d'une octave après un changement entre
-clef de C et clef de F.
+`score.getPlaybackPitches()` returns a `Map<Note, number>` of each note's
+sung pitch, in semitones. Playback clients should use it for both sound and
+tessitura rather than the written `pitch.toInt()`: the two differ by an
+octave after a change between C clef and F clef.
 
-La notation ne dit pas comment les octaves des deux clefs se rapportent ; le
-custos avant le changement le fait. La première note après le premier tel
-changement d'un score est donc chantée là où ce custos la montre, sous la clef
-avec laquelle le custos est dessiné :
+Notation does not say how the octaves of the two clefs relate; the custos
+before the change does. The first note after the first such change in a
+score is therefore sung where that custos shows it, under the clef with
+which the custos is drawn:
 
-- là où un custos explicite (`(a+::f3)`) est écrit, s'il est sur cette note ;
-- sinon là où un custos automatique (`z0`) est placé, qu'il soit écrit ou non.
-  C'est la position de portée de la note elle-même (le Fa de la clef de F
-  étant compté comme celui au-dessus du Do de la clef de C, comme Gregorio le
-  compte), ou une octave plus proche quand cela dépasse l'endroit où un custos
-  est dessiné.
+- where an explicit custos (`(a+::f3)`) is written, if it is on that note;
+- otherwise where an automatic custos (`z0`) is placed, whether written or
+  not. That is the staff position of the note itself (the F of the F clef
+  being counted as the one above the C of the C clef, as Gregorio counts
+  it), or an octave closer when that goes beyond where a custos is drawn.
 
-Le custos d'un changement est le dernier avant lui. Un custos automatique
-après un explicite est celui du changement : l'explicite d'avant, qui sert à
-autre chose, n'est pas regardé — dans `(::h+) <nlba>*~Et introíbit.</nlba>()
-(Zz0f3)`, `h+` montre où commence le retour, et le verset après lui est chanté
-là où le `z0` montre sa première note.
+The custos of a change is the last one before it. An automatic custos after
+an explicit one is that of the change: the earlier explicit one, which
+serves another purpose, is not looked at — in `(::h+) <nlba>*~Et
+introíbit.</nlba>() (Zz0f3)`, `h+` shows where the return begins, and the
+verse after it is sung where the `z0` shows its first note.
 
-Chaque type de clef garde ensuite son octave lors des changements suivants,
-si bien qu'un antienne qui revient après son verset est chanté comme avant,
-sauf si un custos explicite montre une autre octave. Les changements entre
-clefs de même type, et vers d'autres clefs, sont chantés tels qu'écrits.
+Each clef type then keeps its octave on later changes, so an antiphon that
+returns after its verse is sung as before, unless an explicit custos shows
+another octave. Changes between clefs of the same type, and to other clefs,
+are sung as written.
 
-Rien n'est modifié dans le score : notes écrites, altérations et custodes sont
-ce qu'ils seraient sinon, et les hauteurs n'ont besoin d'aucune mise en page.
-Rappeler la méthode après `Gabc.updateMappingsFromSource()` et
+Nothing is modified in the score: written notes, accidentals and custodes
+are what they would otherwise be, and the pitches need no layout. Call the
+method again after `Gabc.updateMappingsFromSource()` and
 `score.updateNotations()`.
 
 ## Tests
 
-`npm test` lint le code, vérifie les types et lance les tests (avec
-[Vitest](https://vitest.dev)). `npm run test:watch` relance les tests à
-chaque changement de fichier.
+`npm test` lints the code, checks the types and runs the tests (with
+[Vitest](https://vitest.dev)). `npm run test:watch` reruns the tests on
+every file change.
 
-Les golden tests (`test/golden/`) dessinent un ensemble de gabc — chaque genre
-de notation, de signe et de texte, et les réglages qui changent la mise en
-page — de toutes les façons dont TexSurge-ts peut dessiner : la chaîne svg,
-l'arbre svg, les nœuds DOM svg et sur canvas. Ils comparent le rendu aux
-snapshots de `test/golden/__snapshots__/`, de même que les tests du bundle
-minifié et des modules ES (`test/bundle.test.ts`), qui construisent
-TexSurge-ts tel qu'il est publié. Après un changement qui modifie le rendu,
-relire les changements de snapshots et les mettre à jour avec
-`npx vitest -u`.
+The golden tests (`test/golden/`) draw a set of gabc — every kind of
+notation, sign and text, and the settings that change the layout — in all
+the ways TexSurge-ts can draw: the svg string, the svg tree, the svg DOM
+nodes and on canvas. They compare the rendering against the snapshots in
+`test/golden/__snapshots__/`, as do the tests of the minified bundle and ES
+modules (`test/bundle.test.ts`), which build TexSurge-ts as it is
+published. After a change that alters the rendering, review the snapshot
+diffs and update them with `npx vitest -u`.
 
-`npm run test:reference` compare ce que la source dessine avec ce qu'une
-autre version dessinait, sur les golden tests à d'autres largeurs et sur du
-gabc aléatoire, ex. `EXSURGE_REFERENCE=v1.30.1 npm run test:reference`.
+`npm run test:reference` compares what the source draws with what another
+version drew, on the golden tests at other widths and on random gabc, e.g.
+`EXSURGE_REFERENCE=v1.30.1 npm run test:reference`.
 
-`npm run bench` mesure le temps de parsing, de mise en page et de dessin d'un
-svg.
+`npm run bench` measures the time to parse, lay out and draw an svg.
 
-## Contributeurs
+## Contributors
 
-Ce projet est un fork de [bbloomf/exsurge](https://github.com/bbloomf/exsurge)
-par Benjamin Bloomfield, avec ajout de l'API d'alignement GregorioTeX
-(`ctxt.gregorio`), du registre de distances nommées et du site de test.
+This project is a fork of [bbloomf/exsurge](https://github.com/bbloomf/exsurge)
+by Benjamin Bloomfield, with the addition of the GregorioTeX alignment API
+(`ctxt.gregorio`), the named-distance registry and the test site.
 
-## Licence
+## License
 
-Licence MIT : http://adampritchard.mit-license.org/ ou voir
-[le fichier `LICENSE`](LICENSE) — couvre tout le code de TexSurge-ts.
+MIT license: http://adampritchard.mit-license.org/ or see
+[the `LICENSE` file](LICENSE) — covers all of TexSurge-ts's code.
 
-Les glyphes du NABC dans `src/nabc/` (et ce qui en est construit :
-`dist/esm/nabc/`, les bundles `dist/nabc-*.min.js` et les entry points
-`exsurge-ts/nabc-*`) sont convertis des fontes gregall, gresgmodern et
-grelaon de Gregorio, copyright © 2014–2026 Jakub Jelinek et
-© 2011 Association Saint-Benoît, Notre-Dame de Bellaigue, et sont sous
-licence SIL Open Font License 1.1, pas sous licence MIT : voir
-[le fichier `LICENSE-OFL.txt`](LICENSE-OFL.txt). Le texte complet de l'OFL est
-aussi en en-tête de chaque fichier `src/nabc/*.ts`, et `package.json` déclare
+The NABC glyphs in `src/nabc/` (and what is built from them:
+`dist/esm/nabc/`, the `dist/nabc-*.min.js` bundles and the
+`texsurge/nabc-*` entry points) are converted from Gregorio's gregall,
+gresgmodern and grelaon fonts, copyright © 2014–2026 Jakub Jelinek and
+© 2011 Association Saint-Benoît, Notre-Dame de Bellaigue, and are under the
+SIL Open Font License 1.1, not the MIT license: see
+[the `LICENSE-OFL.txt` file](LICENSE-OFL.txt). The full OFL text is also at
+the top of each `src/nabc/*.ts` file, and `package.json` declares
 `"license": "MIT AND OFL-1.1"`.
 
-Même régime pour `src/gregorioFonts/` : les contours de glyphes des modules
-`greciliae`, `gregorio` et `granapadano` (et variantes `-op`, tables
-`hole`/`hollow`) sont **extraits** des fontes TTF GregorioTeX par
-`tools/gregorio-fonts/` (fontTools) — même licence OFL-1.1 que les fontes
-sources ; `src/greextraFont.ts` embarque la fonte `greextra.ttf` en data URI
-sous la même licence.
+Same regime for `src/gregorioFonts/`: the glyph outlines of the
+`greciliae`, `gregorio` and `granapadano` modules (and `-op` variants,
+`hole`/`hollow` tables) are **extracted** from the GregorioTeX TTF fonts by
+`tools/gregorio-fonts/` (fontTools) — same OFL-1.1 license as the source
+fonts; `src/greextraFont.ts` embeds the `greextra.ttf` font as a data URI
+under the same license.
 
-Côté GregorioTeX : seules des **données factuelles** ont été reprises pour
-l'API `ctxt.gregorio` — les noms de distances et leurs valeurs par défaut
-issues de `gsp-default.tex`, ainsi que la sémantique des commandes `\gre…`.
-Aucun code TeX n'est copié dans le dépôt ; les valeurs numériques ne sont pas
-une expression protégeable. GregorioTeX est lui-même sous licence GPL, mais
-ces faits ne créent pas d'obligation de copyleft sur TexSurge-ts.
+On the GregorioTeX side: only **factual data** was taken for the
+`ctxt.gregorio` API — the distance names and their default values from
+`gsp-default.tex`, along with the semantics of the `\gre…` commands. No TeX
+code is copied into the repository; the numeric values are not a
+copyrightable expression. GregorioTeX itself is under the GPL license, but
+these facts create no copyleft obligation on TexSurge-ts.

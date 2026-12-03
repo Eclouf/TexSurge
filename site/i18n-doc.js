@@ -29,6 +29,7 @@ window.TEX_I18N_PAGE = {
     "doc.toc.s7portee": "Portée, lignes & NABC",
     "doc.toc.s7score": "Score & rendu",
     "doc.toc.s8": "8. Sans équivalent TeX",
+    "doc.toc.s9": "9. Convertisseur",
 
     // ---- intro ----
     "doc.main.h1": "Commandes et réglages de TexSurge-ts",
@@ -583,6 +584,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     "doc.toc.s7portee": "Staff, lines & NABC",
     "doc.toc.s7score": "Score & rendering",
     "doc.toc.s8": "8. No TeX equivalent",
+    "doc.toc.s9": "9. Converter",
 
     // ---- intro ----
     "doc.main.h1": "TexSurge-ts commands and settings",

@@ -22,7 +22,7 @@ const root = resolve(__dirname, "..");
 const tsc = join(root, "node_modules/typescript/bin/tsc");
 // in the project (rather than node_modules) so that its ES modules are loaded as such
 const buildDir = join(root, "test/.build");
-const minifiedBundle = join(buildDir, "exsurge.min.js");
+const minifiedBundle = join(buildDir, "texsurge.min.js");
 // the bundle of a NABC font's glyphs, as in dist/nabc-<font>.min.js
 const nabcBundle = (font: string) => join(buildDir, `nabc-${font}.min.js`);
 // rendered separately, as test/golden renders them.  (createSvgTree() used
@@ -38,7 +38,7 @@ beforeAll(async () => {
     execFileSync(process.execPath, [tsc, "-p", project, "--outDir", join(buildDir, "esm")], { cwd: root });
   const [config, ...nabcConfigs] = rollupConfig as RollupOptions[];
   const bundle = await rollup({ ...config, onwarn: () => {} });
-  // the minified build, as in dist/exsurge.min.js
+  // the minified build, as in dist/texsurge.min.js
   const outputs = config.output as OutputOptions[];
   await bundle.write({ ...outputs.find((output) => /min\.js$/.test(output.file!))!, file: minifiedBundle });
   await bundle.close();
@@ -107,7 +107,7 @@ describe("the published builds", () => {
     }
   });
 
-  it("publishes each NABC font as exsurge-ts/nabc-<font>, pointing at its builds", () => {
+  it("publishes each NABC font as texsurge/nabc-<font>, pointing at its builds", () => {
     const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
     const [, ...nabcConfigs] = rollupConfig as RollupOptions[];
     nabcFonts.forEach((font, i) => {

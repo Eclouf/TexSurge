@@ -1,4 +1,4 @@
-// Gregorio's NABC fonts, by name, as exsurge-ts/nabc-<name> publishes them
+// Gregorio's NABC fonts, by name, as texsurge/nabc-<name> publishes them
 // (see rollup.config.mjs, whose nabcFonts test/bundle.test.ts builds)
 
 import { gregall } from "../../src/nabc/gregall";

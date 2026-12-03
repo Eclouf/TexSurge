@@ -4,7 +4,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "skipLibCheck": false,
-    "paths": { "exsurge": ["./.build/esm/index.d.ts"] }
+    "paths": { "texsurge": ["./.build/esm/index.d.ts"] }
   },
   "include": ["types.ts"]
 }

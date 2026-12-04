@@ -576,8 +576,12 @@ describe('An annotation above the notes beside a drop cap', function() {
       var { score } = await render(Exsurge, annotated.gabc, {
         width: 600,
         useDropCap: true,
-        // (an annotation tall enough to reach above the notes)
-        setupContext: (ctxt) => (ctxt.textStyles.annotation.size = 30),
+        // (an annotation tall enough to reach above the notes, at TeX's
+        // default raise of 0 rather than -0.2cm)
+        setupContext: (ctxt) => {
+          ctxt.textStyles.annotation.size = 30;
+          ctxt.gregorio.changeDim("annotationraise", "0cm");
+        },
         setupScore: withAnnotation ? annotated.setupScore : undefined
       }, []);
       return score.lines[0].notationBounds;

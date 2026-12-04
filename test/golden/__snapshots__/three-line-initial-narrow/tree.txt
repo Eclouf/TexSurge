@@ -32,10 +32,10 @@
         <tspan source-index=0 style={} className=undefined>
           "I"
       < (no props)>
-        <text source-index=undefined x=35.83933333333333 y=-35.96333333333333 style={} source=<Annotation elementIndex=0> className="annotation" textAnchor="middle" source-gabc="Ad Introitum">
+        <text source-index=undefined x=35.83933333333333 y=-27.25801208672446 style={} source=<Annotation elementIndex=0> className="annotation" textAnchor="middle" source-gabc="Ad Introitum">
           <tspan source-index=0 style={} className=undefined>
             "Ad Introitum"
-        <text source-index=undefined x=35.83933333333333 y=-25.349999999999998 style={} source=<Annotation elementIndex=1> className="annotation" textAnchor="middle" source-gabc="Tonus VIII">
+        <text source-index=undefined x=35.83933333333333 y=-17.135015108405575 style={} source=<Annotation elementIndex=1> className="annotation" textAnchor="middle" source-gabc="Tonus VIII">
           <tspan source-index=0 style={} className=undefined>
             "Tonus VIII"
       <g transform="translate(71.67866666666666,0)" source=<DoClef sourceIndex=1 elementIndex=-1> className="ChantNotationElement DoClef" source-gabc="c4">

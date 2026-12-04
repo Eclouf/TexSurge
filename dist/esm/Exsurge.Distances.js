@@ -13,238 +13,238 @@ import { resolveColor } from "./colors.js";
 // the bound distances, with the fields that hold them today
 const space = (name, tex, value, field, scalable) => ({ name, tex, value, field, scalable });
 /**
- * GregorioTeX's named distances and their defaults (GregorioTeX 4.2.0's
- * gsp-default.tex; the 6.x additions noted in ANALYSE_GREGORIOTEX.md are left
- * out).  Only the distances marked with a field change what exsurge draws
- * today; the rest are kept so that changedim()/createDim() accept Gregorio's
- * names before their layout uses exist.
+ * GregorioTeX's named distances and their defaults (GregorioTeX 6.2.0's
+ * gsp-default.tex).  Only the distances marked with a field change what
+ * exsurge draws today; the rest are kept so that changedim()/createDim()
+ * accept Gregorio's names before their layout uses exist.
  */
 export const GREGORIO_SPACES = [
     // the distances bound to ChantContext fields, with exsurge's current
     // defaults (in staff intervals) rather than TeX's
-    space("intersyllablespacenotes", "0.24cm", 1.25, {
+    space("intersyllablespacenotes", "0.24 cm", 1.25, {
         name: "interSyllabicMultiplier",
         unit: "intraNeumeSpacing"
     }),
-    space("interwordspacenotes", "0.27cm plus 0.15cm minus 0.05cm", 0.5, {
+    space("interwordspacenotes", "0.29 cm plus 0.05 cm minus 0.05 cm", 0.5, {
         name: "interVerbalMultiplier",
         unit: "intraNeumeSpacing"
     }),
-    space("alterationspace", "0.07747cm", 1.0, {
+    space("alterationspace", "0.07747 cm", 1.0, {
         name: "accidentalSpaceMultiplier",
         unit: "intraNeumeSpacing"
     }),
     // (spaceabovelines is the margin above a line's staff, the \vskip inside
     // each system's box in TeX; the gap between two systems has no TeX
     // distance of its own, it's paragraph glue)
-    space("spaceabovelines", "0.45576cm plus 0.36461cm minus 0.09114cm", 2, {
+    space("spaceabovelines", "0 cm", 2, {
         name: "minSpaceAboveStaff",
         unit: "staffIntervals"
     }),
     // the rest of gsp-default.tex's distances, for changedim() to accept
-    space("interglyphspace", "0.06927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("interelementspace", "0.06927cm plus 0.00182cm minus 0.00363cm", undefined, undefined),
-    space("largerspace", "0.10938cm plus 0.01822cm minus 0.00911cm", undefined, undefined),
-    space("halfspace", "0.03463cm plus 0.00091cm minus 0.00182cm", undefined, undefined),
-    space("glyphspace", "0.21877cm plus 0.01822cm minus 0.01822cm", undefined, undefined),
-    space("zerowidthspace", "0cm", undefined, undefined),
-    space("clefflatspace", "0.05469cm plus 0.00638cm minus 0.00638cm", undefined, undefined),
-    space("beforealterationspace", "0.1cm", undefined, undefined),
-    space("beforelowchoralsignspace", "0.04556cm plus 0.00638cm minus 0.00638cm", undefined, undefined),
-    space("spaceafterlineclef", "0.27345cm plus 0.14584cm minus 0.01367cm", 1.25, {
+    space("interglyphspace", "0.06927 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("interelementspace", "0.06927 cm plus 0.00182 cm minus 0.00363 cm", undefined, undefined),
+    space("largerspace", "0.10938 cm plus 0.01822 cm minus 0.00911 cm", undefined, undefined),
+    space("halfspace", "0.03463 cm plus 0.00091 cm minus 0.00182 cm", undefined, undefined),
+    space("glyphspace", "0.21877 cm plus 0.01822 cm minus 0.01822 cm", undefined, undefined),
+    space("zerowidthspace", "0 cm", undefined, undefined),
+    space("clefflatspace", "0.05469 cm plus 0.00638 cm minus 0.00638 cm", undefined, undefined),
+    space("beforealterationspace", "0.1 cm", undefined, undefined),
+    space("beforelowchoralsignspace", "0.04556 cm plus 0.00638 cm minus 0.00638 cm", undefined, undefined),
+    space("spaceafterlineclef", "0.23 cm plus 0 cm minus 0.01367 cm", 1.25, {
         name: "spaceAfterLineClef",
         unit: "staffIntervals"
     }),
-    space("shortspaceafterlineclef", "0.2cm plus 0.2cm minus 0.01367cm", undefined, undefined),
-    space("afterclefnospace", "0cm plus 0.27345cm", undefined, undefined),
-    space("noclefspace", "0.1cm", undefined, undefined),
-    space("clefchangespace", "0.27345cm plus 0.14584cm minus 0.01367cm", 1.25, {
+    space("shortspaceafterlineclef", "0.18 cm plus 0 cm minus 0.01367 cm", undefined, undefined),
+    space("afterclefnospace", "0 cm plus 0.27345 cm minus 0 cm", undefined, undefined),
+    space("noclefspace", "0.1 cm", undefined, undefined),
+    space("clefchangespace", "0.27345 cm plus 0.14584 cm minus 0.01367 cm", 1.25, {
         name: "clefChangeSpace",
         unit: "staffIntervals"
     }),
     space("intersyllablespacestretchhyphen", "0cm plus 0.05cm", undefined, undefined),
-    space("interwordspacetext", "1ex plus 0.15cm minus 0.05cm", undefined, undefined),
-    space("intersyllablespacenotes@alteration", "0.1cm", undefined, undefined),
-    space("interwordspacenotes@alteration", "0.1cm plus 0.07cm minus 0.01cm", undefined, undefined),
-    space("interwordspacenotes@euouae", "0.19cm plus 0.1cm minus 0.05cm", undefined, undefined),
-    space("interwordspacetext@euouae", "0.8ex plus 0.1cm minus 0.05cm", undefined, undefined),
-    space("bitrivirspace", "0.06927cm plus 0.00182cm minus 0.00546cm", undefined, undefined),
-    space("bitristrospace", "0.06927cm plus 0.00182cm minus 0.00546cm", undefined, undefined),
-    space("maximumspacewithoutdash", "0cm", undefined, undefined),
-    space("spacebeforesigns", "0.05cm plus 0.004cm minus 0.004cm", undefined, undefined),
-    space("spaceaftersigns", "0.08203cm plus 0.0082cm minus 0.0082cm", undefined, undefined),
-    space("moraadjustment", "0.05cm", undefined, undefined),
-    space("moraadjustmentbar", "0cm", undefined, undefined),
-    space("alterationadjustmentbar", "0.07cm", undefined, undefined),
-    space("additionallineswidth", "0.14584cm", 1.0157, {
+    space("interwordspacetext", "0.17 cm plus 0.05 cm minus 0.05 cm", undefined, undefined),
+    space("intersyllablespacenotes@alteration", "0.1 cm", undefined, undefined),
+    space("interwordspacenotes@alteration", "0.1 cm plus 0.07 cm minus 0.01 cm", undefined, undefined),
+    space("interwordspacenotes@euouae", "0.23 cm plus 0.1 cm minus 0.05 cm", undefined, undefined),
+    space("interwordspacetext@euouae", "0.21 cm plus 0.1 cm minus 0.05 cm", undefined, undefined),
+    space("bitrivirspace", "0.06927 cm plus 0.00182 cm minus 0.00546 cm", undefined, undefined),
+    space("bitristrospace", "0.06927 cm plus 0.00182 cm minus 0.00546 cm", undefined, undefined),
+    space("maximumspacewithoutdash", "0 cm", undefined, undefined),
+    space("spacebeforesigns", "0.050 cm", undefined, undefined),
+    space("spaceaftersigns", "0.08203 cm plus 0.0082 cm minus 0.0082 cm", undefined, undefined),
+    space("moraadjustment", "0.050 cm", undefined, undefined),
+    space("moraadjustmentbar", "0.050 cm", undefined, undefined),
+    space("alterationadjustmentbar", "0.07 cm", undefined, undefined),
+    space("additionallineswidth", "0.14584 cm", 1.0157, {
         name: "ledgerLineOverhang",
         unit: "staffIntervals"
     }),
-    space("additionalcustoslineswidth", "0.09114cm", 0.6347, {
+    space("additionalcustoslineswidth", "0.09114 cm", 0.6347, {
         name: "custosLedgerLineOverhang",
         unit: "staffIntervals"
     }),
-    space("spacebeforeinlinecustos", "0.10938cm plus 0.01822cm minus 0.00911cm", 1.25, {
+    space("spacebeforeinlinecustos", "0.10938 cm plus 0.01822 cm minus 0.00911 cm", 1.25, {
         name: "spaceBeforeInlineCustos",
         unit: "staffIntervals"
     }),
-    space("spacebeforeeolcustos", "0.3cm", 0, {
+    space("spacebeforeeolcustos", "0.23 cm plus 0 cm minus 0 cm", 0, {
         name: "spaceBeforeEolCustos",
         unit: "staffIntervals"
     }), // 6.x: 0.23cm
-    space("afterinitialshift", "0.2457cm", undefined, undefined),
-    space("beforeinitialshift", "0.2457cm", undefined, undefined),
-    space("manualinitialwidth", "0cm", undefined, undefined),
-    space("minimalspaceatlinebeginning", "0.05cm", undefined, undefined),
-    space("initialraise", "0cm", undefined, undefined),
-    space("annotationseparation", "0.05cm", undefined, undefined),
-    space("annotationraise", "0cm", undefined, undefined),
-    space("commentaryseparation", "0.05cm", undefined, undefined),
-    space("commentaryraise", "0.2cm", undefined, undefined),
-    space("choralsigndownshift", "0.00911cm", undefined, undefined),
-    space("choralsignupshift", "0.04556cm", undefined, undefined),
-    space("translationheight", "0.5cm", undefined, undefined),
+    space("afterinitialshift", "0.2 cm", undefined, undefined),
+    space("beforeinitialshift", "0.2 cm", undefined, undefined),
+    space("manualinitialwidth", "0 cm", undefined, undefined),
+    space("minimalspaceatlinebeginning", "0.05 cm", undefined, undefined),
+    space("initialraise", "0 cm", undefined, undefined),
+    space("annotationseparation", "0.05 cm", undefined, undefined),
+    space("annotationraise", "-0.2 cm", undefined, undefined),
+    space("commentaryseparation", "0.05 cm", undefined, undefined),
+    space("commentaryraise", "0.17351 cm", undefined, undefined),
+    space("choralsigndownshift", "0.00911 cm", undefined, undefined),
+    space("choralsignupshift", "0.04556 cm", undefined, undefined),
+    space("translationheight", "0.5 cm", undefined, undefined),
     // (TeX's spacelinestext is a fixed distance; exsurge's minSpaceBelowStaff
     // stays in staff intervals like its other spacings)
-    space("spacelinestext", "0.60617cm", 1, {
+    space("spacelinestext", "3.48471ex", 1, {
         name: "minSpaceBelowStaff",
         unit: "staffIntervals"
-    }),
-    space("spacebeneathtext", "0cm", 0, {
+    }, false),
+    space("spacebeneathtext", "0 cm", 0, {
         name: "spaceBeneathText",
         unit: "staffIntervals"
     }),
-    space("abovelinestextraise", "-0.1cm", undefined, undefined),
-    space("abovelinestextheight", "0.3cm", undefined, undefined),
-    space("braceshift", "0cm", undefined, undefined),
-    space("curlybraceaccentusshift", "-0.05cm", undefined, undefined),
-    space("clivisalignmentmin", "0.3cm", undefined, undefined),
-    space("nabcinterelementspace", "0.06927cm plus 0.00182cm minus 0.00363cm", undefined, undefined),
-    space("nabclargerspace", "0.10938cm plus 0.01822cm minus 0.00911cm", undefined, undefined),
-    space("overslurshift", "0.05cm", undefined, undefined),
-    space("underslurshift", "0.01cm", undefined, undefined),
-    space("divisiofinalissep", "0.1094cm", 1.0, {
+    space("abovelinestextraise", "0.17351 cm", undefined, undefined),
+    space("abovelinestextheight", "0.3 cm", undefined, undefined),
+    space("braceshift", "0 cm", undefined, undefined),
+    space("curlybraceaccentusshift", "-0.05 cm", undefined, undefined),
+    space("clivisalignmentmin", "0.3 cm", undefined, undefined),
+    space("nabcinterelementspace", "0.06927 cm plus 0.00182 cm minus 0.00363 cm", undefined, undefined),
+    space("nabclargerspace", "0.10938 cm plus 0.01822 cm minus 0.00911 cm", undefined, undefined),
+    space("overslurshift", "0.05000 cm", undefined, undefined),
+    space("underslurshift", "0.01000 cm", undefined, undefined),
+    space("divisiofinalissep", "0.1094 cm", 1.0, {
         name: "divisioFinalisSeparation",
         unit: "intraNeumeSpacing"
     }),
-    space("overhepisemalowshift", "0.02287cm", undefined, undefined),
-    space("overhepisemahighshift", "0.10066cm", undefined, undefined),
-    space("underhepisemalowshift", "0.02763cm", undefined, undefined),
-    space("underhepisemahighshift", "0.10981cm", undefined, undefined),
-    space("hepisemamiddleshift", "0.07206cm", undefined, undefined),
-    space("vepisemalowshift", "-0.01262cm", undefined, undefined),
-    space("vepisemahighshift", "0.06634cm", undefined, undefined),
-    space("raresignshift", "0.18302cm", undefined, undefined),
-    space("spacearoundclefbars", "0.03645cm plus 0.00455cm minus 0.0009cm", undefined, undefined),
-    space("bar@rubber", "0cm plus 0.22787cm minus 0.02cm", undefined, undefined),
-    space("textbartextspace", "0.24611cm plus 0.13672cm minus 0.04921cm", undefined, undefined),
-    space("notebarspace", "0.31903cm plus 0.27345cm minus 0.02824cm", 1.25, {
+    space("overhepisemalowshift", "0.02287 cm", undefined, undefined),
+    space("overhepisemahighshift", "0.10066 cm", undefined, undefined),
+    space("underhepisemalowshift", "0.02763 cm", undefined, undefined),
+    space("underhepisemahighshift", "0.10981 cm", undefined, undefined),
+    space("hepisemamiddleshift", "0.07206 cm", undefined, undefined),
+    space("vepisemalowshift", "-0.01262 cm", undefined, undefined),
+    space("vepisemahighshift", "0.06634 cm", undefined, undefined),
+    space("raresignshift", "0.18302 cm", undefined, undefined),
+    space("spacearoundclefbars", "0.03645 cm plus 0.00455 cm minus 0.0009 cm", undefined, undefined),
+    space("bar@rubber", "0 cm plus 0.025 cm minus 0.025 cm", undefined, undefined),
+    space("textbartextspace", "0.24611 cm plus 0.13672 cm minus 0.04921 cm", undefined, undefined),
+    space("notebarspace", "0.31903 cm plus 0.27345 cm minus 0.02824 cm", 1.25, {
         name: "noteBarSpace",
         unit: "staffIntervals"
     }),
-    space("maxbaroffsettextleft", "0.6cm", undefined, undefined),
-    space("maxbaroffsettextright", "0cm", undefined, undefined),
-    // TeX paragraph parameters, in pt and not scaled with the staff size
-    space("parskip", "0pt plus 1pt", undefined, undefined, false),
-    space("lineskip", "1pt", undefined, undefined, false),
-    space("baselineskip", "14.5pt", undefined, undefined, false),
-    space("lineskiplimit", "0pt", undefined, undefined, false),
+    space("maxbaroffsettextleft", "0.3 cm", undefined, undefined),
+    space("maxbaroffsettextright", "0.15 cm", undefined, undefined),
+    // TeX paragraph parameters (gsp-default.tex marks them scalable like the
+    // rest; only spacelinestext is fixed)
+    space("parskip", "1pt plus 1pt", undefined, undefined),
+    space("lineskip", "0pt plus 1pt", undefined, undefined),
+    space("baselineskip", "55pt plus 5pt minus 5pt", undefined, undefined),
+    space("lineskiplimit", "0pt", undefined, undefined),
     // the rest of gsp-default.tex v6.2.0's distances, registered so that
     // changedim()/createDim() accept Gregorio's names; none is bound to a
     // layout field yet (see docs/commandes.md for what consumes what)
     // TeX paragraph parameter (its TeX default is the \emergencystretch
     // register, 0pt here), like parskip & co above
-    space("emergencystretch", "0pt", undefined, undefined, false),
+    space("emergencystretch", "0pt", undefined, undefined),
     // horizontal shifts of composite punctum/inclinatum glyphs (TeX assembles them; JS draws fixed SVG paths)
-    space("punctuminclinatumshift", "-0.03918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("punctuminclinatumunisonshift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
-    space("beforepunctainclinatashift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
-    space("punctuminclinatumanddebilisshift", "-0.02278cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("punctuminclinatumdebilisshift", "-0.00728cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("punctuminclinatumbigshift", "0.07565cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("punctuminclinatummaxshift", "0.17865cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("ascendingpunctuminclinatumshift", "-0.03918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("ascendingpunctuminclinatumanddebilisshift", "-0.02278cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("ascendingpunctuminclinatumbigshift", "0.07565cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("ascendingpunctuminclinatummaxshift", "0.17865cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("descendinginclinatumtonobarshift", "-0.00073cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("descendinginclinatumtonobarbigshift", "0.10927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("descendinginclinatumtonobarmaxshift", "0.23927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("ascendinginclinatumtonobarshift", "-0.02473cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("ascendinginclinatumtonobarbigshift", "0.04427cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("ascendinginclinatumtonobarmaxshift", "0.12927cm plus 0.00363cm minus 0.00363cm", undefined, undefined),
-    space("descendingpunctuminclinatumascendingshift", "-0.07918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("ascendingpunctuminclinatumdescendingshift", "-0.07918cm plus 0.0009cm minus 0.0009cm", undefined, undefined),
-    space("uprightpunctuminclinatumshift", "0.05286cm plus 0.00728cm minus 0.00455cm", undefined, undefined),
+    space("punctuminclinatumshift", "-0.03918 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("punctuminclinatumunisonshift", "0.05286 cm plus 0.00728 cm minus 0.00455 cm", undefined, undefined),
+    space("beforepunctainclinatashift", "0.05286 cm plus 0.00728 cm minus 0.00455 cm", undefined, undefined),
+    space("punctuminclinatumanddebilisshift", "-0.02278 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("punctuminclinatumdebilisshift", "-0.00728 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("punctuminclinatumbigshift", "0.07565 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("punctuminclinatummaxshift", "0.17865 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("ascendingpunctuminclinatumshift", "-0.03918 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("ascendingpunctuminclinatumanddebilisshift", "-0.02278 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("ascendingpunctuminclinatumbigshift", "0.07565 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("ascendingpunctuminclinatummaxshift", "0.17865 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("descendinginclinatumtonobarshift", "-0.00073 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("descendinginclinatumtonobarbigshift", "0.10927 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("descendinginclinatumtonobarmaxshift", "0.23927 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("ascendinginclinatumtonobarshift", "-0.02473 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("ascendinginclinatumtonobarbigshift", "0.04427 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("ascendinginclinatumtonobarmaxshift", "0.12927 cm plus 0.00363 cm minus 0.00363 cm", undefined, undefined),
+    space("descendingpunctuminclinatumascendingshift", "-0.07918 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("ascendingpunctuminclinatumdescendingshift", "-0.07918 cm plus 0.0009 cm minus 0.0009 cm", undefined, undefined),
+    space("uprightpunctuminclinatumshift", "0.05286 cm plus 0.00728 cm minus 0.00455 cm", undefined, undefined),
     // bar spacing of TeX's \gresetbarspacing algorithm (no JS equivalent)
-    space("bar@virgula", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@virgula@short", "0.13cm plus 0.05cm minus 0.00469cm", undefined, undefined),
-    space("bar@virgulaparen", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@virgulaparen@short", "0.13cm plus 0.05cm minus 0.00469cm", undefined, undefined),
-    space("bar@minimis", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@minimis@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
-    space("bar@minima", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@minima@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
-    space("bar@minimaparen", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@minimaparen@short", "0.12cm plus 0.05cm minus 0.00469cm", undefined, undefined),
-    space("bar@minor", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@dominican", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@maior", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@finalis", "0.1823cm plus 0.22787cm minus 0.00469cm", undefined, undefined),
-    space("bar@finalfinalis", "0.29169cm plus 0.07292cm minus 0.27345cm", undefined, undefined),
-    space("bar@virgula@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@virgula@standalone@text@short", "0.19cm", undefined, undefined),
-    space("bar@minimis@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@minimis@standalone@text@short", "0.19cm", undefined, undefined),
-    space("bar@virgulaparen@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@virgulaparen@standalone@text@short", "0.19cm", undefined, undefined),
-    space("bar@minima@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@minima@standalone@text@short", "0.19cm", undefined, undefined),
-    space("bar@minor@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@dominican@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@maior@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@finalis@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@minimaparen@standalone@text", "0.2323cm", undefined, undefined),
-    space("bar@minimaparen@standalone@text@short", "0.19cm", undefined, undefined),
-    space("bar@finalfinalis@standalone@text", "0.29169cm", undefined, undefined),
-    space("bar@virgula@standalone@notext", "0.2cm", undefined, undefined),
-    space("bar@virgula@standalone@notext@short", "0.19cm", undefined, undefined),
-    space("bar@minimis@standalone@notext", "0.2cm", undefined, undefined),
-    space("bar@minimis@standalone@notext@short", "0.19cm", undefined, undefined),
-    space("bar@virgulaparen@standalone@notext", "0.2cm", undefined, undefined),
-    space("bar@virgulaparen@standalone@notext@short", "0.19cm", undefined, undefined),
-    space("bar@minima@standalone@notext", "0.2cm", undefined, undefined),
-    space("bar@minima@standalone@notext@short", "0.19cm", undefined, undefined),
-    space("bar@minor@standalone@notext", "0.2323cm", undefined, undefined),
-    space("bar@dominican@standalone@notext", "0.2323cm", undefined, undefined),
-    space("bar@maior@standalone@notext", "0.2323cm", undefined, undefined),
-    space("bar@finalis@standalone@notext", "0.2323cm", undefined, undefined),
-    space("bar@minimaparen@standalone@notext", "0.2cm", undefined, undefined),
-    space("bar@minimaparen@standalone@notext@short", "0.19cm", undefined, undefined),
-    space("bar@finalfinalis@standalone@notext", "0.29169cm", undefined, undefined),
+    space("bar@virgula", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@virgula@short", "0.13 cm plus 0.05 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@virgulaparen", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@virgulaparen@short", "0.13 cm plus 0.05 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minimis", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minimis@short", "0.12 cm plus 0.05 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minima", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minima@short", "0.12 cm plus 0.05 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minimaparen", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minimaparen@short", "0.12 cm plus 0.05 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@minor", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@dominican", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@maior", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@finalis", "0.1823 cm plus 0.22787 cm minus 0.00469 cm", undefined, undefined),
+    space("bar@finalfinalis", "0.29169 cm plus 0.07292 cm minus 0.27345 cm", undefined, undefined),
+    space("bar@virgula@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@virgula@standalone@text@short", "0.19 cm", undefined, undefined),
+    space("bar@minimis@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@minimis@standalone@text@short", "0.19 cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@text@short", "0.19 cm", undefined, undefined),
+    space("bar@minima@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@minima@standalone@text@short", "0.19 cm", undefined, undefined),
+    space("bar@minor@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@dominican@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@maior@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@finalis@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@minimaparen@standalone@text", "0.2323 cm", undefined, undefined),
+    space("bar@minimaparen@standalone@text@short", "0.19 cm", undefined, undefined),
+    space("bar@finalfinalis@standalone@text", "0.29169 cm", undefined, undefined),
+    space("bar@virgula@standalone@notext", "0.2 cm", undefined, undefined),
+    space("bar@virgula@standalone@notext@short", "0.19 cm", undefined, undefined),
+    space("bar@minimis@standalone@notext", "0.2 cm", undefined, undefined),
+    space("bar@minimis@standalone@notext@short", "0.19 cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@notext", "0.2 cm", undefined, undefined),
+    space("bar@virgulaparen@standalone@notext@short", "0.19 cm", undefined, undefined),
+    space("bar@minima@standalone@notext", "0.2 cm", undefined, undefined),
+    space("bar@minima@standalone@notext@short", "0.19 cm", undefined, undefined),
+    space("bar@minor@standalone@notext", "0.2323 cm", undefined, undefined),
+    space("bar@dominican@standalone@notext", "0.2323 cm", undefined, undefined),
+    space("bar@maior@standalone@notext", "0.2323 cm", undefined, undefined),
+    space("bar@finalis@standalone@notext", "0.2323 cm", undefined, undefined),
+    space("bar@minimaparen@standalone@notext", "0.2 cm", undefined, undefined),
+    space("bar@minimaparen@standalone@notext@short", "0.19 cm", undefined, undefined),
+    space("bar@finalfinalis@standalone@notext", "0.29169 cm", undefined, undefined),
     // word spacing around bars
-    space("interwordspacetext@bars", "0.18cm", undefined, undefined),
-    space("interwordspacetext@bars@euouae", "0.18cm", undefined, undefined),
-    space("interwordspacetext@bars@notext", "0.19cm", undefined, undefined),
-    space("interwordspacetext@bars@notext@euouae", "0.18cm", undefined, undefined),
+    space("interwordspacetext@bars", "0.18 cm", undefined, undefined),
+    space("interwordspacetext@bars@euouae", "0.18 cm", undefined, undefined),
+    space("interwordspacetext@bars@notext", "0.19 cm", undefined, undefined),
+    space("interwordspacetext@bars@notext@euouae", "0.18 cm", undefined, undefined),
     // bar/text offset limits of the same algorithm
-    space("maxbaroffsettextleft@nobar", "12cm", undefined, undefined),
-    space("maxbaroffsettextright@nobar", "12cm", undefined, undefined),
-    space("maxbaroffsettextleft@eol", "0cm", undefined, undefined),
-    space("maxbaroffsettextright@eol", "0cm", undefined, undefined),
+    space("maxbaroffsettextleft@nobar", "12 cm", undefined, undefined),
+    space("maxbaroffsettextright@nobar", "12 cm", undefined, undefined),
+    space("maxbaroffsettextleft@eol", "0.0 cm", undefined, undefined),
+    space("maxbaroffsettextright@eol", "0 cm", undefined, undefined),
     // remaining gsp-default distances: NABC line metrics, initial widths, mora/bracket shifts
-    space("minimalinitialwidth", "0cm", undefined, undefined),
-    space("noteadditionalspacelinestext", "0.14413cm", undefined, undefined),
+    space("minimalinitialwidth", "0 cm", undefined, undefined),
+    space("noteadditionalspacelinestext", "0.14413 cm", undefined, undefined),
     space("belowlinesnabcheight", "0.6cm", undefined, undefined),
-    space("abovelinesnabcraise", "0.17351cm", undefined, undefined),
-    space("abovelinesnabcheight", "0.3cm", undefined, undefined),
-    space("linepunctummorashift", "-0.06314cm", undefined, undefined),
-    space("spacepunctummorashift", "-0.02013cm", undefined, undefined),
-    space("spaceamonepespunctummorashift", "0.00183cm", undefined, undefined),
-    space("lineporrectuspunctummorashift", "0.04575cm", undefined, undefined),
-    space("spaceporrectuspunctummorashift", "0.00000cm", undefined, undefined),
-    space("bracketupshift", "0.03000cm", undefined, undefined),
-    space("bracketdownshift", "0.04000cm", undefined, undefined),
+    space("abovelinesnabcraise", "0.17351 cm", undefined, undefined),
+    space("abovelinesnabcheight", "0.3 cm", undefined, undefined),
+    space("linepunctummorashift", "-0.06314 cm", undefined, undefined),
+    space("spacepunctummorashift", "-0.02013 cm", undefined, undefined),
+    space("spaceamonepespunctummorashift", "0.00183 cm", undefined, undefined),
+    space("lineporrectuspunctummorashift", "0.04575 cm", undefined, undefined),
+    space("spaceporrectuspunctummorashift", "0.00000 cm", undefined, undefined),
+    space("bracketupshift", "0.03000 cm", undefined, undefined),
+    space("bracketdownshift", "0.04000 cm", undefined, undefined),
 ];
 const defsByName = new Map(GREGORIO_SPACES.map((def) => [def.name, def]));
 // staffInterval with the default glyph scaling (1/16), which is Gregorio's

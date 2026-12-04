@@ -27,7 +27,7 @@
       <text source-index=5 x=31.625999999999998 y=13.012000000000008 style={} source=<DropCap sourceIndex=5> className="dropCap" textAnchor="middle" source-gabc="A">
         <tspan source-index=0 style={} className=undefined>
           "A"
-      <text source-index=undefined x=31.625999999999998 y=-40.11799999999999 style={} source=<Annotation> className="annotation" textAnchor="middle" source-gabc="VIII t. G*">
+      <text source-index=undefined x=31.625999999999998 y=-31.412678753391116 style={} source=<Annotation> className="annotation" textAnchor="middle" source-gabc="VIII t. G*">
         <tspan source-index=0 style={} className=undefined>
           "VIII t. G"
         <tspan source-index=9 style={} className=undefined>

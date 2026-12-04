@@ -17,7 +17,7 @@ moveTo(51.476, -6.25)
 lineTo(600, -6.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,58.75]
 fillText("K", 25.738, 13.012000000000008, undefined) [font="64px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,58.75]
-fillText("Ant.", 25.738, -40.11799999999999, undefined) [font="bold 10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,58.75]
+fillText("Ant.", 25.738, -31.412678753391116, undefined) [font="bold 10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,58.75]
 fill(Path2D(DoClef[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,51.476,15]
 fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,68.6635,40]
 fillText("Y", 1.0082, 13.012000000000008, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,65.5385,58.75]

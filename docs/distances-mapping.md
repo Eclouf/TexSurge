@@ -32,10 +32,10 @@ sont directement comparables.
 | Distance TeX | Défaut TeX | TeX (si) | JS (si) | Champ exsurge | Unité champ |
 |---|---:|---:|---:|---|---|
 | `intersyllablespacenotes` | 0.24cm | 1,671 | 1,25 | `interSyllabicMultiplier` | `intraNeumeSpacing` (×2,5) |
-| `interwordspacenotes` | 0.27cm +glue | 1,880 | 0,50 | `interVerbalMultiplier` | `intraNeumeSpacing` (×1) |
+| `interwordspacenotes` | 0.29cm +glue | 2,019 | 0,50 | `interVerbalMultiplier` | `intraNeumeSpacing` (×1) |
 | `alterationspace` | 0.07747cm | 0,539 | 1,00 | `accidentalSpaceMultiplier` | `intraNeumeSpacing` (×2) |
-| `spaceabovelines` | 0.45576cm +glue | 3,174 | 2,00 | `minSpaceAboveStaff` | `staffInterval` |
-| `spacelinestext` | 0.60617cm | 4,222 | 1,00 | `minSpaceBelowStaff` | `staffInterval` |
+| `spaceabovelines` | 0cm | 0 | 2,00 | `minSpaceAboveStaff` | `staffInterval` |
+| `spacelinestext` | 3.48471ex (fixe) | 3,672 | 1,00 | `minSpaceBelowStaff` | `staffInterval` |
 | `spacebeneathtext` | 0cm | 0 | 0,00 | `spaceBeneathText` | `staffInterval` |
 | `divisiofinalissep` | 0.1094cm | 0,762 | 1,00 | `divisioFinalisSeparation` | `intraNeumeSpacing` (×2) |
 
@@ -48,7 +48,8 @@ Notes :
 - `spaceabovelines` est le `\vskip` TeX *au-dessus des lignes de chaque
   système* ; il est lié à `minSpaceAboveStaff`, la marge haute des lignes JS
   (un minimum : le contenu au-dessus de la portée peut la dépasser).
-  `spacelinestext` (espace lignes↔texte, fixe en TeX mais scalable en JS) est
+  `spacelinestext` (espace lignes↔texte, `fixed` en TeX 6.2.0 comme en JS :
+  taille absolue, indépendante de l'interligne) est
   lié à `minSpaceBelowStaff`, `spacebeneathtext` à `spaceBeneathText`.
   `spaceBetweenSystems` n'a **pas** d'équivalent TeX : l'espacement entre
   systèmes y est de la glue de paragraphe (`baselineskip`/`lineskip`).
@@ -87,7 +88,7 @@ Les valeurs TeX équivalentes approchées : `/0`≈`halfspace` (0,24), `/`≈`in
 
 | Distance TeX | TeX (si) | Remarque |
 |---|---:|---|
-| `spacebeforeeolcustos` | 2,089 | espace avant le custos de fin de ligne |
+| `spacebeforeeolcustos` | 1,601 | espace avant le custos de fin de ligne |
 | `spacebeforeinlinecustos` | 0,762 | avant un custos en milieu de ligne |
 | `additionalcustoslineswidth` | 0,635 | sur-largeur des lignes du custos |
 | `additionallineswidth` | 1,016 | sur-largeur des lignes d'annotations |
@@ -101,8 +102,8 @@ de césure (`Exsurge.Chant.ChantLine.ts`) — aucune constante nommée dédiée 
 | Distance TeX | TeX (si) | Remarque |
 |---|---:|---|
 | `clefchangespace` | 1,904 | espace autour d'un changement de clef |
-| `spaceafterlineclef` | 1,904 | après la clef de début de ligne |
-| `shortspaceafterlineclef` | 1,393 | variante courte |
+| `spaceafterlineclef` | 1,601 | après la clef de début de ligne |
+| `shortspaceafterlineclef` | 1,253 | variante courte |
 | `noclefspace` | 0,696 | quand la ligne n'a pas de clef |
 | `afterclefnospace` | 0 (+glue) | après clef sans espace |
 | `spacearoundclefbars` | 0,254 | autour des barres de clef |
@@ -117,7 +118,7 @@ notation clef et des règles de `neumeSpaceMultipliers`. À lier en P4a.
 | `divisiofinalissep` | 0,762 | **lié** → `divisioFinalisSeparation` |
 | `notebarspace` | 2,222 | espace note↔barre |
 | `textbartextspace` | 1,714 | entre texte et barre |
-| `maxbaroffsettextleft` / `…textright` | 4,179 / 0 | décalage max des barres |
+| `maxbaroffsettextleft` / `…textright` | 2,089 / 1,044 | décalage max des barres |
 
 JS : `DivisioMinimis`/`HalfBar`/`FullBar`/`DominicanBar` n'ont pas de champ
 d'espacement dédié (barres collées au contexte). À lier en P4a.
@@ -127,8 +128,8 @@ d'espacement dédié (barres collées au contexte). À lier en P4a.
 | Distance TeX | TeX (si) |
 |---|---:|
 | `overslurshift` / `underslurshift` | 0,348 / 0,070 |
-| `annotationseparation` / `annotationraise` | 0,348 / 0 |
-| `commentaryseparation` / `commentaryraise` | 0,348 / 1,393 |
+| `annotationseparation` / `annotationraise` | 0,348 / −1,393 |
+| `commentaryseparation` / `commentaryraise` | 0,348 / 1,208 |
 | `choralsignupshift` / `choralsigndownshift` | 0,317 / 0,063 |
 | `beforelowchoralsignspace` | 0,317 |
 | `overhepisema*shift` (4 distances) | 0,159–0,765 |
@@ -146,14 +147,14 @@ JS : les shifts sont codés en dur dans les classes de `Exsurge.Chant.Signs.ts`
 
 | Distance TeX | TeX (si) | Remarque |
 |---|---:|---|
-| `spaceabovelines` | 3,174 | **lié** → `minSpaceAboveStaff` (marge haute, minimum) |
-| `spacelinestext` / `spacebeneathtext` | 4,222 / 0 | **liées** → `minSpaceBelowStaff` / `spaceBeneathText` |
-| `abovelinestextheight` / `abovelinestextraise` | 2,089 / −0,696 | zone de texte |
+| `spaceabovelines` | 0 | **lié** → `minSpaceAboveStaff` (marge haute, minimum) |
+| `spacelinestext` / `spacebeneathtext` | 3,672 / 0 | **liées** → `minSpaceBelowStaff` / `spaceBeneathText` |
+| `abovelinestextheight` / `abovelinestextraise` | 2,089 / 1,208 | zone de texte |
 | `translationheight` | 3,482 | hauteur de traduction |
 | `clivisalignmentmin` | 2,089 | alignement minimal des clivis |
 | `minimalspaceatlinebeginning` | 0,348 | marge de début de ligne |
 | `initialraise` / `manualinitialwidth` | 0 / 0 | initiales ornementales |
-| `afterinitialshift` / `beforeinitialshift` | 1,711 | shifts d'initiale |
+| `afterinitialshift` / `beforeinitialshift` | 1,393 | shifts d'initiale |
 
 JS : `minSpaceAboveStaff`=2 si (**lié** `spaceabovelines`),
 `minSpaceBelowStaff`=1 si (**lié** `spacelinestext`),
@@ -173,11 +174,11 @@ et `minLedgerSeparation`=0 n'ont pas d'équivalent TeX direct.
 
 | Distance TeX | Valeur TeX | Conversion | Remarque |
 |---|---|---:|---|
-| `parskip` | 0pt +1pt | 0 (+0,245 si) | glue seule |
-| `lineskip` | 1pt | 0,245 | spacing TeX des lignes |
-| `baselineskip` | 14,5pt | 3,549 | interligne de base |
+| `parskip` | 1pt +1pt | 0,245 (+0,245 si) | glue seule |
+| `lineskip` | 0pt +1pt | 0 | spacing TeX des lignes |
+| `baselineskip` | 55pt +5pt −5pt | 13,459 | interligne de base |
 | `lineskiplimit` | 0pt | 0 | — |
-| `moraadjustment` / `moraadjustmentbar` | 0,05cm / 0 | 0,348 / 0 | ajustement des moras |
+| `moraadjustment` / `moraadjustmentbar` | 0,05cm / 0,05cm | 0,348 / 0,348 | ajustement des moras |
 | `alterationadjustmentbar` | 0,07cm | 0,488 | ajustement des altérations |
 | `beforealterationspace` | 0,1cm | 0,696 | avant altérations |
 | `clefflatspace` | 0,05469cm | 0,381 | espace bémol de clef |

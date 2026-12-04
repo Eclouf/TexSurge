@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width=600 height=89.336 viewBox="0 0 600 89.336" source=<ChantScore> className="Exsurge ChantScore" xmlnsXlink="http://www.w3.org/1999/xlink">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width=600 height=81.446140585368 viewBox="0 0 600 81.446140585368" source=<ChantScore> className="Exsurge ChantScore" xmlnsXlink="http://www.w3.org/1999/xlink">
   <g>
     <defs>
       <g id="PunctumQuadratum" transform="scale(0.05)" className="glyph">
@@ -8,29 +8,29 @@
       <style>
         "svg.Exsurge .supertitle{fill:#000;font-family:Fake-{};font-size:18.666666666666668px;font-kerning:normal}svg.Exsurge .title{fill:#000;font-family:Fake-{};font-size:24px;font-kerning:normal}svg.Exsurge .subtitle{fill:#000;font-family:Fake-{};font-size:16px;font-kerning:normal}svg.Exsurge .textLeftRight{fill:#000;font-family:Fake-{};font-size:14.4px;font-kerning:normal}svg.Exsurge .annotation{fill:#000;font-family:Fake-{};font-size:10.666666666666666px;font-kerning:normal}svg.Exsurge .dropCap{fill:#000;font-family:Fake-{};font-size:64px;font-kerning:normal}svg.Exsurge .aboveLinesText{fill:#000;font-family:Fake-{};font-size:16px;font-kerning:normal}svg.Exsurge .choralSign{fill:#000;font-family:Fake-{};font-size:7.5px;font-kerning:normal}svg.Exsurge .lyric{fill:#000;font-family:Fake-{};font-size:14.4px;font-kerning:normal}svg.Exsurge .translation{fill:#000;font-family:Fake-{};font-size:12px;font-kerning:normal}"
     <g source=<Titles> className="Titles">
-    <g transform="translate(0,71.496)" element-index=0 className="chantLine">
+    <g transform="translate(0,62.356140585368)" element-index=0 className="chantLine">
       <g className="staffLines">
         <line key=-7 x1=52.624 y1=-35 x2=600 y2=-35 stroke="#000" className="staffLine" strokeWidth=0.8>
         <line key=-5 x1=52.624 y1=-25 x2=600 y2=-25 stroke="#000" className="staffLine" strokeWidth=0.8>
         <line key=-3 x1=52.624 y1=-15 x2=600 y2=-15 stroke="#000" className="staffLine" strokeWidth=0.8>
         <line key=-1 x1=52.624 y1=-5 x2=600 y2=-5 stroke="#000" className="staffLine" strokeWidth=0.8>
-      <text source-index=5 x=26.312 y=9.488 style={} source=<DropCap sourceIndex=5> className="dropCap" textAnchor="middle" source-gabc="A">
+      <text source-index=5 x=26.312 y=10.738 style={} source=<DropCap sourceIndex=5> className="dropCap" textAnchor="middle" source-gabc="A">
         <tspan source-index=0 style={} className=undefined>
           "A"
       < (no props)>
-        <text source-index=undefined x=26.312 y=-63.709333333333326 style={} source=<Annotation elementIndex=0> className="annotation" textAnchor="middle" source-gabc="Ant.<br><e>VIII</e>">
+        <text source-index=undefined x=26.312 y=-54.569473918701334 style={} source=<Annotation elementIndex=0> className="annotation" textAnchor="middle" source-gabc="Ant.<br><e>VIII</e>">
           <tspan source-index=0 style={} className=undefined>
             "Ant."
           <tspan source-index=11 style={newLine: 1, fontStyle: "italic", fontSize: "90%"} dy="1.1em" x=26.312 className=undefined>
             "VIII"
-        <text source-index=undefined x=26.312 y=-44.791999999999994 style={} source=<Annotation elementIndex=1> className="annotation" textAnchor="middle" source-gabc="g">
+        <text source-index=undefined x=26.312 y=-36.57774300271289 style={} source=<Annotation elementIndex=1> className="annotation" textAnchor="middle" source-gabc="g">
           <tspan source-index=0 style={} className=undefined>
             "g"
       <g transform="translate(52.624,0)" source=<DoClef sourceIndex=1 elementIndex=-1> className="ChantNotationElement DoClef" source-gabc="c4">
         <g className="Notations">
           <use source-index=1 element-index=-1 x=0 y=-35 source=<DoClef sourceIndex=1 elementIndex=-1> className="" xlinkHref="#DoClef" source-gabc="c4">
       <g transform="translate(63.874,0)" source=<Punctum> className="ChantNotationElement Punctum">
-        <text source-index=6 x=0.008799999999999919 y=9.488 style={} source=<Lyric sourceIndex=6> className="lyric" textAnchor="start">
+        <text source-index=6 x=0.008799999999999919 y=10.738 style={} source=<Lyric sourceIndex=6> className="lyric" textAnchor="start">
           <tspan source-index=0 style={} className=undefined>
             ""
           <tspan source-index=0 style={} className=undefined>
@@ -38,7 +38,7 @@
         <g className="Notations">
           <use source-index=7 element-index=0 id="note-1" x=2.5 y=-15 source=<Note sourceIndex=7 elementIndex=0 noteIndex=0> className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
       <g transform="translate(76.2436,0)" source=<Punctum> className="ChantNotationElement Punctum">
-        <text source-index=9 x=-7.378399999999999 y=9.488 style={} source=<Lyric sourceIndex=9> className="lyric" textAnchor="start" source-gabc="ve">
+        <text source-index=9 x=-7.378399999999999 y=10.738 style={} source=<Lyric sourceIndex=9> className="lyric" textAnchor="start" source-gabc="ve">
           <tspan source-index=0 style={} className=undefined>
             "ve"
         <g className="Notations">

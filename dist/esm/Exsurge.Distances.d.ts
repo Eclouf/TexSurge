@@ -21,11 +21,10 @@ export interface GregorioSpaceDef {
     };
 }
 /**
- * GregorioTeX's named distances and their defaults (GregorioTeX 4.2.0's
- * gsp-default.tex; the 6.x additions noted in ANALYSE_GREGORIOTEX.md are left
- * out).  Only the distances marked with a field change what exsurge draws
- * today; the rest are kept so that changedim()/createDim() accept Gregorio's
- * names before their layout uses exist.
+ * GregorioTeX's named distances and their defaults (GregorioTeX 6.2.0's
+ * gsp-default.tex).  Only the distances marked with a field change what
+ * exsurge draws today; the rest are kept so that changedim()/createDim()
+ * accept Gregorio's names before their layout uses exist.
  */
 export declare const GREGORIO_SPACES: readonly GregorioSpaceDef[];
 /** a distance's value and whether it scales with the staff size */

@@ -33,7 +33,7 @@
       <text source-index=5 x=25.738 y=13.012000000000008 style={} source=<DropCap sourceIndex=5> className="dropCap" textAnchor="middle" source-gabc="K">
         <tspan source-index=0 style={} className=undefined>
           "K"
-      <text source-index=undefined x=25.738 y=-40.11799999999999 style={} source=<Annotation> className="annotation" textAnchor="middle" source-gabc="<b>Ant.</b>">
+      <text source-index=undefined x=25.738 y=-31.412678753391116 style={} source=<Annotation> className="annotation" textAnchor="middle" source-gabc="<b>Ant.</b>">
         <tspan source-index=3 style={fontWeight: "bold"} className=undefined>
           "Ant."
       <g transform="translate(51.476,0)" source=<DoClef sourceIndex=1 elementIndex=-1> className="ChantNotationElement DoClef" source-gabc="c4">

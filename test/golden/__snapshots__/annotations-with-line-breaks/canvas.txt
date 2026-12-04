@@ -1,30 +1,30 @@
 setTransform(1, 0, 0, 1, 0, 0)
-clearRect(0, 0, 600, 89.336) [matrix=1,0,0,1,0,0]
+clearRect(0, 0, 600, 81.446140585368) [matrix=1,0,0,1,0,0]
 beginPath()
 moveTo(52.624, -35)
 lineTo(600, -35)
-stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,71.496]
+stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,62.356140585368]
 beginPath()
 moveTo(52.624, -25)
 lineTo(600, -25)
-stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,71.496]
+stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,62.356140585368]
 beginPath()
 moveTo(52.624, -15)
 lineTo(600, -15)
-stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,71.496]
+stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,62.356140585368]
 beginPath()
 moveTo(52.624, -5)
 lineTo(600, -5)
-stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,71.496]
-fillText("A", 26.312, 9.488, undefined) [font="64px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,71.496]
-fillText("Ant.", 26.312, -63.709333333333326, undefined) [font="10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,71.496]
-fillText("VIII", 26.312, -63.709333333333326, undefined) [font="italic 9.6px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,82.056]
-fillText("g", 26.312, -44.791999999999994, undefined) [font="10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,71.496]
-fill(Path2D(DoClef[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,52.624,36.495999999999995]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,66.374,56.495999999999995]
-fillText("", 0.008799999999999919, 9.488, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,63.873999999999995,71.496]
-fillText("-", 0.008799999999999919, 9.488, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,63.873999999999995,71.496]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,78.74359999999999,51.495999999999995]
-fillText("ve", -7.378399999999999, 9.488, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,76.24359999999999,71.496]
-fillRect(0, -35, 0.8, 30) [fillStyle="#000" matrix=1,0,0,1,87.49359999999999,71.496]
-fillRect(4.2, -35, 0.8, 30) [fillStyle="#000" matrix=1,0,0,1,87.49359999999999,71.496]
+stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,62.356140585368]
+fillText("A", 26.312, 10.738, undefined) [font="64px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,62.356140585368]
+fillText("Ant.", 26.312, -54.569473918701334, undefined) [font="10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,62.356140585368]
+fillText("VIII", 26.312, -54.569473918701334, undefined) [font="italic 9.6px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,72.916140585368]
+fillText("g", 26.312, -36.57774300271289, undefined) [font="10.666666666666666px Fake-{}" fillStyle="#000" textAlign="center" matrix=1,0,0,1,0,62.356140585367996]
+fill(Path2D(DoClef[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,52.624,27.356140585367996]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,66.374,47.356140585367996]
+fillText("", 0.008799999999999919, 10.738, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,63.873999999999995,62.356140585367996]
+fillText("-", 0.008799999999999919, 10.738, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,63.873999999999995,62.356140585367996]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.05,0,0,0.05,78.74359999999999,42.356140585367996]
+fillText("ve", -7.378399999999999, 10.738, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,76.24359999999999,62.356140585367996]
+fillRect(0, -35, 0.8, 30) [fillStyle="#000" matrix=1,0,0,1,87.49359999999999,62.356140585367996]
+fillRect(4.2, -35, 0.8, 30) [fillStyle="#000" matrix=1,0,0,1,87.49359999999999,62.356140585367996]

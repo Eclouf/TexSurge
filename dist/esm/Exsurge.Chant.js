@@ -25,7 +25,7 @@
 import { ChantLine } from "./Exsurge.Chant.ChantLine.js";
 import { isReadUpToDate, layoutSettings, LineBreaker, readFrom } from "./Exsurge.Chant.LineBreaking.js";
 import { Custos, Divider, InsertionCursor, barSpaceDeltaPx } from "./Exsurge.Chant.Signs.js";
-import { gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { distanceSi } from "./Exsurge.Distances.js";
 import { Pitch, Rect, Step } from "./Exsurge.Core.js";
 import { Annotation, CavumGlyphCode, ChantLayoutElement, ChantNotationElement, GlyphCode, GlyphVisualizer, Lyric, LyricType, newLayoutId, QuickSvg, TextLeftRight, TextMeasuringStrategy, TextSpan } from "./Exsurge.Drawing.js";
 import { Gabc } from "./Exsurge.Gabc.js";
@@ -1034,12 +1034,13 @@ export class ChantScore {
      * that's lower.
      */
     annotationTop(ctxt, dropCapBaseline, centered) {
+        var _a;
         var staffTop = this.staffTop(ctxt), lowest = dropCapBaseline -
             this.annotation.bounds.height -
             this.annotation.padding -
             this.dropCap.origin.y;
         var top = lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
-        return (top - gregorioShiftDelta(ctxt, "annotationraise", "0cm") * ctxt.staffInterval);
+        return (top - ((_a = distanceSi(ctxt, "annotationraise")) !== null && _a !== void 0 ? _a : 0) * ctxt.staffInterval);
     }
     // a drop cap starts at its text style's size, beside ctxt.dropCapLines
     // lines, when the lines are laid out, rather than as they were last laid

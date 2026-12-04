@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="Exsurge ChantScore" width="600" height="122.935" viewBox="0 0 600 122.935" >
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="Exsurge ChantScore" width="600" height="134.83996207079997" viewBox="0 0 600 134.83996207079997" >
 <g >
 <defs >
 <g id="PunctumQuadratum" class="glyph" transform="scale(0.0625)" >
@@ -21,7 +21,7 @@
 </defs>
 <g class="Titles" >
 </g>
-<g class="chantLine" transform="translate(0,91.39500000000001)" element-index="0" >
+<g class="chantLine" transform="translate(0,103.29996207079998)" element-index="0" >
 <g class="staffLines" >
 <line x1="0" y1="-43.75" x2="600" y2="-43.75" stroke="#000" stroke-width="0.8" class="staffLine" >
 </line>
@@ -42,7 +42,7 @@
 <text source-index="5" x="-10.339" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >Ky</tspan>
 </text>
-<text source-index="10" x="0" y="-62.115" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="10" x="0" y="-74.01996207079998" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >Above</tspan>
 </text>
 <g class="Notations" >
@@ -73,7 +73,7 @@
 <text source-index="36" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >e</tspan>
 </text>
-<text source-index="41" x="0" y="-62.115" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="41" x="0" y="-74.01996207079998" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >Also above</tspan>
 </text>
 <g class="Notations" >
@@ -190,7 +190,7 @@
 <text source-index="138" x="-1.1230000000000002" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >a</tspan>
 </text>
-<text source-index="142" x="0" y="-62.115" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="142" x="0" y="-74.01996207079998" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >note</tspan>
 </text>
 <g class="Notations" >
@@ -204,10 +204,10 @@
 <text source-index="154" x="-1.3894000000000002" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >b</tspan>
 </text>
-<text source-index="158" x="0" y="-62.115" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="158" x="0" y="-74.01996207079998" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >al1</tspan>
 </text>
-<text source-index="168" x="0" y="-79.715" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="168" x="0" y="-91.61996207079997" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >al2</tspan>
 </text>
 <g class="Notations" >
@@ -223,10 +223,10 @@
 <text source-index="178" x="-1.6558000000000002" y="13.012000000000008" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >c</tspan>
 </text>
-<text source-index="183" x="0" y="-62.115" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="183" x="0" y="-74.01996207079998" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >One</tspan>
 </text>
-<text source-index="197" x="0" y="-79.715" class="aboveLinesText" text-anchor="start" style="" >
+<text source-index="197" x="0" y="-91.61996207079997" class="aboveLinesText" text-anchor="start" style="" >
 <tspan source-index="3" style="font-style: italic;" >Two</tspan>
 </text>
 <g class="Notations" >

@@ -34,7 +34,7 @@ import {
   FullBar
 } from "./Exsurge.Chant.Signs.js";
 import { hasDrawnLedgerLine } from "./ledgerLines.js";
-import { gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { distanceSi, gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Point, Rect } from "./Exsurge.Core.js";
 import {
   ChantLayoutElement, CurlyBraceVisualizer, GlyphCode, joinFragments, Lyric,
@@ -689,9 +689,13 @@ export class ChantLine extends ChantLayoutElement {
     if (this.isFirstLine) {
       var dropCap = this.score.dropCapOnFirstLine(ctxt) ? this.score.dropCap : null;
       if (this.score.annotation !== null) {
-        // annotations use dominant-baseline to align text to the top
+        // annotations use dominant-baseline to align text to the top; the
+        // annotationraise distance shifts them as in GregorioTeX (a drop
+        // cap's annotationTop() applies it too)
         this.score.annotation.bounds.x = this.staffLeft / 2;
-        this.score.annotation.bounds.y = -ctxt.staffInterval * (staffLineCount * 2 - 1);
+        this.score.annotation.bounds.y =
+          -ctxt.staffInterval * (staffLineCount * 2 - 1) -
+          (distanceSi(ctxt, "annotationraise") ?? 0) * ctxt.staffInterval;
         if (dropCap !== null) {
           this.score.annotation.bounds.y = this.score.annotationTop(ctxt, this.lyricLineBaseline, true);
           if (this.score.annotation.bounds.y < this.notationBounds.y) {

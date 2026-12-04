@@ -35,7 +35,7 @@ import { makeLigature } from "./makeLigature.js";
 import { glyphNameOfNabc, layoutNabc, parseNabc } from "./Exsurge.Nabc.js";
 import { texLengthToStaffIntervals } from "./texLengths.js";
 import { resolveColor } from "./colors.js";
-import { boundFieldGet, boundFieldSet, DistanceStore, GREGORIO_SPACES, GregorioControls, gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { boundFieldGet, boundFieldSet, DistanceStore, distanceSi, GREGORIO_SPACES, GregorioControls, gregorioShiftDelta } from "./Exsurge.Distances.js";
 function getFontFilenameForProperties(properties = {}, url = "{}") {
     var italic = properties["font-style"] === "italic" ? "Italic" : "", bold = properties["font-weight"] === "bold" ? "Bold" : "";
     return url.replace("{}", `${italic || bold ? `${bold}${italic}` : `Regular`}`);
@@ -4080,42 +4080,63 @@ export class Annotations extends ChantLayoutElement {
         }
     }
     recalculateMetrics(ctxt) {
+        var _a;
         this.bounds.x = 0;
         this.bounds.y = 0;
         this.bounds.width = 0;
         this.bounds.height = 0;
         this.origin.x = 0;
         this.origin.y = 0;
-        // (stacked by their letters only if no line height has been set)
-        var byLetters = !(this.lineHeight || ctxt.textStyles.annotation.lineHeight);
-        // the baseline of each annotation, below the first one's, and how far
-        // below that the letters of the one before it reach
-        let y = 0, lettersBottom = 0;
-        for (var i = 0; i < this.annotations.length; ++i) {
-            var annotation = this.annotations[i];
-            annotation.recalculateMetrics(ctxt);
-            var fontSize = annotation.fontSize(ctxt) * (annotation.resize || 1), letters = byLetters ? annotation.letterBounds(ctxt) : null;
-            // as in Gregorio: the top of its letters below the bottom of the
-            // letters above by the separation, however tall they are
-            if (letters && i)
-                y = lettersBottom + fontSize * ctxt.textStyles.annotation.separation - letters.top;
-            this.bounds.width = Math.max(this.bounds.width, annotation.bounds.width);
-            annotation.bounds.y += y;
-            if (!i)
-                this.origin.y = annotation.origin.y;
-            // from the top of the first annotation to the bottom of this one
-            this.bounds.height = Math.max(this.bounds.height, this.origin.y + y - annotation.origin.y + annotation.bounds.height);
-            if (letters) {
-                lettersBottom = y + letters.bottom;
-            }
-            else {
-                // past the annotation's line breaks, to the line after its last line
+        // an explicit line height (this Annotations' or the annotation text
+        // style's) spaces the annotations by it, in ems
+        if (this.lineHeight || ctxt.textStyles.annotation.lineHeight) {
+            let y = 0;
+            for (var i = 0; i < this.annotations.length; ++i) {
+                var annotation = this.annotations[i];
+                annotation.recalculateMetrics(ctxt);
+                var fontSize = annotation.fontSize(ctxt) * (annotation.resize || 1);
+                this.bounds.width = Math.max(this.bounds.width, annotation.bounds.width);
+                annotation.bounds.y += y;
+                if (!i)
+                    this.origin.y = annotation.origin.y;
+                // from the top of the first annotation to the bottom of this one
+                this.bounds.height = Math.max(this.bounds.height, this.origin.y + y - annotation.origin.y + annotation.bounds.height);
+                // past the annotation's line breaks, to the line after its last
+                // line, then a line height below it
                 annotation.spans.forEach((span) => {
                     if (span.newLine)
                         y += annotation.lineBreakHeight(ctxt, span);
                 });
                 y += fontSize * (this.lineHeight || annotation.lineSpacing(ctxt));
             }
+            return;
+        }
+        // otherwise, as in GregorioTeX: the bottom of one annotation's letters
+        // (its line box, when they can't be measured) is annotationseparation
+        // above the top of the next one's, however tall they are.  The exsurge
+        // setting textStyles.annotation.separation (in ems) still works: a value
+        // other than its 0.25 default spaces the annotations by it instead
+        var separation = ((_a = distanceSi(ctxt, "annotationseparation")) !== null && _a !== void 0 ? _a : 0) * ctxt.staffInterval, legacySeparation = ctxt.textStyles.annotation.separation;
+        // the baseline of each annotation, below the first one's, and the bottom
+        // of the one before it
+        let y = 0, bottom = 0;
+        for (var i = 0; i < this.annotations.length; ++i) {
+            var annotation = this.annotations[i];
+            annotation.recalculateMetrics(ctxt);
+            var letters = annotation.letterBounds(ctxt), 
+            // the annotation's top and bottom from its baseline
+            top = letters ? letters.top : -annotation.origin.y, depth = letters ? letters.bottom : annotation.bounds.height - annotation.origin.y, gap = legacySeparation !== 0.25
+                ? annotation.fontSize(ctxt) * (annotation.resize || 1) * legacySeparation
+                : separation;
+            if (i)
+                y = bottom + gap - top;
+            this.bounds.width = Math.max(this.bounds.width, annotation.bounds.width);
+            annotation.bounds.y += y;
+            if (!i)
+                this.origin.y = annotation.origin.y;
+            // from the top of the first annotation to the bottom of this one
+            this.bounds.height = Math.max(this.bounds.height, this.origin.y + y - annotation.origin.y + annotation.bounds.height);
+            bottom = y + depth;
         }
     }
     draw(ctxt) {

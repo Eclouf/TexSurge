@@ -63,14 +63,14 @@ layout JS (modifiable, sans effet visible pour l'instant).
 | Distance | Défaut TeX | JS par défaut | Liaison / consommation |
 |---|---|---|---|
 | `intersyllablespacenotes` | 0,24 cm | 1,25 si | → `interSyllabicMultiplier` — espace entre syllabes |
-| `interwordspacenotes` | 0,27 cm + | 0,5 si | → `interVerbalMultiplier` — espace entre mots |
+| `interwordspacenotes` | 0,29 cm + | 0,5 si | → `interVerbalMultiplier` — espace entre mots |
 | `alterationspace` | 0,07747 cm | 1,0 si | → `accidentalSpaceMultiplier` — espace des altérations |
 | `intersyllablespacestretchhyphen` | 0 cm + 0,05 cm | — | sans équivalent — stretch de justification TeX ajouté au `syllablefinalskip` des syllabes avec tiret (`gregoriotex-syllable.lua`) ; JS n'a pas de glue syllabique |
-| `interwordspacetext` | 1ex + 0,15 cm − 0,05 cm | — | sans équivalent — `minTextDistance` de l'algorithme de justification TeX (`spaces.tex`) |
+| `interwordspacetext` | 0,17 cm + 0,05 cm − 0,05 cm | — | sans équivalent — `minTextDistance` de l'algorithme de justification TeX (`spaces.tex`) |
 | `intersyllablespacenotes@alteration` | 0,1 cm | — | sans équivalent — `minNotesDistance` TeX en contexte altération (justification) |
 | `interwordspacenotes@alteration` | 0,1 cm + 0,07 cm − 0,01 cm | — | sans équivalent — idem, frontière de mot + altération |
-| `interwordspacenotes@euouae` | 0,19 cm + 0,1 cm − 0,05 cm | — | sans équivalent — `minNotesDistance` TeX en zone euouae ; JS connaît `<eu>` mais seulement pour interdire les coupures, pas pour l'espacement |
-| `interwordspacetext@euouae` | 0,8ex + 0,1 cm − 0,05 cm | — | sans équivalent — `minTextDistance` TeX en zone euouae |
+| `interwordspacenotes@euouae` | 0,23 cm + 0,1 cm − 0,05 cm | — | sans équivalent — `minNotesDistance` TeX en zone euouae ; JS connaît `<eu>` mais seulement pour interdire les coupures, pas pour l'espacement |
+| `interwordspacetext@euouae` | 0,21 cm + 0,1 cm − 0,05 cm | — | sans équivalent — `minTextDistance` TeX en zone euouae |
 | `interwordspacetext@bars` (+ `@euouae`, `@notext`, `@notext@euouae`) | 0,18–0,19 cm | — | sans équivalent — `minTextDistance`/`syllablefinalskip`/`text@requirement` de l'algorithme `\gresetbarspacing` nouveau (`spaces.tex` l.283-293, 1027-1041) ; JS n'a pas de placement texte↔barre |
 
 #### Espaces de neumes (codes gabc — P4c)
@@ -111,14 +111,14 @@ n'ont pas de site de consommation.
 
 | Distance | Défaut TeX | JS par défaut | Liaison / consommation |
 |---|---|---|---|
-| `spaceafterlineclef` | 0,27345 cm + | 1,25 si | → `spaceAfterLineClef` — après la clef de début de ligne |
-| `shortspaceafterlineclef` | 0,2 cm + | — | sans équivalent — variante TeX #4=2 pour les petites clefs intra-ligne ; JS utilise `clefChangeSpace`/`spaceAfterLineClef` |
-| `afterclefnospace` | 0 cm + 0,27345 cm | — | sans équivalent — variante TeX #4=0 (sans espace après clef) ; JS n'a pas ce contexte |
+| `spaceafterlineclef` | 0,23 cm + | 1,25 si | → `spaceAfterLineClef` — après la clef de début de ligne |
+| `shortspaceafterlineclef` | 0,18 cm + | — | sans équivalent — variante TeX #4=2 pour les petites clefs intra-ligne ; JS utilise `clefChangeSpace`/`spaceAfterLineClef` |
+| `afterclefnospace` | 0 cm + 0,27345 cm − 0 cm | — | sans équivalent — variante TeX #4=0 (sans espace après clef) ; JS n'a pas ce contexte |
 | `noclefspace` | 0,1 cm | — | sans équivalent — largeur du clef fantôme TeX (`\ifgre@showclef` faux) ; JS `clefVisibility` : invisible = 0, phantom = largeur pleine, pas de mode « petit espace fixe » |
 | `clefchangespace` | 0,27345 cm + | 1,25 si | → `clefChangeSpace` — autour d'un changement de clef |
 | `clefflatspace` | 0,05469 cm | ≈0,38 si | Consommée — gap clef→bémol dans `Clef.finishLayout` (remplace `intraNeumeSpacing` : correction de parité, snapshots régénérés) |
 | `spacebeforeinlinecustos` | 0,10938 cm + | 1,25 si | → `spaceBeforeInlineCustos` — avant un custos en ligne |
-| `spacebeforeeolcustos` | 0,3 cm | 0 si | → `spaceBeforeEolCustos` — avant le custos de fin de ligne |
+| `spacebeforeeolcustos` | 0,23 cm + | 0 si | → `spaceBeforeEolCustos` — avant le custos de fin de ligne |
 | `additionallineswidth` | 0,14584 cm | 1,0157 si | → `ledgerLineOverhang` — sur-largeur des lignes de portée |
 | `additionalcustoslineswidth` | 0,09114 cm | 0,6347 si | → `custosLedgerLineOverhang` — idem pour le custos |
 
@@ -129,21 +129,21 @@ n'ont pas de site de consommation.
 | `divisiofinalissep` | 0,1094 cm | 1,0 (×`intraNeumeSpacing`) | → `divisioFinalisSeparation` — écart des deux traits du `::` |
 | `notebarspace` | 0,31903 cm + | 1,25 si | → `noteBarSpace` — espace note↔barre |
 | `spacearoundclefbars` | 0,03645 cm + | — | sans équivalent — skip de l'algorithme `\gresetbarspacing` TeX (`signs.tex` l.440/505) ; JS n'a pas d'algorithme de placement des barres |
-| `bar@rubber` | 0 cm + 0,22787 cm − 0,02 cm | — | sans équivalent — composante rubber du calcul `bar@allocation`/`bar@shift` (`syllable.tex` l.1393/1502, `spaces.tex` l.1432) |
+| `bar@rubber` | 0 cm + 0,025 cm − 0,025 cm | — | sans équivalent — composante rubber du calcul `bar@allocation`/`bar@shift` (`syllable.tex` l.1393/1502, `spaces.tex` l.1432) |
 | `bar@<type>` et `bar@<type>@standalone@text|notext` (familles virgula, virgulaparen, minimis, minima, dominican, maior, finalis) | 0,1823–0,29169 cm + | **Consommées** — les hskips avant/après la barre de `\gre@writebar` : la `Divider` ajoute à son `extraTrailingSpace` le delta `gregorioDistanceDelta` de sa distance, et la notation précédente aussi (dans `ChantScore`, où les notations sont à plat). La distance choisie dépend de `gregorio.barSpacing` (`\gresetbarspacing` : `"new"` → variante `standalone`, `text` si la barre a une parole ; `"old"` → `bar@<type>`), du type (`,`/`` ` `` → virgula/virgulaparen, `^` → minimis, `;` → minima, `:` → maior, `::` → finalis, `;N`/`,N` → dominican) et du parenthésage. **Non couvertes** : `bar@minor`, `bar@minimaparen` (pas de barre mineure ni de minima parenthésée en gabc JS), les variantes `@short` (le « loin » de `virgula_far_pitch` TeX), `bar@finalfinalis` (`::` final de la portée non distingué) |
 | `textbartextspace` | 0,24611 cm + | — | sans équivalent — ancien algorithme de barres TeX (`main.tex` l.1382/1388) |
-| `maxbaroffsettextleft` | 0,6 cm | — | sans équivalent — décalage max du texte par rapport à la barre, nouvel algorithme (`spaces.tex` l.1077-1089) |
-| `maxbaroffsettextright` | 0 cm | — | sans équivalent — idem côté droit |
+| `maxbaroffsettextleft` | 0,3 cm | — | sans équivalent — décalage max du texte par rapport à la barre, nouvel algorithme (`spaces.tex` l.1077-1089) |
+| `maxbaroffsettextright` | 0,15 cm | — | sans équivalent — idem côté droit |
 | `maxbaroffsettext*@nobar` / `*@eol` (4 distances) | 12 / 12 / 0 / 0 cm | — | sans équivalent — variantes sans barre / fin de ligne des limites ci-dessus (`spaces.tex` l.1077-1089) ; 12 cm = « pas de limite » |
 
 #### Signes et markings
 
 | Distance | Défaut TeX | Consommation |
 |---|---|---|
-| `spacebeforesigns` | 0,05 cm + | sans équivalent — kern interne à l'assemblage des glyphes `\GrePunctumMora`, pas de site JS |
+| `spacebeforesigns` | 0,05 cm | sans équivalent — kern interne à l'assemblage des glyphes `\GrePunctumMora`, pas de site JS |
 | `spaceaftersigns` | 0,08203 cm + | sans équivalent — cas 6 de `gre@get@spaceskip` (algorithme d'espacement des barres TeX) |
 | `moraadjustment` | 0,05 cm | sans équivalent — `gre@punctummoraadjustment`, espacement des barres TeX |
-| `moraadjustmentbar` | 0 cm | sans équivalent — idem |
+| `moraadjustmentbar` | 0,05 cm | sans équivalent — idem |
 | `alterationadjustmentbar` | 0,07 cm | sans équivalent — idem |
 | `beforealterationspace` | 0,1 cm | sans équivalent — espace minimal clef↔altération au changement de clef TeX |
 | `beforelowchoralsignspace` | 0,04556 cm | sans équivalent — skip TeX avant choral sign bas, le signe JS est un overlay sans espacement propre |
@@ -175,19 +175,19 @@ n'ont pas de site de consommation.
 
 | Distance | Défaut TeX | Liaison / consommation |
 |---|---|---|
-| `spaceabovelines` | 0,45576 cm + | **Liée** → `minSpaceAboveStaff` — marge au-dessus de la portée (aussi `spaceAboveLines` par ligne, §6) ; c'est un *minimum* : le contenu au-dessus de la portée peut le dépasser |
-| `spacelinestext` | 0,60617 cm | **Liée** → `minSpaceBelowStaff` — espace portée↔texte (TeX : fixe `3.48471ex`, JS reste en intervalles de portée) ; aussi override par ligne (§6) |
+| `spaceabovelines` | 0 cm | **Liée** → `minSpaceAboveStaff` — marge au-dessus de la portée (aussi `spaceAboveLines` par ligne, §6) ; c'est un *minimum* : le contenu au-dessus de la portée peut le dépasser |
+| `spacelinestext` | 3,48471ex (fixe) | **Liée** → `minSpaceBelowStaff` — espace portée↔texte (TeX : fixe `3.48471ex`, JS reste en intervalles de portée) ; aussi override par ligne (§6) |
 | `spacebeneathtext` | 0 cm | **Liée** → `spaceBeneathText` — marge sous le texte ; aussi override par ligne (§6) |
 | `noteadditionalspacelinestext` | 0,14413 cm | sans équivalent — pas *par ligne* : espace additionnel sous la portée proportionnel à la profondeur des notes basses (`gregoriotex.lua` l.831-856, seuil `noteadditionalspacelinestextthreshold`) ; JS dimensionne par les bounds réels des glyphes, sans marge additionnelle |
-| `abovelinestextraise` | −0,1 cm | Consommée — delta sur le gap `0,5 si` entre portée et texte `al` (`altLineBaseline`/`altLineTextRect`) |
+| `abovelinestextraise` | 0,17351 cm | Consommée — delta sur le gap `0,5 si` entre portée et texte `al` (`altLineBaseline`/`altLineTextRect`) |
 | `abovelinestextheight` | 0,3 cm | sans équivalent — TeX réserve une hauteur fixe, JS mesure la hauteur réelle des glypes |
 | `translationheight` | 0,5 cm | sans équivalent — même raison (hauteur mesurée en JS) |
-| `annotationseparation` | 0,05 cm | sans équivalent — skip TeX entre annotation et contenu ; JS utilise `textStyles.annotation.separation` (en em, entre lettres) et `padding` |
-| `annotationraise` | 0 cm | Consommée — `annotationTop()` quand une annotation accompagne une lettrine |
+| `annotationseparation` | 0,05 cm | Consommée — espace entre les annotations empilées d'un `Annotations` (`Annotations.recalculateMetrics`, entre les lettres ou la boîte de ligne) ; remplace `textStyles.annotation.separation` (en em, sans effet) |
+| `annotationraise` | −0,2 cm | Consommée — décalage vertical de l'annotation, avec ou sans lettrine (`ChantLine` pour la position par défaut, `annotationTop()` à côté d'une lettrine) |
 | `commentaryseparation` | 0,05 cm | sans équivalent — pas de type « commentary » dans JS |
-| `commentaryraise` | 0,2 cm | sans équivalent — idem |
-| `afterinitialshift` | 0,2457 cm | sans équivalent — kern TeX autour de la lettrine ; JS positionne le drop cap via `dropCapPlacement` |
-| `beforeinitialshift` | 0,2457 cm | sans équivalent — idem |
+| `commentaryraise` | 0,17351 cm | sans équivalent — idem |
+| `afterinitialshift` | 0,2 cm | sans équivalent — kern TeX autour de la lettrine ; JS positionne le drop cap via `dropCapPlacement` |
+| `beforeinitialshift` | 0,2 cm | sans équivalent — idem |
 | `manualinitialwidth` | 0 cm | Consommée — si > 0, remplace la largeur mesurée de la lettrine dans `lineExtent` |
 | `minimalinitialwidth` | 0 cm | Consommée — plancher de la largeur **automatique** de la lettrine dans `lineExtent` ; ignorée si `manualinitialwidth` > 0, comme TeX (`gregoriotex-main.tex` l.353) |
 | `minimalspaceatlinebeginning` | 0,05 cm | sans équivalent — sert à `\gre@calculate@bolshift` (algorithme TeX de décalage en début de ligne), absent en JS |
@@ -202,9 +202,9 @@ n'ont pas de site de consommation.
 | `abovelinesnabcraise` | 0,17351 cm | Consommée — delta ajouté à `NabcDimensions.aboveLinesRaise` dans `layoutNabcLines` (baseline du NABC au-dessus de la portée) |
 | `abovelinesnabcheight` | 0,3 cm | Consommée — delta sur `NabcDimensions.aboveLinesHeight` (hauteur réservée au-dessus de la baseline, `ChantLine.ts`) |
 | `belowlinesnabcheight` | 0,6 cm | Consommée — delta sur `NabcDimensions.belowLinesHeight` (baseline du NABC sous la portée) |
-| `parskip` | 0pt + 1pt | sans équivalent — espace *entre paragraphes* TeX ; un score = un paragraphe, JS rend un score à la fois |
-| `lineskip` | 1pt | sans équivalent — colle interligne TeX de secours quand les boîtes sont hautes ; JS empile par hauteur + `spaceBetweenSystems` |
-| `baselineskip` | 14,5pt | sans équivalent — distance baseline-à-baseline TeX ; JS n'a pas de baseline de système, l'espacement est `spaceBetweenSystems` (réglage exsurge sans distance TeX) |
+| `parskip` | 1pt + 1pt | sans équivalent — espace *entre paragraphes* TeX ; un score = un paragraphe, JS rend un score à la fois |
+| `lineskip` | 0pt + 1pt | sans équivalent — colle interligne TeX de secours quand les boîtes sont hautes ; JS empile par hauteur + `spaceBetweenSystems` |
+| `baselineskip` | 55pt + 5pt − 5pt | sans équivalent — distance baseline-à-baseline TeX ; JS n'a pas de baseline de système, l'espacement est `spaceBetweenSystems` (réglage exsurge sans distance TeX) |
 | `lineskiplimit` | 0pt | sans équivalent — seuil TeX pour basculer sur `lineskip` |
 | `emergencystretch` | 0pt | sans équivalent — paramètre de paragraphe TeX sauvegardé/remplacé le temps de la gravure (`spaces.tex` l.86-120) ; la passe d'urgence du retour à la ligne JS est déjà illimitée (`LineBreaking.plan`, seuil `Infinity` dans la boucle `pretolerance`/`tolerance`) |
 

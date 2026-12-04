@@ -122,6 +122,10 @@ const LIMIT_EN = {
     "requires text above the staff [alt:…]",
   "nécessite une annotation + une lettrine (en-tête gabc)":
     "requires an annotation + a drop cap (gabc header)",
+  "nécessite une annotation (en-tête gabc)":
+    "requires an annotation (gabc header)",
+  "nécessite ≥ 2 annotations (en-têtes gabc dupliqués)":
+    "requires ≥ 2 annotations (repeated gabc headers)",
   "n'agit que si > 0 (0 = largeur automatique de la lettrine)":
     "only acts if > 0 (0 = automatic drop-cap width)",
   "n'agit que sur la lettrine à largeur automatique":
@@ -145,6 +149,10 @@ const LIMIT_EN = {
 // le nom français de la barre ; ils sont générés ci-dessous dans BAR_DESC_EN.
 // ---------------------------------------------------------------------------
 const DESC_EN = {
+  "Consommée — espace entre les annotations empilées d'un `Annotations` (`Annotations.recalculateMetrics`, entre les lettres ou la boîte de ligne) ; remplace `textStyles.annotation.separation` (en em, sans effet)":
+    "Consumed — space between the stacked annotations of an `Annotations` (`Annotations.recalculateMetrics`, between the letters or the line box); replaces `textStyles.annotation.separation` (in ems, no effect)",
+  "Consommée — décalage vertical de l'annotation, avec ou sans lettrine (`ChantLine` pour la position par défaut, `annotationTop()` à côté d'une lettrine)":
+    "Consumed — vertical offset of the annotation, with or without a drop cap (`ChantLine` for the default position, `annotationTop()` beside a drop cap)",
   "→ `accidentalSpaceMultiplier` — espace des altérations":
     "→ `accidentalSpaceMultiplier` — accidental spacing",
   "→ `interSyllabicMultiplier` — espace entre syllabes":

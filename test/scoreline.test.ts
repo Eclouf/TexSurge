@@ -419,13 +419,15 @@ describe("slur shift distances (P11)", function() {
       assert(y, "above-lines text has no y: " + m[0]);
       return parseFloat(y[1]);
     }
-    var yDefault = altY();
+    var yDefault = altY(function(c) {
+      c.gregorio.changeDim("abovelinestextraise", "0cm");
+    });
     var yShifted = altY(function(c) {
-      c.gregorio.changeDim("abovelinestextraise", "0cm"); // TeX default -0.1cm
+      c.gregorio.changeDim("abovelinestextraise", "0.1cm");
     });
     var ctxt = new Drawing.ChantContext();
     var deltaSi =
-      texLengthToStaffIntervals("0cm")! - texLengthToStaffIntervals("-0.1cm")!;
+      texLengthToStaffIntervals("0.1cm")! - texLengthToStaffIntervals("0cm")!;
     var si = ctxt.staffInterval;
     // a bigger extra raise lifts the text: its y shrinks
     assert(Math.abs(yDefault - yShifted - deltaSi * si) < 0.6);
@@ -441,14 +443,45 @@ describe("slur shift distances (P11)", function() {
       assert(score.annotation, "no annotation");
       return score.annotation!.bounds.y;
     }
-    var yDefault = annotationY();
+    var yDefault = annotationY(function(c) {
+      c.gregorio.changeDim("annotationraise", "0cm");
+    });
     var yShifted = annotationY(function(c) {
-      c.gregorio.changeDim("annotationraise", "0.1cm"); // TeX default 0
+      c.gregorio.changeDim("annotationraise", "0.1cm");
     });
     var ctxt = new Drawing.ChantContext();
-    var deltaSi = texLengthToStaffIntervals("0.1cm")!;
+    var deltaSi = texLengthToStaffIntervals("0.1cm")! - texLengthToStaffIntervals("0cm")!;
     var si = ctxt.staffInterval;
     // a raise makes the annotation's top y smaller
+    assert(Math.abs(yDefault - yShifted - deltaSi * si) < 0.6);
+  });
+
+  it("annotationraise lowers the annotation by TeX's default, with or without a drop cap", function() {
+    var source = "a(f) b(g) c(h) d(i) e(j)";
+    function annotationY(setup?: (ctxt: Drawing.ChantContext) => void) {
+      var { score, ctxt } = layout(setup, source, 400, false);
+      score.annotation = new Drawing.Annotation(ctxt, "Ps.");
+      score.performLayout(ctxt);
+      score.layoutChantLines(ctxt, 400);
+      assert(score.annotation, "no annotation");
+      return score.annotation!.bounds.y;
+    }
+    var ctxt = new Drawing.ChantContext();
+    var si = ctxt.staffInterval;
+    var texDefault = texLengthToStaffIntervals("-0.2cm")!;
+    // GregorioTeX's default annotationraise is -0.2cm: the annotation sits
+    // lower than with no raise at all
+    var yDefault = annotationY();
+    var yNone = annotationY(function(c) {
+      c.gregorio.changeDim("annotationraise", "0cm");
+    });
+    assert(Math.abs(yDefault - yNone + texDefault * si) < 0.6);
+    // and a raise still moves it up without a drop cap
+    var yShifted = annotationY(function(c) {
+      c.gregorio.changeDim("annotationraise", "0.1cm");
+    });
+    var deltaSi =
+      texLengthToStaffIntervals("0.1cm")! - texLengthToStaffIntervals("-0.2cm")!;
     assert(Math.abs(yDefault - yShifted - deltaSi * si) < 0.6);
   });
 

@@ -32,7 +32,7 @@ import {
   type ReadNotations
 } from "./Exsurge.Chant.LineBreaking.js";
 import { Custos, Divider, InsertionCursor, barSpaceDeltaPx } from "./Exsurge.Chant.Signs.js";
-import { gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { distanceSi } from "./Exsurge.Distances.js";
 import { Pitch, Rect, Step } from "./Exsurge.Core.js";
 import {
   Annotation, CavumGlyphCode, ChantLayoutElement,
@@ -1597,7 +1597,7 @@ export class ChantScore {
         this.dropCap!.origin.y;
     var top = lowest < staffTop ? lowest : centered ? (staffTop + lowest) / 2 : staffTop;
     return (
-      top - gregorioShiftDelta(ctxt, "annotationraise", "0cm") * ctxt.staffInterval
+      top - (distanceSi(ctxt, "annotationraise") ?? 0) * ctxt.staffInterval
     );
   }
 

@@ -1,3 +1,18 @@
+## Unreleased
+
+
+### Bug Fixes
+
+* **chant:** space stacked annotations by `annotationseparation` and apply `annotationraise` with or without a drop cap, as GregorioTeX does
+* **distances:** update every GregorioTeX distance default to GregorioTeX 6.2.0 (`gsp-default.tex`), including `spacelinestext` as `fixed` and the five TeX paragraph parameters as `scalable`
+
+
+### Features
+
+* **gregorio:** keep `textStyles.annotation.separation` as an exsurge alias overriding `annotationseparation`
+* **tools:** add `check-gregorio-distances.mjs`, a dynamic per-distance check of the registry against `gsp-default.tex`
+
+
 ## [2.8.7](https://github.com/bbloomf/exsurge/compare/v2.8.6...v2.8.7) (2026-11-20)
 
 

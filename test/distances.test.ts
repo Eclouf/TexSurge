@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 import assert from "node:assert";
-import { ChantContext } from "../src/Exsurge.Drawing.js";
+import { Annotations, ChantContext } from "../src/Exsurge.Drawing.js";
 import { DistanceStore, GREGORIO_SPACES } from "../src/Exsurge.Distances.js";
 import { texLengthToStaffIntervals } from "../src/texLengths.js";
 
@@ -213,6 +213,49 @@ describe("ChantContext.distances and gregorio (GregorioTeX's named distances)", 
     ctxt.gregorio.staffLineThickness = 1;
     ctxt.setStaffHeight(37.5);
     assert(Math.abs(ctxt.staffLineWeight - weight) < 1e-9);
+  });
+
+  it("keeps TeX's defaults for annotationseparation and annotationraise", function() {
+    var ctxt = new ChantContext();
+    assert(Math.abs(ctxt.gregorio.distance("annotationseparation")! - texLengthToStaffIntervals("0.05 cm")!) < 1e-9);
+    assert(Math.abs(ctxt.gregorio.distance("annotationraise")! - texLengthToStaffIntervals("-0.2 cm")!) < 1e-9);
+  });
+
+  it("registers GregorioTeX 6.2.0's defaults", function() {
+    // gsp-default loads TeX's own values, bound distances included
+    var ctxt = new ChantContext();
+    assert(ctxt.gregorio.loadSpaceConf("gsp-default"));
+    // distances whose TeX default changed between 4.2.0 and 6.2.0
+    for (const [name, tex] of [
+      ["interwordspacenotes", "0.29 cm plus 0.05 cm minus 0.05 cm"],
+      ["interwordspacetext", "0.17 cm plus 0.05 cm minus 0.05 cm"],
+      ["abovelinestextraise", "0.17351 cm"],
+      ["moraadjustmentbar", "0.050 cm"],
+      ["maxbaroffsettextright", "0.15 cm"],
+      ["spaceabovelines", "0 cm"],
+      ["spacelinestext", "3.48471ex"]
+    ] as const) {
+      assert(Math.abs(ctxt.gregorio.distance(name)! - texLengthToStaffIntervals(tex)!) < 1e-9, name);
+    }
+    // spacelinestext is fixed in TeX 6.2.0
+    assert.equal(ctxt.gregorio.distanceSpec("spacelinestext")!.scalable, false);
+  });
+
+  it("spaces the annotations of an Annotations by annotationseparation", function() {
+    function secondAnnotationY(change?: string) {
+      var ctxt = new ChantContext();
+      if (change) ctxt.gregorio.changeDim("annotationseparation", change);
+      var annotations = new Annotations(ctxt, "Ant.", "VIII");
+      annotations.recalculateMetrics(ctxt);
+      return annotations.annotations[1].bounds.y;
+    }
+    var ctxt = new ChantContext();
+    var si = ctxt.staffInterval;
+    var delta =
+      (texLengthToStaffIntervals("0.2cm")! - texLengthToStaffIntervals("0.05cm")!) * si;
+    // the second annotation's baseline moves down by exactly the change of
+    // the separation, whatever the letters measure
+    assert(Math.abs(secondAnnotationY("0.2cm") - secondAnnotationY() - delta) < 1e-6);
   });
 
   it("DistanceStore keeps specs in staff intervals with the scalable flag", function() {

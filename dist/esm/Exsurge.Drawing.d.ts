@@ -402,12 +402,10 @@ export interface TextStyleWithStaffPadding {
 export interface TextStyleForAnnotation extends TextStyleWithStaffPadding {
     /**
      * The space between the bottom of the letters of one annotation of an
-     * Annotations and the top of the letters of the next, in ems, as in
-     * Gregorio, where the lines are stacked by their heights (so that a line in
-     * small caps isn't as far below the line above it as a line of capitals
-     * would be), unless lineHeight is set, or the letters can't be measured
-     * (see Annotation.letterBounds()).  ChantContext's constructor sets it to
-     * 0.25.
+     * Annotations and the top of the letters of the next, in ems — the
+     * exsurge way, kept for compatibility: a value other than the 0.25
+     * default overrides GregorioTeX's annotationseparation distance for the
+     * stacking (see Annotations.recalculateMetrics()).
      */
     separation: number;
 }

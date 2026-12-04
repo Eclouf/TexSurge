@@ -26,7 +26,7 @@ import { ChantLineBreak, NoteShape, TextOnly } from "./Exsurge.Chant.js";
 import { BraceAttachment, BracePoint, BraceShape, HorizontalEpisemaAlignment, Slur, ledgerLinePosition } from "./Exsurge.Chant.Markings.js";
 import { AccidentalType, Custos, DoubleBar, FullBar } from "./Exsurge.Chant.Signs.js";
 import { hasDrawnLedgerLine } from "./ledgerLines.js";
-import { gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
+import { distanceSi, gregorioDistanceDelta, gregorioShiftDelta } from "./Exsurge.Distances.js";
 import { Point, Rect } from "./Exsurge.Core.js";
 import { ChantLayoutElement, CurlyBraceVisualizer, GlyphCode, joinFragments, Lyric, LyricArray, LyricType, MarkingPositionHint, NabcDimensions, RoundBraceVisualizer, SvgOutputs } from "./Exsurge.Drawing.js";
 import { Glyphs } from "./Exsurge.Glyphs.js";
@@ -327,6 +327,7 @@ export class ChantLine extends ChantLayoutElement {
         return this.score.staffLineCount - 1;
     }
     performLayout(ctxt) {
+        var _a;
         // start off with a rectangle that holds at least the four staff lines
         const staffSpaces = this.staffSpaces;
         const staffLineCount = this.score.staffLineCount;
@@ -498,9 +499,13 @@ export class ChantLine extends ChantLayoutElement {
         if (this.isFirstLine) {
             var dropCap = this.score.dropCapOnFirstLine(ctxt) ? this.score.dropCap : null;
             if (this.score.annotation !== null) {
-                // annotations use dominant-baseline to align text to the top
+                // annotations use dominant-baseline to align text to the top; the
+                // annotationraise distance shifts them as in GregorioTeX (a drop
+                // cap's annotationTop() applies it too)
                 this.score.annotation.bounds.x = this.staffLeft / 2;
-                this.score.annotation.bounds.y = -ctxt.staffInterval * (staffLineCount * 2 - 1);
+                this.score.annotation.bounds.y =
+                    -ctxt.staffInterval * (staffLineCount * 2 - 1) -
+                        ((_a = distanceSi(ctxt, "annotationraise")) !== null && _a !== void 0 ? _a : 0) * ctxt.staffInterval;
                 if (dropCap !== null) {
                     this.score.annotation.bounds.y = this.score.annotationTop(ctxt, this.lyricLineBaseline, true);
                     if (this.score.annotation.bounds.y < this.notationBounds.y) {

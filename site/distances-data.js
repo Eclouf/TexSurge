@@ -3,7 +3,7 @@
 var DISTANCES_DATA = [
  {
   "name": "alterationspace",
-  "tex": "0.07747cm",
+  "tex": "0.07747 cm",
   "value": 1,
   "field": "accidentalSpaceMultiplier",
   "unit": "intraNeumeSpacing",
@@ -19,7 +19,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "intersyllablespacenotes",
-  "tex": "0.24cm",
+  "tex": "0.24 cm",
   "value": 1.25,
   "field": "interSyllabicMultiplier",
   "unit": "intraNeumeSpacing",
@@ -35,7 +35,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "intersyllablespacenotes@alteration",
-  "tex": "0.1cm",
+  "tex": "0.1 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -67,7 +67,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacenotes",
-  "tex": "0.27cm plus 0.15cm minus 0.05cm",
+  "tex": "0.29 cm plus 0.05 cm minus 0.05 cm",
   "value": 0.5,
   "field": "interVerbalMultiplier",
   "unit": "intraNeumeSpacing",
@@ -83,7 +83,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacenotes@alteration",
-  "tex": "0.1cm plus 0.07cm minus 0.01cm",
+  "tex": "0.1 cm plus 0.07 cm minus 0.01 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -99,7 +99,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacenotes@euouae",
-  "tex": "0.19cm plus 0.1cm minus 0.05cm",
+  "tex": "0.23 cm plus 0.1 cm minus 0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -115,7 +115,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext",
-  "tex": "1ex plus 0.15cm minus 0.05cm",
+  "tex": "0.17 cm plus 0.05 cm minus 0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -131,7 +131,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext@bars",
-  "tex": "0.18cm",
+  "tex": "0.18 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -147,7 +147,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext@euouae",
-  "tex": "0.8ex plus 0.1cm minus 0.05cm",
+  "tex": "0.21 cm plus 0.1 cm minus 0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -163,7 +163,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bitristrospace",
-  "tex": "0.06927cm plus 0.00182cm minus 0.00546cm",
+  "tex": "0.06927 cm plus 0.00182 cm minus 0.00546 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -179,7 +179,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bitrivirspace",
-  "tex": "0.06927cm plus 0.00182cm minus 0.00546cm",
+  "tex": "0.06927 cm plus 0.00182 cm minus 0.00546 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -195,7 +195,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "glyphspace",
-  "tex": "0.21877cm plus 0.01822cm minus 0.01822cm",
+  "tex": "0.21877 cm plus 0.01822 cm minus 0.01822 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -211,7 +211,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "halfspace",
-  "tex": "0.03463cm plus 0.00091cm minus 0.00182cm",
+  "tex": "0.03463 cm plus 0.00091 cm minus 0.00182 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -227,7 +227,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interelementspace",
-  "tex": "0.06927cm plus 0.00182cm minus 0.00363cm",
+  "tex": "0.06927 cm plus 0.00182 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -243,7 +243,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interglyphspace",
-  "tex": "0.06927cm plus 0.00363cm minus 0.00363cm",
+  "tex": "0.06927 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -259,7 +259,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "largerspace",
-  "tex": "0.10938cm plus 0.01822cm minus 0.00911cm",
+  "tex": "0.10938 cm plus 0.01822 cm minus 0.00911 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -275,7 +275,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maximumspacewithoutdash",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -291,7 +291,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "zerowidthspace",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -307,7 +307,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "additionalcustoslineswidth",
-  "tex": "0.09114cm",
+  "tex": "0.09114 cm",
   "value": 0.6347,
   "field": "custosLedgerLineOverhang",
   "unit": "staffIntervals",
@@ -323,7 +323,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "additionallineswidth",
-  "tex": "0.14584cm",
+  "tex": "0.14584 cm",
   "value": 1.0157,
   "field": "ledgerLineOverhang",
   "unit": "staffIntervals",
@@ -339,7 +339,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "afterclefnospace",
-  "tex": "0cm plus 0.27345cm",
+  "tex": "0 cm plus 0.27345 cm minus 0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -355,7 +355,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "clefchangespace",
-  "tex": "0.27345cm plus 0.14584cm minus 0.01367cm",
+  "tex": "0.27345 cm plus 0.14584 cm minus 0.01367 cm",
   "value": 1.25,
   "field": "clefChangeSpace",
   "unit": "staffIntervals",
@@ -371,7 +371,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "clefflatspace",
-  "tex": "0.05469cm plus 0.00638cm minus 0.00638cm",
+  "tex": "0.05469 cm plus 0.00638 cm minus 0.00638 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -387,7 +387,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "noclefspace",
-  "tex": "0.1cm",
+  "tex": "0.1 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -403,7 +403,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "shortspaceafterlineclef",
-  "tex": "0.2cm plus 0.2cm minus 0.01367cm",
+  "tex": "0.18 cm plus 0 cm minus 0.01367 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -419,7 +419,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spaceafterlineclef",
-  "tex": "0.27345cm plus 0.14584cm minus 0.01367cm",
+  "tex": "0.23 cm plus 0 cm minus 0.01367 cm",
   "value": 1.25,
   "field": "spaceAfterLineClef",
   "unit": "staffIntervals",
@@ -435,7 +435,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacebeforeeolcustos",
-  "tex": "0.3cm",
+  "tex": "0.23 cm plus 0 cm minus 0 cm",
   "value": 0,
   "field": "spaceBeforeEolCustos",
   "unit": "staffIntervals",
@@ -451,7 +451,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacebeforeinlinecustos",
-  "tex": "0.10938cm plus 0.01822cm minus 0.00911cm",
+  "tex": "0.10938 cm plus 0.01822 cm minus 0.00911 cm",
   "value": 1.25,
   "field": "spaceBeforeInlineCustos",
   "unit": "staffIntervals",
@@ -467,7 +467,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@rubber",
-  "tex": "0cm plus 0.22787cm minus 0.02cm",
+  "tex": "0 cm plus 0.025 cm minus 0.025 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -483,7 +483,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "divisiofinalissep",
-  "tex": "0.1094cm",
+  "tex": "0.1094 cm",
   "value": 1,
   "field": "divisioFinalisSeparation",
   "unit": "intraNeumeSpacing",
@@ -499,7 +499,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextleft",
-  "tex": "0.6cm",
+  "tex": "0.3 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -515,7 +515,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextright",
-  "tex": "0cm",
+  "tex": "0.15 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -531,7 +531,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "notebarspace",
-  "tex": "0.31903cm plus 0.27345cm minus 0.02824cm",
+  "tex": "0.31903 cm plus 0.27345 cm minus 0.02824 cm",
   "value": 1.25,
   "field": "noteBarSpace",
   "unit": "staffIntervals",
@@ -547,7 +547,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacearoundclefbars",
-  "tex": "0.03645cm plus 0.00455cm minus 0.0009cm",
+  "tex": "0.03645 cm plus 0.00455 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -563,7 +563,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "textbartextspace",
-  "tex": "0.24611cm plus 0.13672cm minus 0.04921cm",
+  "tex": "0.24611 cm plus 0.13672 cm minus 0.04921 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -579,7 +579,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@dominican",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -595,7 +595,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@dominican@standalone@notext",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -611,7 +611,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@dominican@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -627,7 +627,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalfinalis",
-  "tex": "0.29169cm plus 0.07292cm minus 0.27345cm",
+  "tex": "0.29169 cm plus 0.07292 cm minus 0.27345 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -643,7 +643,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalfinalis@standalone@notext",
-  "tex": "0.29169cm",
+  "tex": "0.29169 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -659,7 +659,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalfinalis@standalone@text",
-  "tex": "0.29169cm",
+  "tex": "0.29169 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -675,7 +675,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalis",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -691,7 +691,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalis@standalone@notext",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -707,7 +707,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@finalis@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -723,7 +723,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@maior",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -739,7 +739,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@maior@standalone@notext",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -755,7 +755,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@maior@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -771,7 +771,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -787,7 +787,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima@short",
-  "tex": "0.12cm plus 0.05cm minus 0.00469cm",
+  "tex": "0.12 cm plus 0.05 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -803,7 +803,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima@standalone@notext",
-  "tex": "0.2cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -819,7 +819,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima@standalone@notext@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -835,7 +835,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -851,7 +851,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minima@standalone@text@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -867,7 +867,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -883,7 +883,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen@short",
-  "tex": "0.12cm plus 0.05cm minus 0.00469cm",
+  "tex": "0.12 cm plus 0.05 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -899,7 +899,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen@standalone@notext",
-  "tex": "0.2cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -915,7 +915,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen@standalone@notext@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -931,7 +931,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -947,7 +947,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimaparen@standalone@text@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -963,7 +963,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -979,7 +979,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis@short",
-  "tex": "0.12cm plus 0.05cm minus 0.00469cm",
+  "tex": "0.12 cm plus 0.05 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -995,7 +995,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis@standalone@notext",
-  "tex": "0.2cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1011,7 +1011,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis@standalone@notext@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1027,7 +1027,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1043,7 +1043,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minimis@standalone@text@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1059,7 +1059,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minor",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1075,7 +1075,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minor@standalone@notext",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1091,7 +1091,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@minor@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1107,7 +1107,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1123,7 +1123,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula@short",
-  "tex": "0.13cm plus 0.05cm minus 0.00469cm",
+  "tex": "0.13 cm plus 0.05 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1139,7 +1139,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula@standalone@notext",
-  "tex": "0.2cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1155,7 +1155,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula@standalone@notext@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1171,7 +1171,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1187,7 +1187,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgula@standalone@text@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1203,7 +1203,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen",
-  "tex": "0.1823cm plus 0.22787cm minus 0.00469cm",
+  "tex": "0.1823 cm plus 0.22787 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1219,7 +1219,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen@short",
-  "tex": "0.13cm plus 0.05cm minus 0.00469cm",
+  "tex": "0.13 cm plus 0.05 cm minus 0.00469 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1235,7 +1235,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen@standalone@notext",
-  "tex": "0.2cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1251,7 +1251,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen@standalone@notext@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1267,7 +1267,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen@standalone@text",
-  "tex": "0.2323cm",
+  "tex": "0.2323 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1283,7 +1283,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bar@virgulaparen@standalone@text@short",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1299,7 +1299,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext@bars@euouae",
-  "tex": "0.18cm",
+  "tex": "0.18 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1315,7 +1315,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext@bars@notext",
-  "tex": "0.19cm",
+  "tex": "0.19 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1331,7 +1331,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "interwordspacetext@bars@notext@euouae",
-  "tex": "0.18cm",
+  "tex": "0.18 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1347,7 +1347,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextleft@eol",
-  "tex": "0cm",
+  "tex": "0.0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1363,7 +1363,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextleft@nobar",
-  "tex": "12cm",
+  "tex": "12 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1379,7 +1379,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextright@eol",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1395,7 +1395,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "maxbaroffsettextright@nobar",
-  "tex": "12cm",
+  "tex": "12 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1411,7 +1411,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "alterationadjustmentbar",
-  "tex": "0.07cm",
+  "tex": "0.07 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1427,7 +1427,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "beforealterationspace",
-  "tex": "0.1cm",
+  "tex": "0.1 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1443,7 +1443,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "beforelowchoralsignspace",
-  "tex": "0.04556cm plus 0.00638cm minus 0.00638cm",
+  "tex": "0.04556 cm plus 0.00638 cm minus 0.00638 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1459,7 +1459,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "braceshift",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1475,7 +1475,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "choralsigndownshift",
-  "tex": "0.00911cm",
+  "tex": "0.00911 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1491,7 +1491,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "choralsignupshift",
-  "tex": "0.04556cm",
+  "tex": "0.04556 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1507,7 +1507,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "clivisalignmentmin",
-  "tex": "0.3cm",
+  "tex": "0.3 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1523,7 +1523,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "curlybraceaccentusshift",
-  "tex": "-0.05cm",
+  "tex": "-0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1539,7 +1539,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "moraadjustment",
-  "tex": "0.05cm",
+  "tex": "0.050 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1555,7 +1555,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "moraadjustmentbar",
-  "tex": "0cm",
+  "tex": "0.050 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1571,7 +1571,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "overslurshift",
-  "tex": "0.05cm",
+  "tex": "0.05000 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1587,7 +1587,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "raresignshift",
-  "tex": "0.18302cm",
+  "tex": "0.18302 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1603,7 +1603,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spaceaftersigns",
-  "tex": "0.08203cm plus 0.0082cm minus 0.0082cm",
+  "tex": "0.08203 cm plus 0.0082 cm minus 0.0082 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1619,7 +1619,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacebeforesigns",
-  "tex": "0.05cm plus 0.004cm minus 0.004cm",
+  "tex": "0.050 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1635,7 +1635,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "underslurshift",
-  "tex": "0.01cm",
+  "tex": "0.01000 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1651,7 +1651,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "hepisemamiddleshift",
-  "tex": "0.07206cm",
+  "tex": "0.07206 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1667,7 +1667,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "lineporrectuspunctummorashift",
-  "tex": "0.04575cm",
+  "tex": "0.04575 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1683,7 +1683,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "linepunctummorashift",
-  "tex": "-0.06314cm",
+  "tex": "-0.06314 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1699,7 +1699,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "overhepisemahighshift",
-  "tex": "0.10066cm",
+  "tex": "0.10066 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1715,7 +1715,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "overhepisemalowshift",
-  "tex": "0.02287cm",
+  "tex": "0.02287 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1731,7 +1731,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spaceamonepespunctummorashift",
-  "tex": "0.00183cm",
+  "tex": "0.00183 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1747,7 +1747,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spaceporrectuspunctummorashift",
-  "tex": "0.00000cm",
+  "tex": "0.00000 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1763,7 +1763,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacepunctummorashift",
-  "tex": "-0.02013cm",
+  "tex": "-0.02013 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1779,7 +1779,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "underhepisemahighshift",
-  "tex": "0.10981cm",
+  "tex": "0.10981 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1795,7 +1795,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "underhepisemalowshift",
-  "tex": "0.02763cm",
+  "tex": "0.02763 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1811,7 +1811,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "vepisemahighshift",
-  "tex": "0.06634cm",
+  "tex": "0.06634 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1827,7 +1827,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "vepisemalowshift",
-  "tex": "-0.01262cm",
+  "tex": "-0.01262 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1843,7 +1843,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "abovelinestextheight",
-  "tex": "0.3cm",
+  "tex": "0.3 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1859,7 +1859,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "abovelinestextraise",
-  "tex": "-0.1cm",
+  "tex": "0.17351 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1875,7 +1875,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "afterinitialshift",
-  "tex": "0.2457cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1891,15 +1891,15 @@ var DISTANCES_DATA = [
  },
  {
   "name": "annotationraise",
-  "tex": "0cm",
+  "tex": "-0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
   "scalable": true,
   "active": true,
   "category": "Lignes, textes et annotations",
-  "desc": "Consommée — `annotationTop()` quand une annotation accompagne une lettrine",
-  "limit": "nécessite une annotation + une lettrine (en-tête gabc)",
+  "desc": "Consommée — décalage vertical de l'annotation, avec ou sans lettrine (`ChantLine` pour la position par défaut, `annotationTop()` à côté d'une lettrine)",
+  "limit": "nécessite une annotation (en-tête gabc)",
   "bounds": [
    -1,
    8
@@ -1907,15 +1907,15 @@ var DISTANCES_DATA = [
  },
  {
   "name": "annotationseparation",
-  "tex": "0.05cm",
+  "tex": "0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
   "scalable": true,
-  "active": false,
+  "active": true,
   "category": "Lignes, textes et annotations",
-  "desc": "sans équivalent — skip TeX entre annotation et contenu ; JS utilise `textStyles.annotation.separation` (en em, entre lettres) et `padding`",
-  "limit": null,
+  "desc": "Consommée — espace entre les annotations empilées d'un `Annotations` (`Annotations.recalculateMetrics`, entre les lettres ou la boîte de ligne) ; remplace `textStyles.annotation.separation` (en em, sans effet)",
+  "limit": "nécessite ≥ 2 annotations (en-têtes gabc dupliqués)",
   "bounds": [
    0,
    5
@@ -1923,7 +1923,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "beforeinitialshift",
-  "tex": "0.2457cm",
+  "tex": "0.2 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1939,7 +1939,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "commentaryraise",
-  "tex": "0.2cm",
+  "tex": "0.17351 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1955,7 +1955,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "commentaryseparation",
-  "tex": "0.05cm",
+  "tex": "0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1971,7 +1971,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "initialraise",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -1987,7 +1987,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "manualinitialwidth",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2003,7 +2003,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "minimalinitialwidth",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2019,7 +2019,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "minimalspaceatlinebeginning",
-  "tex": "0.05cm",
+  "tex": "0.05 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2035,7 +2035,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "noteadditionalspacelinestext",
-  "tex": "0.14413cm",
+  "tex": "0.14413 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2051,7 +2051,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spaceabovelines",
-  "tex": "0.45576cm plus 0.36461cm minus 0.09114cm",
+  "tex": "0 cm",
   "value": 2,
   "field": "minSpaceAboveStaff",
   "unit": "staffIntervals",
@@ -2067,7 +2067,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacebeneathtext",
-  "tex": "0cm",
+  "tex": "0 cm",
   "value": 0,
   "field": "spaceBeneathText",
   "unit": "staffIntervals",
@@ -2083,11 +2083,11 @@ var DISTANCES_DATA = [
  },
  {
   "name": "spacelinestext",
-  "tex": "0.60617cm",
+  "tex": "3.48471ex",
   "value": 1,
   "field": "minSpaceBelowStaff",
   "unit": "staffIntervals",
-  "scalable": true,
+  "scalable": false,
   "active": true,
   "category": "Lignes, textes et annotations",
   "desc": "**Liée** → `minSpaceBelowStaff` — espace portée↔texte (TeX : fixe `3.48471ex`, JS reste en intervalles de portée) ; aussi override par ligne (§6)",
@@ -2099,7 +2099,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "translationheight",
-  "tex": "0.5cm",
+  "tex": "0.5 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2115,7 +2115,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "abovelinesnabcheight",
-  "tex": "0.3cm",
+  "tex": "0.3 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2131,7 +2131,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "abovelinesnabcraise",
-  "tex": "0.17351cm",
+  "tex": "0.17351 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2147,7 +2147,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "baselineskip",
-  "tex": "14.5pt",
+  "tex": "55pt plus 5pt minus 5pt",
   "value": null,
   "field": null,
   "unit": null,
@@ -2195,7 +2195,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "lineskip",
-  "tex": "1pt",
+  "tex": "0pt plus 1pt",
   "value": null,
   "field": null,
   "unit": null,
@@ -2227,7 +2227,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "nabcinterelementspace",
-  "tex": "0.06927cm plus 0.00182cm minus 0.00363cm",
+  "tex": "0.06927 cm plus 0.00182 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2243,7 +2243,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "nabclargerspace",
-  "tex": "0.10938cm plus 0.01822cm minus 0.00911cm",
+  "tex": "0.10938 cm plus 0.01822 cm minus 0.00911 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2259,7 +2259,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "parskip",
-  "tex": "0pt plus 1pt",
+  "tex": "1pt plus 1pt",
   "value": null,
   "field": null,
   "unit": null,
@@ -2275,7 +2275,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendinginclinatumtonobarbigshift",
-  "tex": "0.04427cm plus 0.00363cm minus 0.00363cm",
+  "tex": "0.04427 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2291,7 +2291,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendinginclinatumtonobarmaxshift",
-  "tex": "0.12927cm plus 0.00363cm minus 0.00363cm",
+  "tex": "0.12927 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2307,7 +2307,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendinginclinatumtonobarshift",
-  "tex": "-0.02473cm plus 0.00363cm minus 0.00363cm",
+  "tex": "-0.02473 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2323,7 +2323,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendingpunctuminclinatumanddebilisshift",
-  "tex": "-0.02278cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.02278 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2339,7 +2339,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendingpunctuminclinatumbigshift",
-  "tex": "0.07565cm plus 0.0009cm minus 0.0009cm",
+  "tex": "0.07565 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2355,7 +2355,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendingpunctuminclinatumdescendingshift",
-  "tex": "-0.07918cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.07918 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2371,7 +2371,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendingpunctuminclinatummaxshift",
-  "tex": "0.17865cm plus 0.0009cm minus 0.0009cm",
+  "tex": "0.17865 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2387,7 +2387,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "ascendingpunctuminclinatumshift",
-  "tex": "-0.03918cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.03918 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2403,7 +2403,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "beforepunctainclinatashift",
-  "tex": "0.05286cm plus 0.00728cm minus 0.00455cm",
+  "tex": "0.05286 cm plus 0.00728 cm minus 0.00455 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2419,7 +2419,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bracketdownshift",
-  "tex": "0.04000cm",
+  "tex": "0.04000 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2435,7 +2435,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "bracketupshift",
-  "tex": "0.03000cm",
+  "tex": "0.03000 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2451,7 +2451,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "descendinginclinatumtonobarbigshift",
-  "tex": "0.10927cm plus 0.00363cm minus 0.00363cm",
+  "tex": "0.10927 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2467,7 +2467,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "descendinginclinatumtonobarmaxshift",
-  "tex": "0.23927cm plus 0.00363cm minus 0.00363cm",
+  "tex": "0.23927 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2483,7 +2483,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "descendinginclinatumtonobarshift",
-  "tex": "-0.00073cm plus 0.00363cm minus 0.00363cm",
+  "tex": "-0.00073 cm plus 0.00363 cm minus 0.00363 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2499,7 +2499,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "descendingpunctuminclinatumascendingshift",
-  "tex": "-0.07918cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.07918 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2515,7 +2515,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatumanddebilisshift",
-  "tex": "-0.02278cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.02278 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2531,7 +2531,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatumbigshift",
-  "tex": "0.07565cm plus 0.0009cm minus 0.0009cm",
+  "tex": "0.07565 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2547,7 +2547,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatumdebilisshift",
-  "tex": "-0.00728cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.00728 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2563,7 +2563,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatummaxshift",
-  "tex": "0.17865cm plus 0.0009cm minus 0.0009cm",
+  "tex": "0.17865 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2579,7 +2579,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatumshift",
-  "tex": "-0.03918cm plus 0.0009cm minus 0.0009cm",
+  "tex": "-0.03918 cm plus 0.0009 cm minus 0.0009 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2595,7 +2595,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "punctuminclinatumunisonshift",
-  "tex": "0.05286cm plus 0.00728cm minus 0.00455cm",
+  "tex": "0.05286 cm plus 0.00728 cm minus 0.00455 cm",
   "value": null,
   "field": null,
   "unit": null,
@@ -2611,7 +2611,7 @@ var DISTANCES_DATA = [
  },
  {
   "name": "uprightpunctuminclinatumshift",
-  "tex": "0.05286cm plus 0.00728cm minus 0.00455cm",
+  "tex": "0.05286 cm plus 0.00728 cm minus 0.00455 cm",
   "value": null,
   "field": null,
   "unit": null,

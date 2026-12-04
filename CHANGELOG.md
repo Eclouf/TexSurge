@@ -1,4 +1,4 @@
-## Unreleased
+## [3.0.0](https://github.com/Eclouf/TexSurge/compare/v2.8.7...v3.0.0) (2026-12-04)
 
 
 ### ⚠ BREAKING CHANGES

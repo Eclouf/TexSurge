@@ -1,16 +1,34 @@
 ## Unreleased
 
 
+### ⚠ BREAKING CHANGES
+
+* **build:** the npm package and UMD bundle files are renamed `exsurge` → `texsurge` (`dist/texsurge(.min).js`); the UMD globals (`window.exsurge`, `exsurgeNabc*`) and the whole `src/` API are unchanged
+
+
 ### Bug Fixes
 
 * **chant:** space stacked annotations by `annotationseparation` and apply `annotationraise` with or without a drop cap, as GregorioTeX does
 * **distances:** update every GregorioTeX distance default to GregorioTeX 6.2.0 (`gsp-default.tex`), including `spacelinestext` as `fixed` and the five TeX paragraph parameters as `scalable`
+* **tex2texsurge:** `\grechangestaffsize`/`\grechangestafflinethickness` emit the right context settings, `\grechangedim`/`\grescaledim` validate distance names and `\grescaledim` accepts real booleans
+* **site:** keep the deployed `site/texsurge.min.js` bundle in sync with `dist/`
 
 
 ### Features
 
+* **gregorio:** `ctxt.gregorio` — registry of all 164 `gsp-default.tex` distances (`changeDim`/`createDim`/`scaleDim`, TeX length parsing, `fixed`/`scalable`/`inherited` flags, space configurations) bound to layout fields, plus staff size/thickness, line visibility, colors, per-line dimensions, glyph substitutions and element styles
+* **gregorio:** consume the remaining GregorioTeX distances across signs, bars (`bar@*` spacing, `\gresetbarspacing`), composite glyph brackets and NABC line metrics
+* **gregorio:** commutable neume fonts — the six GregorioTeX font specs (greciliae, gregorio, granapadono × -op/-hole/-hollow) and the greextra font embedded as a data URI, with all `<v>` symbol commands
 * **gregorio:** keep `textStyles.annotation.separation` as an exsurge alias overriding `annotationseparation`
-* **tools:** add `check-gregorio-distances.mjs`, a dynamic per-distance check of the registry against `gsp-default.tex`
+* **site:** test bench covering every `ctxt.*` field with dynamic re-layout tests, a distances explorer with live SVG previews per distance, and an in-browser `tex2texsurge` converter (`convert.html`)
+* **site:** internationalize the static site to English/French (`?lang=`, localStorage, navigator.language)
+* **tools:** `check-gregorio-distances.mjs`, a dynamic per-distance check of the registry against `gsp-default.tex` (164/164)
+
+
+### Chores
+
+* **audit:** complete the P13 project audit — docs, deps, metadata, test timeout
+* **ci:** keep only the static Pages deployment workflow
 
 
 ## [2.8.7](https://github.com/bbloomf/exsurge/compare/v2.8.6...v2.8.7) (2026-11-20)

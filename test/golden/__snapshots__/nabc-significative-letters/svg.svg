@@ -208,7 +208,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(153.70443538748833,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="99" element-index="7" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="99" element-index="7" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -311,7 +311,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(307.9362383753501,0)" >
 <g class="Notations" >
-<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="201" element-index="14" source="[object Object]" >
+<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="201" element-index="14" source-gabc=";" >
 </rect>
 </g>
 </g>

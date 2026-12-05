@@ -45,3 +45,6 @@ test/.build
 prompte.md
 __pycache__/
 
+# generated files
+reg620.json
+texdims-620.json

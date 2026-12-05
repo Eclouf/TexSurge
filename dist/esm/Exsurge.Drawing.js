@@ -564,11 +564,23 @@ export const QuickSvg = {
         if (source && source.sourceGabc) {
             props["source-gabc"] = source.sourceGabc;
         }
+        // `source` is metadata for the source-gabc attribute above; it must not
+        // be serialized itself (an object would render as "[object Object]").
+        delete props.source;
         return { name, props, children: children };
     },
     createFragment: function (name, attributes, child) {
         if (child === undefined || child === null)
             child = "";
+        if (attributes && attributes.source) {
+            let source = attributes.source;
+            if (source && source.sourceGabc) {
+                attributes["source-gabc"] = source.sourceGabc;
+            }
+            // `source` is metadata (see createNode/createSvgTree); serializing the
+            // object itself would render as "[object Object]".
+            delete attributes.source;
+        }
         var fragment = "<" + name + " ";
         for (var attr in attributes) {
             if (attributes.hasOwnProperty(attr) &&

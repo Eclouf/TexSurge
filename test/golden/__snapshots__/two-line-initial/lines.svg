@@ -163,7 +163,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(345.77553481395546,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="66" element-index="14" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="66" element-index="14" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -265,7 +265,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(523.2782520495012,0)" >
 <g class="Notations" >
-<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="127" element-index="28" source="[object Object]" >
+<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="127" element-index="28" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -389,7 +389,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(194.0776410958904,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="165" element-index="36" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="165" element-index="36" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -538,7 +538,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(441.5174691930423,0)" >
 <g class="Notations" >
-<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="247" element-index="56" source="[object Object]" >
+<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="247" element-index="56" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -735,7 +735,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(113.01830000000001,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="336" element-index="74" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="336" element-index="74" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -796,9 +796,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(238.83589999999998,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="376" element-index="82" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="376" element-index="82" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="376" element-index="82" source="[object Object]" >
+<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="376" element-index="82" source-gabc="::" >
 </rect>
 </g>
 </g>
@@ -892,7 +892,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(415.44795999999997,0)" >
 <g class="Notations" >
-<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="459" element-index="93" source="[object Object]" >
+<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="459" element-index="93" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -955,9 +955,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(531.44876,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="498" element-index="101" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="498" element-index="101" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="498" element-index="101" source="[object Object]" >
+<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="498" element-index="101" source-gabc="::" >
 </rect>
 </g>
 </g>

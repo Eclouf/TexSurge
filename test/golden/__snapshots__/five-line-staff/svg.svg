@@ -90,7 +90,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(55.4375,0)" >
 <g class="Notations" >
-<rect x="0" y="-62.5" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="20" element-index="4" source="[object Object]" >
+<rect x="0" y="-62.5" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="20" element-index="4" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -117,7 +117,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(98.4375,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="32" element-index="9" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="32" element-index="9" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -134,7 +134,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(121.11249999999998,0)" >
 <g class="Notations" >
-<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="42" element-index="11" source="[object Object]" >
+<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="42" element-index="11" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -170,9 +170,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(187.413375,0)" >
 <g class="Notations" >
-<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="63" element-index="18" source="[object Object]" >
+<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="63" element-index="18" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="63" element-index="18" source="[object Object]" >
+<rect x="5.45" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="63" element-index="18" source-gabc="::" >
 </rect>
 </g>
 </g>
@@ -196,9 +196,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(227.8104375,0)" >
 <g class="Notations" >
-<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="79" element-index="21" source="[object Object]" >
+<rect x="0" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="79" element-index="21" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="79" element-index="21" source="[object Object]" >
+<rect x="5.45" y="-56.25" width="0.8" height="50" fill="#000" class="dividerLine" source-index="79" element-index="21" source-gabc="::" >
 </rect>
 </g>
 </g>

@@ -75,7 +75,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(257.0163827412564,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="21" element-index="3" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="21" element-index="3" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -109,7 +109,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(261.32263274125637,0)" >
 <g class="Notations" >
-<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="131" element-index="7" source="[object Object]" >
+<rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="131" element-index="7" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -177,7 +177,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(278.76461723872376,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="156" element-index="12" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="156" element-index="12" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -246,7 +246,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(396.3750353509336,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="272" element-index="19" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="272" element-index="19" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -342,9 +342,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(28.125,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="312" element-index="27" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="312" element-index="27" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="312" element-index="27" source="[object Object]" >
+<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="312" element-index="27" source-gabc="::" >
 </rect>
 </g>
 </g>

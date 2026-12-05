@@ -164,9 +164,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(228.73749999999998,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="65" element-index="17" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="65" element-index="17" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="65" element-index="17" source="[object Object]" >
+<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="65" element-index="17" source-gabc="::" >
 </rect>
 </g>
 </g>

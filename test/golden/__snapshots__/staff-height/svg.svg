@@ -180,7 +180,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(434.40652162791383,0)" >
 <g class="Notations" >
-<rect x="0" y="-90" width="2" height="60" fill="#000" class="dividerLine" source-index="62" element-index="16" source="[object Object]" >
+<rect x="0" y="-90" width="2" height="60" fill="#000" class="dividerLine" source-index="62" element-index="16" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -329,7 +329,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(335.1020396341463,0)" >
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="132" element-index="37" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="132" element-index="37" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -409,7 +409,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(573.8886033536585,0)" >
 <g class="Notations" >
-<rect x="0" y="-120" width="2" height="30" fill="#000" class="dividerLine" source-index="174" element-index="48" source="[object Object]" >
+<rect x="0" y="-120" width="2" height="30" fill="#000" class="dividerLine" source-index="174" element-index="48" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -560,7 +560,7 @@
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(489.88353049227095,0)" >
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="236" element-index="69" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="236" element-index="69" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -716,7 +716,7 @@
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(473.77451929045554,0)" >
 <g class="Notations" >
-<rect x="0" y="-90" width="2" height="60" fill="#000" class="dividerLine" source-index="306" element-index="92" source="[object Object]" >
+<rect x="0" y="-90" width="2" height="60" fill="#000" class="dividerLine" source-index="306" element-index="92" source-gabc=";" >
 </rect>
 </g>
 </g>
@@ -878,9 +878,9 @@
 <tspan source-index="0" style="" >Ps.</tspan>
 </text>
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="378" element-index="113" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="378" element-index="113" source-gabc="::" >
 </rect>
-<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="378" element-index="113" source="[object Object]" >
+<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="378" element-index="113" source-gabc="::" >
 </rect>
 </g>
 </g>
@@ -1037,7 +1037,7 @@
 <tspan source-index="0" style="" >*</tspan>
 </text>
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="454" element-index="131" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="454" element-index="131" source-gabc=":" >
 </rect>
 </g>
 </g>
@@ -1178,9 +1178,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(72.816091954023,0)" >
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="516" element-index="148" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="516" element-index="148" source-gabc="::" >
 </rect>
-<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="516" element-index="148" source="[object Object]" >
+<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="516" element-index="148" source-gabc="::" >
 </rect>
 </g>
 </g>
@@ -1242,9 +1242,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(279.8275862068965,0)" >
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="553" element-index="157" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="553" element-index="157" source-gabc="::" >
 </rect>
-<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="553" element-index="157" source="[object Object]" >
+<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="553" element-index="157" source-gabc="::" >
 </rect>
 </g>
 </g>
@@ -1320,9 +1320,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(585,0)" >
 <g class="Notations" >
-<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="596" element-index="169" source="[object Object]" >
+<rect x="0" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="596" element-index="169" source-gabc="::" >
 </rect>
-<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="596" element-index="169" source="[object Object]" >
+<rect x="13" y="-105" width="2" height="90" fill="#000" class="dividerLine" source-index="596" element-index="169" source-gabc="::" >
 </rect>
 </g>
 </g>

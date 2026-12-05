@@ -201,7 +201,7 @@
 <g class="Notations" >
 <use xlink:href="#OpenParenthesis" class="" source-index="65" element-index="18" x="0" y="-65.625" transform="scale(0.6666666666666666)" >
 </use>
-<rect x="2.739583333333333" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="65" element-index="18" source="[object Object]" >
+<rect x="2.739583333333333" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="65" element-index="18" source-gabc=",?" >
 </rect>
 <use xlink:href="#CloseParenthesis" class="" source-index="65" element-index="18" x="6.481249999999999" y="-65.625" transform="scale(0.6666666666666666)" >
 </use>
@@ -220,7 +220,7 @@
 <g class="Notations" >
 <use xlink:href="#OpenParenthesis" class="" source-index="75" element-index="20" x="0" y="-84.375" transform="scale(0.6666666666666666)" >
 </use>
-<rect x="2.739583333333333" y="-62.5" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="75" element-index="20" source="[object Object]" >
+<rect x="2.739583333333333" y="-62.5" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="75" element-index="20" source-gabc=",0?" >
 </rect>
 <use xlink:href="#CloseParenthesis" class="" source-index="75" element-index="20" x="6.481249999999999" y="-84.375" transform="scale(0.6666666666666666)" >
 </use>
@@ -252,7 +252,7 @@
 </g>
 <g class="ChantNotationElement QuarterBar" transform="translate(321.7563635416667,0)" >
 <g class="Notations" >
-<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="95" element-index="24" source="[object Object]" >
+<rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="95" element-index="24" source-gabc="," >
 </rect>
 </g>
 </g>
@@ -267,9 +267,9 @@
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(344.43136354166666,0)" >
 <g class="Notations" >
-<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="104" element-index="26" source="[object Object]" >
+<rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="104" element-index="26" source-gabc="::" >
 </rect>
-<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="104" element-index="26" source="[object Object]" >
+<rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="104" element-index="26" source-gabc="::" >
 </rect>
 </g>
 </g>

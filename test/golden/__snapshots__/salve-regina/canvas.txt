@@ -27,7 +27,7 @@ fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,94.9603
 fill(Path2D(Mora[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,98.2103167332029,46.25]
 fillText("ve", -6.753399999999999, 14.420249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,91.8353167332029,58.75]
 fillRect(0, -37.5, 0.8, 25) [fillStyle="#000" matrix=1,0,0,1,112.77664146109953,58.75]
-fillText("*", -9.264675272103343, 14.420249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#d00" textAlign="start" matrix=1,0,0,1,112.77664146109953,58.75]
+fillText("*", -9.264675272103343, 14.420249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,112.77664146109953,58.75]
 fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,126.76796618899618,46.25]
 fillText("Re", -5.7166, 14.420249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,123.64296618899618,58.75]
 fillText("-", -5.7166, 14.420249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,134.7741661889962,58.75]

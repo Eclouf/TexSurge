@@ -522,7 +522,7 @@
         <g className="Notations">
           <use source-index=371 element-index=112 id="note-107" x=2.5 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e">
       <g transform="translate(525.875,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
-        <text source-index=374 x=-2.2822000000000084 y=13.012000000000008 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="Ps.">
+        <text source-index=374 x=-2.2822000000000084 y=13.012000000000008 style={} className="directive lyric" textAnchor="start" source-gabc="Ps.">
           <tspan source-index=0 style={} className=undefined>
             "Ps."
         <g className="Notations">
@@ -622,7 +622,7 @@
           <rect x=4.2 y=-43.75 width=0.8 height=6.25 fill="#000" className="neumeLine">
           <use source-index=449 element-index=130 id="note-124" x=5 y=-43.75 className=" note" xlinkHref="#PodatusUpper" source-gabc="j">
       <g transform="translate(174.57897192706585,0)" className="ChantNotationElement FullBar" source-gabc=":">
-        <text source-index=452 x=-2.8687999999999905 y=13.317409090909095 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="*">
+        <text source-index=452 x=-2.8687999999999905 y=13.317409090909095 style={} className="directive lyric" textAnchor="start" source-gabc="*">
           <tspan source-index=0 style={} className=undefined>
             "*"
         <g className="Notations">

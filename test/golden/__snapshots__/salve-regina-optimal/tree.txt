@@ -51,7 +51,7 @@
           <use source-index=17 element-index=3 id="note-3" x=3.125 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e.">
           <use source-index=undefined element-index=undefined x=6.375 y=-12.5 className="" xlinkHref="#Mora">
       <g transform="translate(115.74430456151532,0)" className="ChantNotationElement HalfBar" source-gabc=";">
-        <text source-index=21 x=-8.72069346966779 y=14.420249999999996 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="*">
+        <text source-index=21 x=-8.72069346966779 y=14.420249999999996 style={} className="directive lyric" textAnchor="start" source-gabc="*">
           <tspan source-index=0 style={} className=undefined>
             "*"
         <g className="Notations">

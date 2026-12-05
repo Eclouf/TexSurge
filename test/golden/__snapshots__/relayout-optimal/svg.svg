@@ -822,7 +822,7 @@
 </g>
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(395.9172375,0)" >
-<text source-index="374" x="-2.2822000000000084" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="374" x="-2.2822000000000084" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >Ps.</tspan>
 </text>
 <g class="Notations" >
@@ -977,7 +977,7 @@
 </g>
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(222.47515555555555,0)" >
-<text source-index="452" x="-2.868800000000019" y="14.018761363636365" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="452" x="-2.868800000000019" y="14.018761363636365" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >*</tspan>
 </text>
 <g class="Notations" >

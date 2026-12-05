@@ -50,7 +50,7 @@
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="24" element-index="3" id="note-4" x="3.125" y="-25" source=<Note sourceIndex=24 elementIndex=3 noteIndex=3>>
       <g class="ChantNotationElement DoubleBar" transform="translate(89.92102,0)" source=<DoubleBar sourceIndex=31 elementIndex=4>>
-        <text source-index="27" x="-9.078999999999999" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=27>>
+        <text source-index="27" x="-9.078999999999999" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=27>>
           <tspan source-index="0" style="">
             "Ps."
         <g class="Notations">

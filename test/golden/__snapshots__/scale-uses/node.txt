@@ -72,7 +72,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="19" element-index="3" id="note-4" x="50" y="-300" transform="scale(0.0625,0.0625)" source=<Note sourceIndex=19 elementIndex=3 noteIndex=3>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#Mora" class="" x="102" y="-375" transform="scale(0.0625,0.0625)" source=<Punctum>>
       <g class="ChantNotationElement QuarterBar" transform="translate(93.21598855020278,0)" source=<QuarterBar sourceIndex=25 elementIndex=4>>
-        <text source-index="23" x="-6.5492999999999855" y="16.6995" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=23>>
+        <text source-index="23" x="-6.5492999999999855" y="16.6995" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=23>>
           <tspan source-index="0" style="">
             "*"
         <g class="Notations">

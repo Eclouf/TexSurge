@@ -38,13 +38,13 @@
         <g className="Notations">
           <use source-index=17 element-index=2 id="note-3" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
       <g transform="translate(61.32930000000001,0)" className="ChantNotationElement HalfBar" source-gabc=";">
-        <text source-index=20 x=-9.400900000000004 y=13.012000000000008 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="*">
+        <text source-index=20 x=-9.400900000000004 y=13.012000000000008 style={} className="directive lyric" textAnchor="start" source-gabc="*">
           <tspan source-index=0 style={} className=undefined>
             "*"
         <g className="Notations">
           <rect x=0 y=-37.5 width=0.8 height=25 fill="#000" source-index=22 element-index=3 className="dividerLine" source-gabc=";">
       <g transform="translate(75.64395,0)" className="ChantNotationElement FullBar" source-gabc=":">
-        <text source-index=25 x=-9.30114999999999 y=13.012000000000008 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="ij.">
+        <text source-index=25 x=-9.30114999999999 y=13.012000000000008 style={} className="directive lyric" textAnchor="start" source-gabc="ij.">
           <tspan source-index=0 style={} className=undefined>
             "ij."
         <g className="Notations">
@@ -78,7 +78,7 @@
         <g className="Notations">
           <use source-index=50 element-index=8 id="note-7" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
       <g transform="translate(164.70630000000003,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
-        <text source-index=53 x=-4.712200000000005 y=13.012000000000008 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="iij.">
+        <text source-index=53 x=-4.712200000000005 y=13.012000000000008 style={} className="directive lyric" textAnchor="start" source-gabc="iij.">
           <tspan source-index=0 style={} className=undefined>
             "iij."
         <g className="Notations">
@@ -105,7 +105,7 @@
         <g className="Notations">
           <use source-index=77 element-index=12 id="note-10" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
       <g transform="translate(254.39310000000012,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
-        <text source-index=80 x=-0.9718 y=13.012000000000008 style={fill: "#d00"} className="directive lyric" textAnchor="start" source-gabc="†">
+        <text source-index=80 x=-0.9718 y=13.012000000000008 style={} className="directive lyric" textAnchor="start" source-gabc="†">
           <tspan source-index=0 style={} className=undefined>
             "†"
         <g className="Notations">

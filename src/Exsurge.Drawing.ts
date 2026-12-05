@@ -5643,7 +5643,13 @@ export class Lyric extends TextElement {
   getExtraStyleProperties(ctxt: ChantContext) {
     var props = super.getExtraStyleProperties(ctxt);
 
-    if (this.lyricType === LyricType.Directive && ctxt.autoColor === true)
+    // a word that happens to sit on a barline ("Test(::)") is plain text,
+    // not a directive: only directives on real signs keep the rubric color
+    if (
+      this.lyricType === LyricType.Directive &&
+      ctxt.autoColor === true &&
+      !this.notation?.isDivider
+    )
       props = Object.assign({}, props, { fill: ctxt.rubricColor });
 
     return props;

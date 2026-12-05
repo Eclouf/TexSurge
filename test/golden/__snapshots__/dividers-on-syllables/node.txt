@@ -42,13 +42,13 @@
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="24" element-index="3" id="note-4" x="3.125" y="-25" source=<Note sourceIndex=24 elementIndex=3 noteIndex=3>>
       <g class="ChantNotationElement HalfBar" transform="translate(88.1988,0)" source=<HalfBar sourceIndex=29 elementIndex=4>>
-        <text source-index="27" x="-5.664100000000002" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=27>>
+        <text source-index="27" x="-5.664100000000002" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=27>>
           <tspan source-index="0" style="">
             "*"
         <g class="Notations">
           <rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="29" element-index="4" source=<HalfBar sourceIndex=29 elementIndex=4>>
       <g class="ChantNotationElement FullBar" transform="translate(105.63465,0)" source=<FullBar sourceIndex=36 elementIndex=5>>
-        <text source-index="32" x="-8.685549999999989" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=32>>
+        <text source-index="32" x="-8.685549999999989" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=32>>
           <tspan source-index="0" style="">
             "ij."
         <g class="Notations">
@@ -81,14 +81,14 @@
         <g class="Notations">
           <rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="62" element-index="10" source=<QuarterBar sourceIndex=62 elementIndex=10>>
       <g class="ChantNotationElement DoubleBar" transform="translate(205.6329,0)" source=<DoubleBar sourceIndex=70 elementIndex=11>>
-        <text source-index="65" x="-14.090200000000019" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=65>>
+        <text source-index="65" x="-14.090200000000019" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=65>>
           <tspan source-index="0" style="">
             "iij."
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="70" element-index="11" source=<DoubleBar sourceIndex=70 elementIndex=11>>
           <rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="70" element-index="11" source=<DoubleBar sourceIndex=70 elementIndex=11>>
       <g class="ChantNotationElement QuarterBar" transform="translate(224.3167,0)" source=<QuarterBar sourceIndex=77 elementIndex=12>>
-        <text source-index="74" x="-1.6123999999999836" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=74>>
+        <text source-index="74" x="-1.6123999999999836" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=74>>
           <tspan source-index="0" style="">
             "†"
         <g class="Notations">

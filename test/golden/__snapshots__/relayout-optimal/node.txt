@@ -514,7 +514,7 @@
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="371" element-index="112" id="note-107" x="3.125" y="-12.5" source=<Note sourceIndex=371 elementIndex=112 noteIndex=106>>
       <g class="ChantNotationElement DoubleBar" transform="translate(395.9172375,0)" source=<DoubleBar sourceIndex=378 elementIndex=113>>
-        <text source-index="374" x="-2.2822000000000084" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=374>>
+        <text source-index="374" x="-2.2822000000000084" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=374>>
           <tspan source-index="0" style="">
             "Ps."
         <g class="Notations">
@@ -614,7 +614,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusLowerShort" class=" note" source-index="448" element-index="129" id="note-123" x="3.125" y="-37.5" source=<Note sourceIndex=448 elementIndex=129 noteIndex=122>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusUpperShort" class=" note" source-index="449" element-index="130" id="note-124" x="6.25" y="-43.75" source=<Note sourceIndex=449 elementIndex=130 noteIndex=123>>
       <g class="ChantNotationElement FullBar" transform="translate(222.47515555555555,0)" source=<FullBar sourceIndex=454 elementIndex=131>>
-        <text source-index="452" x="-2.868800000000019" y="14.018761363636365" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=452>>
+        <text source-index="452" x="-2.868800000000019" y="14.018761363636365" class="directive lyric" text-anchor="start" style="" source=<Lyric sourceIndex=452>>
           <tspan source-index="0" style="">
             "*"
         <g class="Notations">

@@ -27,7 +27,7 @@ fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,73.6507
 fill(Path2D(Mora[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,76.9007,35.3125]
 fillText("tus", -6.9262, 16.6995, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,70.5257,58.75]
 fillRect(0, -50, 0.8, 12.5) [fillStyle="#000" matrix=1,0,0,1,96.02309175085645,58.75]
-fillText("*", -6.5493, 16.6995, undefined) [font="14.4px Fake-{}" fillStyle="#d00" textAlign="start" matrix=1,0,0,1,96.02309175085645,58.75]
+fillText("*", -6.5493, 16.6995, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,96.02309175085645,58.75]
 fill(Path2D(PodatusLowerShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,114.57048350171291,40]
 fill(Path2D(PodatusUpperShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,117.69548350171291,33.75]
 fillText("fac", -6.234999999999999, 16.6995, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,111.44548350171291,58.75]

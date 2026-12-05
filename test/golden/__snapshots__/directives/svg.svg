@@ -59,7 +59,7 @@
 </g>
 </g>
 <g class="ChantNotationElement HalfBar" transform="translate(61.32930000000001,0)" >
-<text source-index="20" x="-9.400900000000004" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="20" x="-9.400900000000004" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >*</tspan>
 </text>
 <g class="Notations" >
@@ -68,7 +68,7 @@
 </g>
 </g>
 <g class="ChantNotationElement FullBar" transform="translate(75.64395,0)" >
-<text source-index="25" x="-9.30114999999999" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="25" x="-9.30114999999999" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >ij.</tspan>
 </text>
 <g class="Notations" >
@@ -115,7 +115,7 @@
 </g>
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(164.70630000000003,0)" >
-<text source-index="53" x="-4.712200000000005" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="53" x="-4.712200000000005" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >iij.</tspan>
 </text>
 <g class="Notations" >
@@ -154,7 +154,7 @@
 </g>
 </g>
 <g class="ChantNotationElement DoubleBar" transform="translate(254.39310000000012,0)" >
-<text source-index="80" x="-0.9718" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" >
+<text source-index="80" x="-0.9718" y="13.012000000000008" class="directive lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >†</tspan>
 </text>
 <g class="Notations" >

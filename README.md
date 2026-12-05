@@ -20,8 +20,8 @@
 
 <p align="center">
   <strong>Status: Beta</strong> — rendering is functional and verified by
-  ~2180 tests; alignment with GregorioTeX is ongoing (see
-  <a href="avancement.md">avancement.md</a>).
+  2188 tests; GregorioTeX 6.2.0 distance defaults and annotation spacing
+  are aligned (see <a href="avancement.md">avancement.md</a>).
 </p>
 
 ---

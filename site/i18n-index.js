@@ -38,13 +38,13 @@ window.TEX_I18N_PAGE = {
       'que <code>tools/tex2texsurge</code>.',
     "index.progress.h2": "État d'avancement",
     "index.progress.p":
-      'Alignement sur GregorioTeX (suivi détaillé dans <code>avancement.md</code>). ' +
-      'Statut global : <strong>Bêta</strong> — P0–P12 livrés et vérifiés par ' +
-      '~2180 tests ; P9 et P10 restent partiels, P13 est proposée ' +
+      'Alignement sur GregorioTeX 6.2.0 (suivi détaillé dans <code>avancement.md</code>). ' +
+      'Statut global : <strong>Bêta</strong> — P0–P13 livrés et vérifiés par ' +
+      '2188 tests ; P9 et P10 restent partiels ' +
       '(voir <code>avancement.md</code>).',
     "index.progress.label": "Alignement GregorioTeX (estimation)",
-    "index.chip1": 'distances actives : <b>66 / 164</b>',
-    "index.chip2": 'sans équivalent documenté : <b>98</b>',
+    "index.chip1": 'distances actives : <b>67 / 164</b>',
+    "index.chip2": 'sans équivalent documenté : <b>97</b>',
     "index.chip3": 'distances traitées : <b>164 / 164</b>',
     "index.chip4": 'héritage TeX possible : <b>≈ 40 %</b>',
     "index.th.phase": "Phase",
@@ -122,13 +122,13 @@ window.TEX_I18N_PAGE = {
       'as <code>tools/tex2texsurge</code>.',
     "index.progress.h2": "Progress status",
     "index.progress.p":
-      'Alignment with GregorioTeX (detailed tracking in <code>avancement.md</code>). ' +
-      'Overall status: <strong>Beta</strong> — P0–P12 delivered and verified by ' +
-      '~2180 tests; P9 and P10 remain partial, P13 is proposed ' +
+      'Alignment with GregorioTeX 6.2.0 (detailed tracking in <code>avancement.md</code>). ' +
+      'Overall status: <strong>Beta</strong> — P0–P13 delivered and verified by ' +
+      '2188 tests; P9 and P10 remain partial ' +
       '(see <code>avancement.md</code>).',
     "index.progress.label": "GregorioTeX alignment (estimate)",
-    "index.chip1": 'active distances: <b>66 / 164</b>',
-    "index.chip2": 'no documented equivalent: <b>98</b>',
+    "index.chip1": 'active distances: <b>67 / 164</b>',
+    "index.chip2": 'no documented equivalent: <b>97</b>',
     "index.chip3": 'distances handled: <b>164 / 164</b>',
     "index.chip4": 'TeX inheritance possible: <b>≈ 40 %</b>',
     "index.th.phase": "Phase",

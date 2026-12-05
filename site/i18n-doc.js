@@ -309,7 +309,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       acceptent tous les noms TeX. Depuis P12, chacune est soit
       <strong>consommée</strong> (liaison de champ ou delta
       <code>gregorioShiftDelta</code>/<code>gregorioDistanceDelta</code>,
-      ~66 distances agissant sur le rendu ≈ 40 % d'héritage TeX possible)
+      ~67 distances agissant sur le rendu ≈ 40 % d'héritage TeX possible)
       soit <strong>documentée « sans équivalent »</strong> dans les
       tableaux ci-dessus (kerns <code>punctuminclinatum*</code>/
       <code>inclinatumtonobar*</code> des composites, justification
@@ -862,7 +862,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// staff × 20/17 ≈ ×1.1
       accept every TeX name. Since P12, each is either
       <strong>consumed</strong> (field binding or
       <code>gregorioShiftDelta</code>/<code>gregorioDistanceDelta</code>
-      delta, ~66 distances affecting rendering ≈ 40% TeX inheritance
+      delta, ~67 distances affecting rendering ≈ 40% TeX inheritance
       possible) or <strong>documented « no equivalent »</strong> in the
       tables above (composite-glyph <code>punctuminclinatum*</code>/
       <code>inclinatumtonobar*</code> kerns, <code>\\gresetbarspacing</code>

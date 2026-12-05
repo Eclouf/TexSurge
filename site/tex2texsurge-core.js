@@ -432,8 +432,11 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
     highchoralsign: { kind: "textStyle", key: "choralSign", partial: "font/color ignorés (taille par la portée)" },
     normalstafflines: { kind: "elementStyle", key: "staffLines" },
     additionalstafflines: { kind: "elementStyle", key: "staffLines" },
-    dividers: { kind: "elementStyle", key: "dividers" },
-    neumes: { kind: "elementStyle", key: "neumes" },
+    // neumes/dividers existent dans elementStyles (API JS) mais ne sont pas
+    // des éléments \grechangestyle dans GregorioTeX — la commande y est un
+    // no-op, donc on avertit au lieu de produire un rendu que TeX n'aurait pas
+    dividers: { kind: "none", reason: "élément JS-only (elementStyles.dividers) — pas de \grechangestyle TeX" },
+    neumes: { kind: "none", reason: "élément JS-only (elementStyles.neumes) — couleur TeX via \\gregoriocolor" },
     modeline: { kind: "none", reason: "le mode TeX n'a pas de TextStyle JS dédié" },
     modemodifier: { kind: "none", reason: "idem modeline" },
     modedifferentia: { kind: "none", reason: "idem modeline" },

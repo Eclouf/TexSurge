@@ -546,7 +546,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
     "doc.s9.ul": `<li><strong>En ligne</strong> : la page <a href="convert.html">Convertir</a>
         exécute le même moteur dans le navigateur — collez le <code>.tex</code>
         et les <code>.gabc</code>, obtenez <code>config.js</code>,
-        <code>report.md</code> et un aperçu SVG du chant traduit.</li>
+        <code>report.md</code> (aperçu rendu + téléchargement) et un aperçu
+        SVG du chant traduit.</li>
       <li><strong>En ligne de commande</strong> :
         <code>node tools/tex2texsurge/convert.mjs score.tex [--out dir]</code>.</li>
       <li>Le moteur partagé vit dans <code>site/tex2texsurge-core.js</code>
@@ -1099,7 +1100,8 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// staff × 20/17 ≈ ×1.1
     "doc.s9.ul": `<li><strong>Online</strong>: the <a href="convert.html">Convert</a>
         page runs the same engine in the browser — paste the <code>.tex</code>
         and the <code>.gabc</code>, get <code>config.js</code>,
-        <code>report.md</code> and an SVG preview of the translated chant.</li>
+        <code>report.md</code> (rendered preview + download) and an SVG
+        preview of the translated chant.</li>
       <li><strong>Command line</strong>:
         <code>node tools/tex2texsurge/convert.mjs score.tex [--out dir]</code>.</li>
       <li>The shared engine lives in <code>site/tex2texsurge-core.js</code>

@@ -172,6 +172,18 @@
     .warn-item code { color: var(--text); }
     .warn-item .reason { color: var(--muted); }
 
+    #report-preview { font-size: .85rem; line-height: 1.55; color: var(--text); }
+    #report-preview h2, #report-preview h3 { margin: .9em 0 .4em; color: var(--text); }
+    #report-preview h2 { font-size: .98rem; }
+    #report-preview h3 { font-size: .88rem; }
+    #report-preview ul { margin: .3em 0 .6em; padding-left: 1.4em; }
+    #report-preview li { margin: 2px 0; }
+    #report-preview p { margin: .4em 0; }
+    #report-preview code {
+      font-family: var(--font-mono); font-size: .78em;
+      background: var(--panel-2); padding: 1px 4px; border-radius: 4px;
+    }
+
     .pv {
       border: 1px solid var(--border); border-radius: 8px;
       background: #ffffff; min-height: 80px;
@@ -282,8 +294,14 @@
       </details>
 
       <details class="sec">
-        <summary>report.md</summary>
-        <div class="sec-body"><pre class="code" id="report-out"></pre></div>
+        <summary><span data-i18n="conv.sec.report">Rapport de conversion</span> <span class="count" id="report-count"></span></summary>
+        <div class="sec-body">
+          <div class="actions" style="margin-top:0">
+            <button class="btn ghost" id="report-mode" data-i18n="conv.report.showSrc">voir la source</button>
+          </div>
+          <div id="report-preview"></div>
+          <pre class="code" id="report-out" style="display:none"></pre>
+        </div>
       </details>
     </div>
   </main>
@@ -583,9 +601,43 @@
       });
 
       document.getElementById("report-out").textContent = res.report;
+      document.getElementById("report-count").textContent =
+        TexI18n.t("conv.lines", { n: res.report.split("\n").length });
+      var rp = document.getElementById("report-preview");
+      rp.innerHTML = renderMarkdown(res.report);
+      var rmode = document.getElementById("report-mode");
+      rmode.onclick = function () {
+        var src = document.getElementById("report-out");
+        var showSrc = src.style.display === "none";
+        src.style.display = showSrc ? "" : "none";
+        rp.style.display = showSrc ? "none" : "";
+        rmode.textContent = TexI18n.t(showSrc ? "conv.report.showPreview" : "conv.report.showSrc");
+      };
 
       // aperçu SVG
       renderPreview(res);
+    }
+
+    // tiny markdown renderer for report.md: #/## headings, - bullets and
+    // `code` spans; everything else is HTML-escaped
+    function mdInline(s) {
+      return s
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+    function renderMarkdown(md) {
+      var html = "", inList = false;
+      md.split("\n").forEach(function (line) {
+        var t = line.trim();
+        if (!t) { if (inList) { html += "</ul>"; inList = false; } return; }
+        var m;
+        if ((m = t.match(/^##\s+(.*)/))) { if (inList) { html += "</ul>"; inList = false; } html += "<h3>" + mdInline(m[1]) + "</h3>"; }
+        else if ((m = t.match(/^#\s+(.*)/))) { if (inList) { html += "</ul>"; inList = false; } html += "<h2>" + mdInline(m[1]) + "</h2>"; }
+        else if ((m = t.match(/^-\s+(.*)/))) { if (!inList) { html += "<ul>"; inList = true; } html += "<li>" + mdInline(m[1]) + "</li>"; }
+        else { if (inList) { html += "</ul>"; inList = false; } html += "<p>" + mdInline(t) + "</p>"; }
+      });
+      if (inList) html += "</ul>";
+      return html;
     }
 
     function showGabc(name, content) {

@@ -4,6 +4,7 @@
 ### Features
 
 * **gregorio:** `ctxt.lastLineJustified` — `\gresetlastline{justified}` justifie la dernière ligne même sans barre finale, sans le plafond `maxExtraSpaceInStaffIntervals` (`ragged` = défaut TeX ; `trimmed` sans équivalent) ; `tex2texsurge` émet le champ
+* **site:** rendered preview of `report.md` on the converter page, with a source/preview toggle
 
 
 ## [3.0.0](https://github.com/Eclouf/TexSurge/compare/v2.8.7...v3.0.0) (2026-12-04)

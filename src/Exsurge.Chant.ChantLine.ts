@@ -1635,10 +1635,15 @@ export class ChantLine extends ChantLayoutElement {
     ) {
       // this is the last chant line, or it has extra TextOnly elements at the end
       if (!this.toJustify) this.findNeumesToJustify(prevLyrics);
+      // ctxt.lastLineJustified (GregorioTeX's \gresetlastline{justified})
+      // justifies the last line even when it doesn't end in a bar, and
+      // without the usual cap on how far apart its neumes may be spread.
+      var forceLastLine = isLastLine && ctxt.lastLineJustified === true;
       this.justify =
-        (!isLastLine || last.isDivider) &&
-        this.getWhitespaceOnRight(ctxt) / (this.toJustify!.length || 1) <=
-          ctxt.staffInterval * ctxt.maxExtraSpaceInStaffIntervals;
+        (!isLastLine || last.isDivider || forceLastLine) &&
+        (forceLastLine ||
+          this.getWhitespaceOnRight(ctxt) / (this.toJustify!.length || 1) <=
+            ctxt.staffInterval * ctxt.maxExtraSpaceInStaffIntervals);
     }
 
     if (!this.custos && this.wantsEolCustos(ctxt)) {

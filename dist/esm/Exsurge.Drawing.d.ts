@@ -666,6 +666,14 @@ export declare class ChantContext {
     set noteBarSpace(value: number | string);
     minNotesLastLine: number;
     minSyllablesLastLine: number;
+    /**
+     * Whether the last line of a score is justified even when it doesn't end
+     * in a bar, as GregorioTeX's \gresetlastline{justified} does (its default
+     * is ragged, which only justifies a last line that ends in a divider).
+     * When set, the last line is justified without the usual cap on how far
+     * apart its neumes may be spread.
+     */
+    lastLineJustified: boolean;
     glyphPunctumWidth: number;
     glyphPunctumHeight: number;
     /**

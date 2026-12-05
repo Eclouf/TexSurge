@@ -95,6 +95,7 @@ var scalarFields: Array<[string, any]> = [
   ["modeNumberSystem", "arabic"],
   ["minNotesLastLine", 2],
   ["minSyllablesLastLine", 2],
+  ["lastLineJustified", true],
   ["lyricLines", 5],
   ["defaultProtrusionFactor", 1.2],
   ["repeatVerseNumbers", true],

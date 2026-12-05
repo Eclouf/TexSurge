@@ -434,6 +434,7 @@ approché indiqué) :
 | `ctxt.useExtraTextOnly` | `true` | Autorise les notations « texte seul » (`TextOnly`) dans une ligne |
 | `ctxt.startExtraTextOnlyFromFirst` | `undefined` | `true` : les lignes de texte-seul commencent après le dernier lyric de la ligne plutôt qu'au début de celle-ci |
 | `ctxt.minNotesLastLine` / `minSyllablesLastLine` | `0` | Indications de coupure de lignes : minimum de notes / syllabes sur la dernière ligne (aident `LineBreaking` en mode optimal) |
+| `ctxt.lastLineJustified` | `false` | `true` : la dernière ligne est justifiée même sans barre finale, sans le plafond `maxExtraSpaceInStaffIntervals` — `\gresetlastline{justified}` (défaut TeX `ragged` ; `trimmed` = ragged + rognage des lignes de portée, sans équivalent JS) |
 | `ctxt.inclinatumLeaning` | `true` | Les puncta inclinata penchent selon le gabc (`G0`/`G1`/`G2`) ou le contexte des notes voisines ; `false` = tous verticaux |
 | `ctxt.ledgerLineHeuristic` | `true` | Heuristique Gregorio (`\gresetledgerlineheuristic`) : un épizema près d'une ligne de ledger est rapproché de la note quand il n'y a pas de ligne de ledger à cet endroit ; `false` = toujours placé comme s'il y en avait une |
 | `ctxt.scaleDefs` / `setScaleDefs(on)` | `true` | `true` : les glyphes sont pré-redimensionnés dans `<defs>` et référencés par `<use x y>` ; `false` : redimensionnés à chaque `<use transform="scale(…)">` |

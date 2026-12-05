@@ -151,6 +151,7 @@ window.TEX_I18N_PAGE = {
     "test.hint.modeNumberSystem": "chiffres du mode",
     "test.hint.minNotesLastLine": "minimum de notes en dernière ligne",
     "test.hint.minSyllablesLastLine": "minimum de syllabes en dernière ligne",
+    "test.hint.lastLineJustified": "justifier la dernière ligne (\\gresetlastline{justified})",
     "test.hint.lyricLines": "nombre de lignes de paroles réservées",
     "test.hint.defaultProtrusion":
       "facteur de protrusion par défaut des glyphes",
@@ -353,6 +354,7 @@ window.TEX_I18N_PAGE = {
     "test.hint.modeNumberSystem": "mode numbers",
     "test.hint.minNotesLastLine": "minimum notes on last line",
     "test.hint.minSyllablesLastLine": "minimum syllables on last line",
+    "test.hint.lastLineJustified": "justify the last line (\\gresetlastline{justified})",
     "test.hint.lyricLines": "reserved lyric lines",
     "test.hint.defaultProtrusion": "default glyph protrusion factor",
     "test.hint.repeatVerseNumbers": "repeat verse numbers",

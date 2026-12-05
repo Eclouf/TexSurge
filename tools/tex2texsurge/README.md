@@ -58,7 +58,9 @@ const score = new exsurge.ChantScore(ctxt, mappings, true);
   `score.annotation = new exsurge.Annotations(ctxt, …)`, `\greillumination`
   → avertissement (lettrine ornée sans équivalent JS).
 - **Non couvert** (avertissements dans `report.md`) : `\gresetbarspacing`,
-  `\gredefsymbol`/`\grechangeglyph` personnalisés, `\gresetlastline`,
+  `\gredefsymbol`/`\grechangeglyph` personnalisés,
+  `\gresetlastline{trimmed}` (seule la variante `trimmed` sans équivalent ;
+  `justified`/`ragged` émettent `ctxt.lastLineJustified`),
   `\gresetlineheightexpansion`, `\gresetannotationby/valign`, et le reste
   des `\greset*` sans champ JS — la liste exacte est dans le rapport.
 

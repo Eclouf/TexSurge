@@ -1052,6 +1052,7 @@ export class ChantContext {
         this.currNotationIndex = -1;
         this.minSyllablesLastLine = 0;
         this.minNotesLastLine = 0;
+        this.lastLineJustified = false;
         // chant notation elements are normally separated by a minimum fixed amount of space
         // on the staff line. It can happen, however, that two text elements are almost close
         // enough to merge, only to be separated much more by the required hyphen (or other

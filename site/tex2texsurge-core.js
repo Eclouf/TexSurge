@@ -730,7 +730,10 @@ export function convertTexToExsurge(texName, texText, io, { scoreIndex = 0, texD
       warn("greseteolcustosbeforeeuouae", args[0]?.text, "pas d'équivalent JS");
     },
     gresetlastline(args) {
-      warn("gresetlastline", args[0]?.text, "comportement dernière ligne : pas de champ JS");
+      const v = (args[0]?.text || "").trim().toLowerCase();
+      if (v === "justified") stmts.push("ctxt.lastLineJustified = true;");
+      else if (v === "ragged") stmts.push("ctxt.lastLineJustified = false;");
+      else warn("gresetlastline", v, "attendu justified|ragged");
     },
     gresetlineheightexpansion(args) {
       warn("gresetlineheightexpansion", args[0]?.text, "uniform/variable : pas de champ JS");

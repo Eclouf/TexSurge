@@ -487,6 +487,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.hyphenWidth</code> / <code>ctxt.minLyricWordSpacing</code></td><td>—</td><td>Largeur de trait d'union et espacement minimal des mots</td></tr>
       <tr><td><code>ctxt.finalHyphenDemerits</code></td><td>0</td><td>Démérites pour couper dans un mot en dernière ligne (<code>5000</code> = Gregorio)</td></tr>
       <tr><td><code>ctxt.lineBreaking</code></td><td><code>"greedy"</code></td><td><code>"optimal"</code> = coupure par démerites (comme TeX/<code>LineBreaker</code>)</td></tr>
+      <tr><td><code>ctxt.lastLineJustified</code></td><td><code>false</code></td><td><code>true</code> : la dernière ligne est justifiée même sans barre finale, sans le plafond d'espacement — <code>\\gresetlastline{justified}</code> (<code>ragged</code> = défaut TeX, <code>trimmed</code> sans équivalent)</td></tr>
     </table>`,
     "doc.s7.col": `<h3 id="s7-couleurs">Couleurs et styles (champs historiques)</h3>
     <table>
@@ -1039,6 +1040,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// staff × 20/17 ≈ ×1.1
       <tr><td><code>ctxt.hyphenWidth</code> / <code>ctxt.minLyricWordSpacing</code></td><td>—</td><td>Hyphen stroke width and minimum word spacing</td></tr>
       <tr><td><code>ctxt.finalHyphenDemerits</code></td><td>0</td><td>Demerits for breaking inside a word on the last line (<code>5000</code> = Gregorio)</td></tr>
       <tr><td><code>ctxt.lineBreaking</code></td><td><code>"greedy"</code></td><td><code>"optimal"</code> = demerit-based breaking (like TeX/<code>LineBreaker</code>)</td></tr>
+      <tr><td><code>ctxt.lastLineJustified</code></td><td><code>false</code></td><td><code>true</code>: the last line is justified even without a final bar, without the spacing cap — <code>\\gresetlastline{justified}</code> (<code>ragged</code> = TeX default, <code>trimmed</code> has no equivalent)</td></tr>
     </table>`,
     "doc.s7.col": `<h3 id="s7-couleurs">Colors and styles (legacy fields)</h3>
     <table>

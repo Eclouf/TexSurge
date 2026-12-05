@@ -699,6 +699,7 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <tr><td><code>ctxt.hyphenWidth</code> / <code>ctxt.minLyricWordSpacing</code></td><td>—</td><td>Largeur de trait d'union et espacement minimal des mots</td></tr>
       <tr><td><code>ctxt.finalHyphenDemerits</code></td><td>0</td><td>Démérites pour couper dans un mot en dernière ligne (<code>5000</code> = Gregorio)</td></tr>
       <tr><td><code>ctxt.lineBreaking</code></td><td><code>"greedy"</code></td><td><code>"optimal"</code> = coupure par démerites (comme TeX/<code>LineBreaker</code>)</td></tr>
+      <tr><td><code>ctxt.lastLineJustified</code></td><td><code>false</code></td><td><code>true</code> : la dernière ligne est justifiée même sans barre finale, sans le plafond d'espacement — <code>\gresetlastline{justified}</code> (<code>ragged</code> = défaut TeX, <code>trimmed</code> sans équivalent)</td></tr>
     </table>
     </div>
 

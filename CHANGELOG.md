@@ -1,6 +1,16 @@
 ## Unreleased
 
 
+### Bug Fixes
+
+* **distances:** `texLengthToStaffIntervals` divides by exsurge's own staff interval (308 352 sp = `staffInterval` 6.25 units at 96/in) instead of GregorioTeX's (267 750 sp) — TeX lengths (annotationraise, braces, slurs, ledger lines, episema, NABC metrics) rendered ~15 % too large
+* **svg:** `QuickSvg` no longer leaks the `source` metadata object into SVG attributes — emits `source-gabc` with the real excerpt instead of `source="[object Object]"` (420 golden snapshots regenerated)
+* **svg:** directive lyrics on a barline (`Test(::)`) are no longer painted `rubricColor` when `autoColor` is on (`!notation.isDivider` guard)
+* **site:** `site/texsurge.min.js` resynchronized with `dist/` so Pages serves the current bundle
+* **site:** SVG/PNG favicon (logo) on all pages, incl. apple-touch-icon
+* **tex2texsurge:** `\grechangestyle{dividers|neumes}` no longer emits `elementStyles` — those elements don't exist in GregorioTeX (`\grechangestyle` on them is a no-op there); the converter now warns instead
+
+
 ### Features
 
 * **gregorio:** `ctxt.lastLineJustified` — `\gresetlastline{justified}` justifie la dernière ligne même sans barre finale, sans le plafond `maxExtraSpaceInStaffIntervals` (`ragged` = défaut TeX ; `trimmed` sans équivalent) ; `tex2texsurge` émet le champ

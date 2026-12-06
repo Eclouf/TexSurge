@@ -71,13 +71,13 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(57.702588013762984,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(57.30557874015748,0)" >
 <g class="Notations" >
 <use xlink:href="#PunctumQuadratum" class=" note" source-index="28" element-index="3" id="note-4" x="3.125" y="-37.5" >
 </use>
 </g>
 </g>
-<g class="ChantNotationElement Podatus" transform="translate(74.89008801376298,0)" >
+<g class="ChantNotationElement Podatus" transform="translate(74.49307874015747,0)" >
 <text source-index="31" x="1.1018" y="27.678666666666672" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >d</tspan>
 </text>
@@ -90,7 +90,7 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(92.07758801376298,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(91.68057874015747,0)" >
 <text source-index="38" x="0.8353999999999999" y="27.678666666666672" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >e</tspan>
 </text>
@@ -101,7 +101,7 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Punctum" transform="translate(109.26508801376298,0)" >
+<g class="ChantNotationElement Punctum" transform="translate(108.86807874015747,0)" >
 <text source-index="45" x="0.569" y="27.678666666666672" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >f</tspan>
 </text>
@@ -112,7 +112,7 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement Clivis" transform="translate(126.45258801376298,0)" >
+<g class="ChantNotationElement Clivis" transform="translate(126.05557874015747,0)" >
 <text source-index="58" x="0.3026" y="27.678666666666672" class="lyric" text-anchor="start" style="" >
 <tspan source-index="0" style="" >g</tspan>
 </text>
@@ -127,7 +127,7 @@
 </rect>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(146.76508801376298,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(146.36807874015747,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="67" element-index="10" source-gabc="::" >
 </rect>

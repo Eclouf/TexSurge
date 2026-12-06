@@ -34,19 +34,19 @@ lineTo(503.9339062499999, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
 moveTo(203.7218125, -56.25)
-lineTo(225.4851156165222, -56.25)
+lineTo(222.61945029527558, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
 moveTo(236.97601562499997, -56.25)
-lineTo(265.0874437415222, -56.25)
+lineTo(262.2217784202756, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
 moveTo(282.82834375, 6.25)
 lineTo(353.87692187499994, 6.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
-moveTo(390.92580375339105, -56.25)
-lineTo(408.33644624660883, -56.25)
+moveTo(392.0720698818897, -56.25)
+lineTo(407.19018011811016, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
 moveTo(589.2904374999998, -56.25)

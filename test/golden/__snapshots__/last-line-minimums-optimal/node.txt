@@ -55,13 +55,13 @@
             "ER"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="14" element-index="2" id="note-3" x="3.125" y="-37.5" source=<Note sourceIndex=14 elementIndex=2 noteIndex=2>>
-      <g class="ChantNotationElement TextOnly" transform="translate(51.34530369862372,0)" source=<TextOnly sourceIndex=19 elementIndex=3>>
+      <g class="ChantNotationElement TextOnly" transform="translate(51.38500462598426,0)" source=<TextOnly sourceIndex=19 elementIndex=3>>
         <text source-index="17" x="-4.716" y="13.012000000000008" class="directive lyric" text-anchor="start" style="fill: #d00;" source=<Lyric sourceIndex=17>>
           <tspan source-index="0" style="">
             "*"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#None" class="" source-index="19" element-index="3" x="0" y="0" source=<TextOnly sourceIndex=19 elementIndex=3>>
-      <g class="ChantNotationElement Torculus" transform="translate(72.54920739724743,0)" source=<Torculus>>
+      <g class="ChantNotationElement Torculus" transform="translate(72.62860925196851,0)" source=<Torculus>>
         <text source-index="21" x="-10.497399999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=21>>
           <tspan source-index="0" style="">
             "na"
@@ -71,13 +71,13 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="24" element-index="4" id="note-4" x="3.125" y="-37.5" source=<Note sourceIndex=24 elementIndex=4 noteIndex=3>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="25" element-index="5" id="note-5" x="9.375" y="-43.75" source=<Note sourceIndex=25 elementIndex=5 noteIndex=4>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="26" element-index="6" id="note-6" x="15.625" y="-37.5" source=<Note sourceIndex=26 elementIndex=6 noteIndex=5>>
-      <g class="ChantNotationElement Punctum" transform="translate(99.11170739724743,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(99.19110925196851,0)" source=<Punctum>>
         <text source-index="28" x="-6.9262" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=28>>
           <tspan source-index="0" style="">
             "tus"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="32" element-index="7" id="note-7" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=32 elementIndex=7 noteIndex=6>>
-      <g class="ChantNotationElement Tristropha" transform="translate(117.30731109587113,0)" source=<Tristropha>>
+      <g class="ChantNotationElement Tristropha" transform="translate(117.42641387795278,0)" source=<Tristropha>>
         <text source-index="35" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=35>>
           <tspan source-index="0" style="">
             "est"
@@ -85,7 +85,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="39" element-index="8" id="note-8" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=39 elementIndex=8 noteIndex=7>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="40" element-index="9" id="note-9" x="12.5" y="-31.249999999999996" source=<Note sourceIndex=40 elementIndex=9 noteIndex=8>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="41" element-index="10" id="note-10" x="21.875" y="-31.249999999999996" source=<Note sourceIndex=41 elementIndex=10 noteIndex=9>>
-      <g class="ChantNotationElement Clivis" transform="translate(154.25291479449487,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(154.41171850393704,0)" source=<Clivis>>
         <text source-index="44" x="-8.178999999999998" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=44>>
           <tspan source-index="0" style="">
             "no"
@@ -95,21 +95,21 @@
           <rect x="0" y="-37.5" width="0.8" height="9.756761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="47" element-index="11" id="note-11" x="3.125" y="-37.5" source=<Note sourceIndex=47 elementIndex=11 noteIndex=10>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="48" element-index="12" id="note-12" x="9.375" y="-31.249999999999996" source=<Note sourceIndex=48 elementIndex=12 noteIndex=11>>
-      <g class="ChantNotationElement Clivis" transform="translate(169.76800280825785,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(169.5297972440945,0)" source=<Clivis>>
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="50" element-index="13" id="note-13" x="3.125" y="-43.75" source=<Note sourceIndex=50 elementIndex=13 noteIndex=12>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="51" element-index="14" id="note-14" x="9.375" y="-37.5" source=<Note sourceIndex=51 elementIndex=14 noteIndex=13>>
-      <g class="ChantNotationElement Punctum" transform="translate(190.08050280825785,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(189.8422972440945,0)" source=<Punctum>>
         <text source-index="53" x="-9.259" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=53>>
           <tspan source-index="0" style="">
             "bis,"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="58" element-index="15" id="note-15" x="3.125" y="-37.5" source=<Note sourceIndex=58 elementIndex=15 noteIndex=14>>
-      <g class="ChantNotationElement HalfBar" transform="translate(205.15110650688155,0)" source=<HalfBar sourceIndex=62 elementIndex=16>>
+      <g class="ChantNotationElement HalfBar" transform="translate(204.95260187007878,0)" source=<HalfBar sourceIndex=62 elementIndex=16>>
         <g class="Notations">
           <rect x="0" y="-37.5" width="0.8" height="25" fill="#000" class="dividerLine" source-index="62" element-index="16" source=<HalfBar sourceIndex=62 elementIndex=16>>
-      <g class="ChantNotationElement Podatus" transform="translate(214.77171020550526,0)" source=<Podatus>>
+      <g class="ChantNotationElement Podatus" transform="translate(214.61290649606306,0)" source=<Podatus>>
         <text source-index="65" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=65>>
           <tspan source-index="0" style="">
             "et"
@@ -117,7 +117,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#BeginningAscLiquescent" class=" note" source-index="68" element-index="17" id="note-16" x="3.125" y="-12.5" source=<Note sourceIndex=68 elementIndex=17 noteIndex=15>>
           <rect x="5.45" y="-37.5" width="0.8" height="25" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#TerminatingAscLiquescent" class=" note" source-index="69" element-index="18" id="note-17" x="6.25" y="-37.5" source=<Note sourceIndex=69 elementIndex=18 noteIndex=16>>
-      <g class="ChantNotationElement Torculus" transform="translate(236.91901390412897,0)" source=<Torculus>>
+      <g class="ChantNotationElement Torculus" transform="translate(236.7999111220473,0)" source=<Torculus>>
         <text source-index="73" x="-4.219" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=73>>
           <tspan source-index="0" style="">
             "fí"
@@ -127,7 +127,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="76" element-index="19" id="note-18" x="3.125" y="-37.5" source=<Note sourceIndex=76 elementIndex=19 noteIndex=17>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="77" element-index="20" id="note-19" x="9.375" y="-43.75" source=<Note sourceIndex=77 elementIndex=20 noteIndex=18>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="78" element-index="21" id="note-20" x="15.625" y="-37.5" source=<Note sourceIndex=78 elementIndex=21 noteIndex=19>>
-      <g class="ChantNotationElement Clivis" transform="translate(263.4815139041289,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(263.3624111220473,0)" source=<Clivis>>
         <text source-index="80" x="-8.539" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=80>>
           <tspan source-index="0" style="">
             "li"
@@ -137,13 +137,13 @@
           <rect x="0" y="-31.25" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="83" element-index="22" id="note-21" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=83 elementIndex=22 noteIndex=20>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="84" element-index="23" id="note-22" x="9.375" y="-25" source=<Note sourceIndex=84 elementIndex=23 noteIndex=21>>
-      <g class="ChantNotationElement Punctum" transform="translate(283.7940139041289,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(283.6749111220473,0)" source=<Punctum>>
         <text source-index="86" x="-0.403" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=86>>
           <tspan source-index="0" style="">
             "us"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="89" element-index="24" id="note-23" x="3.125" y="-18.75" source=<Note sourceIndex=89 elementIndex=24 noteIndex=22>>
-      <g class="ChantNotationElement Apostropha" transform="translate(307.59731760275264,0)" source=<Apostropha>>
+      <g class="ChantNotationElement Apostropha" transform="translate(307.5179157480315,0)" source=<Apostropha>>
         <text source-index="92" x="-5.1693999999999996" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=92>>
           <tspan source-index="0" style="">
             "da"
@@ -151,17 +151,17 @@
             "-"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="95" element-index="25" id="note-24" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=95 elementIndex=25 noteIndex=23>>
-      <g class="ChantNotationElement Podatus" transform="translate(316.97231760275264,0)" source=<Podatus>>
+      <g class="ChantNotationElement Podatus" transform="translate(316.8929157480315,0)" source=<Podatus>>
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusLowerShort" class=" note" source-index="96" element-index="26" id="note-25" x="3.125" y="-31.25" source=<Note sourceIndex=96 elementIndex=26 noteIndex=24>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusUpperShort" class=" note" source-index="97" element-index="27" id="note-26" x="6.25" y="-37.5" source=<Note sourceIndex=97 elementIndex=27 noteIndex=25>>
-      <g class="ChantNotationElement Punctum" transform="translate(331.03481760275264,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(330.9554157480315,0)" source=<Punctum>>
         <text source-index="99" x="-6.9262" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=99>>
           <tspan source-index="0" style="">
             "tus"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="103" element-index="28" id="note-27" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=103 elementIndex=28 noteIndex=26>>
-      <g class="ChantNotationElement Punctum" transform="translate(349.23042130137634,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(349.19072037401577,0)" source=<Punctum>>
         <text source-index="106" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=106>>
           <tspan source-index="0" style="">
             "est"
@@ -200,28 +200,28 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="126" element-index="34" id="note-33" x="3.125" y="-12.5" source=<Note sourceIndex=126 elementIndex=34 noteIndex=32>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="127" element-index="35" id="note-34" x="9.375" y="-18.75" source=<Note sourceIndex=127 elementIndex=35 noteIndex=33>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="128" element-index="36" id="note-35" x="15.625" y="-12.5" source=<Note sourceIndex=128 elementIndex=36 noteIndex=34>>
-      <g class="ChantNotationElement FullBar" transform="translate(43.930798812628375,0)" source=<FullBar sourceIndex=132 elementIndex=37>>
+      <g class="ChantNotationElement FullBar" transform="translate(44.04456572588187,0)" source=<FullBar sourceIndex=132 elementIndex=37>>
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="132" element-index="37" source=<FullBar sourceIndex=132 elementIndex=37>>
-      <g class="ChantNotationElement Punctum" transform="translate(55.849097625256746,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(56.07663145176373,0)" source=<Punctum>>
         <text source-index="135" x="-9.9646" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=135>>
           <tspan source-index="0" style="">
             "cu"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="138" element-index="38" id="note-36" x="3.125" y="-12.5" source=<Note sourceIndex=138 elementIndex=38 noteIndex=35>>
-      <g class="ChantNotationElement Punctum" transform="translate(70.14829762525675,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(70.37583145176372,0)" source=<Punctum>>
         <text source-index="140" x="-7.6462" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=140>>
           <tspan source-index="0" style="">
             "jus"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="144" element-index="39" id="note-37" x="3.125" y="-18.75" source=<Note sourceIndex=144 elementIndex=39 noteIndex=36>>
-      <g class="ChantNotationElement Punctum" transform="translate(91.31009643788511,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(91.65139717764558,0)" source=<Punctum>>
         <text source-index="147" x="-0.23019999999999996" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=147>>
           <tspan source-index="0" style="">
             "im"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="150" element-index="40" id="note-38" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=150 elementIndex=40 noteIndex=37>>
-      <g class="ChantNotationElement Podatus" transform="translate(112.08929643788511,0)" source=<Podatus>>
+      <g class="ChantNotationElement Podatus" transform="translate(112.43059717764558,0)" source=<Podatus>>
         <text source-index="152" x="-5.4574" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=152>>
           <tspan source-index="0" style="">
             "pé"
@@ -231,11 +231,11 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusLower" class=" note" source-index="155" element-index="41" id="note-39" x="3.125" y="-25" source=<Note sourceIndex=155 elementIndex=41 noteIndex=38>>
           <rect x="5.45" y="-37.5" width="0.8" height="12.5" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusUpper" class=" note" source-index="156" element-index="42" id="note-40" x="6.25" y="-37.5" source=<Note sourceIndex=156 elementIndex=42 noteIndex=39>>
-      <g class="ChantNotationElement Podatus" transform="translate(118.33929643788511,0)" source=<Podatus>>
+      <g class="ChantNotationElement Podatus" transform="translate(118.68059717764558,0)" source=<Podatus>>
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusLowerShort" class=" note" source-index="158" element-index="43" id="note-41" x="3.125" y="-43.75" source=<Note sourceIndex=158 elementIndex=43 noteIndex=40>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusUpperShort" class=" note" source-index="159" element-index="44" id="note-42" x="6.25" y="-50" source=<Note sourceIndex=159 elementIndex=44 noteIndex=41>>
-      <g class="ChantNotationElement Clivis" transform="translate(132.4017964378851,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(132.74309717764558,0)" source=<Clivis>>
         <text source-index="161" x="-5.687799999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=161>>
           <tspan source-index="0" style="">
             "ri"
@@ -245,16 +245,16 @@
           <rect x="0" y="-37.5" width="0.8" height="9.756761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="164" element-index="45" id="note-43" x="3.125" y="-37.5" source=<Note sourceIndex=164 elementIndex=45 noteIndex=42>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="165" element-index="46" id="note-44" x="9.375" y="-31.249999999999996" source=<Note sourceIndex=165 elementIndex=46 noteIndex=43>>
-      <g class="ChantNotationElement Punctum" transform="translate(152.7142964378851,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(153.05559717764558,0)" source=<Punctum>>
         <text source-index="167" x="-0.403" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=167>>
           <tspan source-index="0" style="">
             "um"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="170" element-index="47" id="note-45" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=170 elementIndex=47 noteIndex=44>>
-      <g class="ChantNotationElement QuarterBar" transform="translate(172.1802952505135,0)" source=<QuarterBar sourceIndex=174 elementIndex=48>>
+      <g class="ChantNotationElement QuarterBar" transform="translate(172.63536290352747,0)" source=<QuarterBar sourceIndex=174 elementIndex=48>>
         <g class="Notations">
           <rect x="0" y="-50" width="0.8" height="12.5" fill="#000" class="dividerLine" source-index="174" element-index="48" source=<QuarterBar sourceIndex=174 elementIndex=48>>
-      <g class="ChantNotationElement Punctum" transform="translate(186.1962940631419,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(186.76512862940933,0)" source=<Punctum>>
         <text source-index="177" x="-6.3934" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=177>>
           <tspan source-index="0" style="">
             "su"
@@ -262,13 +262,13 @@
             "-"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="180" element-index="49" id="note-46" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=180 elementIndex=49 noteIndex=45>>
-      <g class="ChantNotationElement Punctum" transform="translate(201.3882940631419,0)" source=<Punctum>>
+      <g class="ChantNotationElement Punctum" transform="translate(201.95712862940934,0)" source=<Punctum>>
         <text source-index="182" x="-3.5565999999999995" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=182>>
           <tspan source-index="0" style="">
             "per"
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="186" element-index="50" id="note-47" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=186 elementIndex=50 noteIndex=46>>
-      <g class="ChantNotationElement Clivis" transform="translate(226.2724928757703,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(226.95509435529124,0)" source=<Clivis>>
         <text source-index="189" x="-5.723800000000001" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=189>>
           <tspan source-index="0" style="">
             "hú"
@@ -278,12 +278,12 @@
           <rect x="0" y="-37.5" width="0.8" height="9.756761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="192" element-index="51" id="note-48" x="3.125" y="-37.5" source=<Note sourceIndex=192 elementIndex=51 noteIndex=47>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="193" element-index="52" id="note-49" x="9.375" y="-31.249999999999996" source=<Note sourceIndex=193 elementIndex=52 noteIndex=48>>
-      <g class="ChantNotationElement Clivis" transform="translate(241.78758088953327,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(242.0731730954487,0)" source=<Clivis>>
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="195" element-index="53" id="note-50" x="3.125" y="-43.75" source=<Note sourceIndex=195 elementIndex=53 noteIndex=49>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="196" element-index="54" id="note-51" x="9.375" y="-37.5" source=<Note sourceIndex=196 elementIndex=54 noteIndex=50>>
-      <g class="ChantNotationElement Clivis" transform="translate(262.1000808895333,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(262.3856730954487,0)" source=<Clivis>>
         <text source-index="198" x="-8.0062" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=198>>
           <tspan source-index="0" style="">
             "me"
@@ -293,7 +293,7 @@
           <rect x="0" y="-31.25" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="201" element-index="55" id="note-52" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=201 elementIndex=55 noteIndex=51>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="202" element-index="56" id="note-53" x="9.375" y="-25" source=<Note sourceIndex=202 elementIndex=56 noteIndex=52>>
-      <g class="ChantNotationElement Tristropha" transform="translate(282.4125808895332,0)" source=<Tristropha>>
+      <g class="ChantNotationElement Tristropha" transform="translate(282.6981730954487,0)" source=<Tristropha>>
         <text source-index="204" x="-5.8606" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=204>>
           <tspan source-index="0" style="">
             "rum"
@@ -301,7 +301,7 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="208" element-index="57" id="note-54" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=208 elementIndex=57 noteIndex=53>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="209" element-index="58" id="note-55" x="12.5" y="-31.249999999999996" source=<Note sourceIndex=209 elementIndex=58 noteIndex=54>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="210" element-index="59" id="note-56" x="21.875" y="-31.249999999999996" source=<Note sourceIndex=210 elementIndex=59 noteIndex=55>>
-      <g class="ChantNotationElement Clivis" transform="translate(321.6558797021616,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(322.0552388213306,0)" source=<Clivis>>
         <text source-index="213" x="0.8353999999999999" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=213>>
           <tspan source-index="0" style="">
             "e"
@@ -312,18 +312,18 @@
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="215" element-index="60" id="note-57" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=215 elementIndex=60 noteIndex=56>>
           <rect x="5.45" y="-31.25" width="0.8" height="12.5" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="216" element-index="61" id="note-58" x="8.575" y="-18.75" source=<Note sourceIndex=216 elementIndex=61 noteIndex=57>>
-      <g class="ChantNotationElement Clivis" transform="translate(338.116819891932,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(337.88928606542504,0)" source=<Clivis>>
         <g class="Notations">
           <rect x="0" y="-31.25" width="0.8" height="16.006761363636365" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="219" element-index="62" id="note-59" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=219 elementIndex=62 noteIndex=58>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="220" element-index="63" id="note-60" x="9.375" y="-25" source=<Note sourceIndex=220 elementIndex=63 noteIndex=59>>
-      <g class="ChantNotationElement Climacus" transform="translate(353.741819891932,0)" source=<Climacus>>
+      <g class="ChantNotationElement Climacus" transform="translate(353.51428606542504,0)" source=<Climacus>>
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="221" element-index="64" id="note-61" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=221 elementIndex=64 noteIndex=60>>
           <rect x="5.45" y="-31.25" width="0.8" height="16.875" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumInclinatumDescendens" class=" note" source-index="223" element-index="65" id="note-62" x="11.7" y="-25" source=<Note sourceIndex=223 elementIndex=65 noteIndex=61>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumInclinatumDescendens" class=" note" source-index="224" element-index="66" id="note-63" x="16.88701998281125" y="-18.75" source=<Note sourceIndex=224 elementIndex=66 noteIndex=62>>
-      <g class="ChantNotationElement Clivis" transform="translate(381.5663398747432,0)" source=<Clivis>>
+      <g class="ChantNotationElement Clivis" transform="translate(381.3388060482363,0)" source=<Clivis>>
         <text source-index="226" x="-7.6462" y="13.012000000000008" class="lyric" text-anchor="start" style="" source=<Lyric sourceIndex=226>>
           <tspan source-index="0" style="">
             "jus:"
@@ -331,7 +331,7 @@
           <rect x="0" y="-25" width="0.8" height="9.756761363636363" fill="#000" class="neumeLine">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="231" element-index="67" id="note-64" x="3.125" y="-25" source=<Note sourceIndex=231 elementIndex=67 noteIndex=63>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="232" element-index="68" id="note-65" x="9.375" y="-18.75" source=<Note sourceIndex=232 elementIndex=68 noteIndex=64>>
-      <g class="ChantNotationElement FullBar" transform="translate(405.1846386873716,0)" source=<FullBar sourceIndex=236 elementIndex=69>>
+      <g class="ChantNotationElement FullBar" transform="translate(405.07087177411813,0)" source=<FullBar sourceIndex=236 elementIndex=69>>
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="236" element-index="69" source=<FullBar sourceIndex=236 elementIndex=69>>
       <g class="ChantNotationElement Custos" transform="translate(417.1029375,0)" source=<Custos>>

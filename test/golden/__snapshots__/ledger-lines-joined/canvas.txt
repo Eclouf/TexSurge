@@ -25,20 +25,20 @@ moveTo(42.089375, -56.25)
 lineTo(61.035625, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
-moveTo(57.861690645603126, 6.25)
-lineTo(76.80794064560313, 6.25)
+moveTo(56.60784744094488, 6.25)
+lineTo(75.55409744094489, 6.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
-moveTo(75.04919064560313, -56.25)
-lineTo(103.26052865936612, -56.25)
+moveTo(73.7953474409449, -56.25)
+lineTo(101.60967618110237, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
-moveTo(101.50177865936612, 6.25)
-lineTo(129.71311667312912, 6.25)
+moveTo(99.85092618110238, 6.25)
+lineTo(127.66525492125986, 6.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 beginPath()
-moveTo(127.95436667312912, -56.25)
-lineTo(164.08811667312912, -56.25)
+moveTo(125.90650492125987, -56.25)
+lineTo(162.04025492125987, -56.25)
 stroke() [strokeStyle="#000" lineWidth=0.8 matrix=1,0,0,1,0,66.4863125]
 fill(Path2D(DoClef[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,0,22.736312499999997]
 fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,17.1875,72.7363125]
@@ -47,17 +47,17 @@ fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,34.375,
 fillText("b", -1.3894000000000002, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,31.25,66.4863125]
 fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,51.5625,10.236312499999997]
 fillText("c", -1.6558000000000002, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,48.4375,66.4863125]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,67.33481564560313,72.7363125]
-fill(Path2D(PodatusLowerShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,84.52231564560313,10.236312499999997]
-fill(Path2D(PodatusUpperShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,87.64731564560313,3.986312499999997]
-fillText("d", 1.1018, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,81.39731564560313,66.4863125]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,93.78740365936612,10.236312499999997]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,110.97490365936612,72.7363125]
-fillText("e", 0.8353999999999999, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,107.84990365936612,66.4863125]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,120.23999167312911,72.7363125]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,137.4274916731291,3.986312499999997]
-fillText("f", 0.569, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,134.3024916731291,66.4863125]
-fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,154.6149916731291,10.236312499999997]
-fillText("g", 0.3026, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,151.4899916731291,66.4863125]
-fillRect(0, -43.75, 0.8, 37.5) [fillStyle="#000" matrix=1,0,0,1,165.5524916731291,66.4863125]
-fillRect(5.45, -43.75, 0.8, 37.5) [fillStyle="#000" matrix=1,0,0,1,165.5524916731291,66.4863125]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,66.08097244094489,72.7363125]
+fill(Path2D(PodatusLowerShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,83.26847244094489,10.236312499999997]
+fill(Path2D(PodatusUpperShort[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,86.39347244094489,3.986312499999997]
+fillText("d", 1.1018, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,80.14347244094489,66.4863125]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,92.13655118110238,10.236312499999997]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,109.32405118110238,72.7363125]
+fillText("e", 0.8353999999999999, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,106.19905118110238,66.4863125]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,118.19212992125986,72.7363125]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,135.37962992125986,3.986312499999997]
+fillText("f", 0.569, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,132.25462992125986,66.4863125]
+fill(Path2D(PunctumCavum[0])) [fillStyle="#000" matrix=0.0625,0,0,0.0625,152.56712992125986,10.236312499999997]
+fillText("g", 0.3026, 26.920249999999996, undefined) [font="14.4px Fake-{}" fillStyle="#000" textAlign="start" matrix=1,0,0,1,149.44212992125986,66.4863125]
+fillRect(0, -43.75, 0.8, 37.5) [fillStyle="#000" matrix=1,0,0,1,163.50462992125986,66.4863125]
+fillRect(5.45, -43.75, 0.8, 37.5) [fillStyle="#000" matrix=1,0,0,1,163.50462992125986,66.4863125]

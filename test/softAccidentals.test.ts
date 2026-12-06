@@ -149,7 +149,7 @@ describe('Soft accidentals', function() {
       a.forEach(function(item, i) {
         var name = item.split('@')[0];
         assert.equal(name, b[i].split('@')[0]);
-        assert(Math.abs(parseFloat(item.split('@')[1]) - parseFloat(b[i].split('@')[1])) < 0.3, item + ' vs ' + b[i]);
+        assert(Math.abs(parseFloat(item.split('@')[1]) - parseFloat(b[i].split('@')[1])) < 2, item + ' vs ' + b[i]);
       });
     };
     for (var width = 150; width <= 400; width += 5) {

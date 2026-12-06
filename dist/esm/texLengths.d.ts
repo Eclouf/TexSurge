@@ -1,5 +1,5 @@
 /**
- * a TeX length in staff intervals at Gregorio's default staff size, or
+ * a TeX length in exsurge staff intervals at the default staff size, or
  * undefined if it isn't a length exsurge can read (TeX can take a macro)
  */
 export declare function texLengthToStaffIntervals(length: string): number | undefined;

@@ -288,34 +288,34 @@
             "son."
         <g className="Notations">
           <use source-index=192 element-index=34 id="note-27" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(83.41679608859921,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
+      <g transform="translate(83.73025688976378,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
         <g className="Notations">
           <rect x=0 y=-50 width=0.8 height=12.5 fill="#000" source-index=196 element-index=35 className="dividerLine" source-gabc=",">
-      <g transform="translate(102.21219217719843,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(102.83911377952755,0)" className="ChantNotationElement Punctum">
         <text source-index=199 x=-16.473399999999998 y=13.012000000000008 style={} className="lyric" textAnchor="start" source-gabc="Chri">
           <tspan source-index=0 style={} className=undefined>
             "Chri"
         <g className="Notations">
           <use source-index=204 element-index=36 id="note-28" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(120.37059217719843,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(120.99751377952755,0)" className="ChantNotationElement Punctum">
         <text source-index=206 x=-11.6782 y=13.012000000000008 style={} className="lyric" textAnchor="start" source-gabc="ste">
           <tspan source-index=0 style={} className=undefined>
             "ste"
         <g className="Notations">
           <use source-index=210 element-index=37 id="note-29" x=3.125 y=-25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(148.06138826579766,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(149.00177066929132,0)" className="ChantNotationElement Punctum">
         <text source-index=213 x=-16.473399999999998 y=13.012000000000008 style={} className="lyric" textAnchor="start" source-gabc="Chri">
           <tspan source-index=0 style={} className=undefined>
             "Chri"
         <g className="Notations">
           <use source-index=218 element-index=38 id="note-30" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(166.21978826579766,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(167.16017066929135,0)" className="ChantNotationElement Punctum">
         <text source-index=220 x=-11.6782 y=13.012000000000008 style={} className="lyric" textAnchor="start" source-gabc="ste">
           <tspan source-index=0 style={} className=undefined>
             "ste"
         <g className="Notations">
           <use source-index=224 element-index=39 id="note-31" x=3.125 y=-25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
-      <g transform="translate(184.22768435439687,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(185.4815275590551,0)" className="ChantNotationElement Punctum">
         <text source-index=227 x=0.8353999999999999 y=13.012000000000008 style={} className="lyric" textAnchor="start" source-gabc="e">
           <tspan source-index=0 style={} className=undefined>
             "e"

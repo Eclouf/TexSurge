@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width=600 height=102.75268087543468 viewBox="0 0 600 102.75268087543468" className="Exsurge ChantScore" xmlnsXlink="http://www.w3.org/1999/xlink">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width=600 height=99.22981284667405 viewBox="0 0 600 99.22981284667405" className="Exsurge ChantScore" xmlnsXlink="http://www.w3.org/1999/xlink">
   <g>
     <defs>
       <g id="Mora" transform="scale(0.0625)" className="glyph">
@@ -64,7 +64,7 @@
       <style>
         "svg.Exsurge .supertitle{fill:#000;font-family:Fake-{};font-size:18.666666666666668px;font-kerning:normal}svg.Exsurge .title{fill:#000;font-family:Fake-{};font-size:24px;font-kerning:normal}svg.Exsurge .subtitle{fill:#000;font-family:Fake-{};font-size:16px;font-kerning:normal}svg.Exsurge .textLeftRight{fill:#000;font-family:Fake-{};font-size:14.4px;font-kerning:normal}svg.Exsurge .annotation{fill:#000;font-family:Fake-{};font-size:10.666666666666666px;font-kerning:normal}svg.Exsurge .dropCap{fill:#000;font-family:Fake-{};font-size:64px;font-kerning:normal}svg.Exsurge .aboveLinesText{fill:#000;font-family:Fake-{};font-size:16px;font-kerning:normal}svg.Exsurge .choralSign{fill:#000;font-family:Fake-{};font-size:9.375px;font-kerning:normal}svg.Exsurge .lyric{fill:#000;font-family:Fake-{};font-size:14.4px;font-kerning:normal}svg.Exsurge .translation{fill:#000;font-family:Fake-{};font-size:12px;font-kerning:normal}"
     <g className="Titles">
-    <g transform="translate(0,76.75443087543468)" element-index=0 className="chantLine">
+    <g transform="translate(0,73.23156284667405)" element-index=0 className="chantLine">
       <g className="staffLines">
         <line key=-7 x1=0 y1=-43.75 x2=600 y2=-43.75 stroke="#000" className="staffLine" strokeWidth=0.8>
         <line key=-5 x1=0 y1=-31.25 x2=600 y2=-31.25 stroke="#000" className="staffLine" strokeWidth=0.8>
@@ -80,73 +80,73 @@
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-298.5416959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-clG">
-          <use x=41 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-taB">
+          <use x=0 y=-337.262780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-clG">
+          <use x=41 y=-315.387780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-taB">
         <g className="Notations">
           <rect x=0 y=-18.75 width=0.8 height=22.256761363636365 fill="#000" className="neumeLine">
           <use source-index=8 element-index=0 id="note-1" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f_">
           <rect x=5.45 y=-18.75 width=0.8 height=18.75 fill="#000" className="neumeLine">
           <use source-index=10 element-index=1 id="note-2" x=8.575 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c/">
           <rect x=0 y=-26.6220625 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(34.637088013762984,0)" className="ChantNotationElement Podatus">
+      <g transform="translate(34.24007874015748,0)" className="ChantNotationElement Podatus">
         <g className="Notations">
           <use source-index=12 element-index=2 id="note-3" x=3.125 y=-12.5 className=" note" xlinkHref="#BeginningAscLiquescent" source-gabc="e">
           <use source-index=13 element-index=3 id="note-4" x=6.25 y=-18.75 className=" note" xlinkHref="#TerminatingAscLiquescent" source-gabc="f~">
-      <g transform="translate(49.5308802054155,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(48.30257874015748,0)" className="ChantNotationElement Punctum">
         <text source-index=25 x=-8.539 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="nes">
           <tspan source-index=0 style={} className=undefined>
             "nes"
         <g className="nabc nabc-1">
-          <use x=0 y=-287.60419591708444 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un1">
+          <use x=0 y=-326.32528051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un1">
         <g className="Notations">
           <use source-index=29 element-index=4 id="note-5" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f.">
           <use source-index=undefined element-index=undefined x=6.375 y=-23.4375 className="" xlinkHref="#Mora">
-      <g transform="translate(76.0747802054155,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
+      <g transform="translate(74.84647874015747,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
         <text source-index=39 x=-10.15649999999999 y=20.670249999999996 style={} className="directive lyric" textAnchor="start" source-gabc="*">
           <tspan source-index=0 style={} className=undefined>
             "*"
         <g className="Notations">
           <rect x=0 y=-50 width=0.8 height=12.5 fill="#000" source-index=41 element-index=5 className="dividerLine" source-gabc=",">
-      <g transform="translate(92.5436802054155,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(91.31537874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=44 x=-12.210999999999999 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="qui">
           <tspan source-index=0 style={} className=undefined>
             "qui"
         <g className="nabc nabc-1">
-          <use x=0 y=-254.79169591708447 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-pu">
+          <use x=0 y=-293.512780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-pu">
         <g className="Notations">
           <use source-index=48 element-index=6 id="note-6" x=3.125 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e">
-      <g transform="translate(109.7311802054155,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(108.50287874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=56 x=-0.23019999999999996 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="in">
           <tspan source-index=0 style={} className=undefined>
             "in"
         <g className="nabc nabc-1">
-          <use x=0 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-pu">
+          <use x=0 y=-315.38778051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-pu">
         <g className="Notations">
           <use source-index=59 element-index=7 id="note-7" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(147.0415802054155,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(145.81327874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=65 x=-16.473399999999998 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="Chris">
           <tspan source-index=0 style={} className=undefined>
             "Chris"
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-265.7291959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un1lst8">
-          <use x=42.47716873769685 y=-309.4791959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-to">
+          <use x=0 y=-304.45028051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un1lst8">
+          <use x=42.47716873769685 y=-348.20028051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-to">
         <g className="Notations">
           <use source-index=71 element-index=8 id="note-8" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f/">
-      <g transform="translate(156.30666821917848,0)" className="ChantNotationElement Torculus">
+      <g transform="translate(154.68135748031494,0)" className="ChantNotationElement Torculus">
         <g className="Notations">
           <use source-index=73 element-index=9 id="note-9" x=3.125 y=-25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="g">
           <use source-index=74 element-index=10 id="note-10" x=9.375 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
           <rect x=11.7 y=-31.25 width=0.8 height=12.5 fill="#000" className="neumeLine">
           <use source-index=75 element-index=11 id="note-11" x=14.825 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(182.06916821917847,0)" className="ChantNotationElement Porrectus">
+      <g transform="translate(180.44385748031493,0)" className="ChantNotationElement Porrectus">
         <text source-index=92 x=-5.3278 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="to">
           <tspan source-index=0 style={} className=undefined>
             "to"
         <g className="nabc nabc-1">
-          <use x=0 y=-287.60419591708444 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-clGlsa5">
-          <use x=42.5 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-vi">
+          <use x=0 y=-326.32528051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-clGlsa5">
+          <use x=42.5 y=-315.38778051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-vi">
         <g className="Notations">
           <rect x=0 y=-18.75 width=0.8 height=16.006761363636365 fill="#000" className="neumeLine">
           <use source-index=95 element-index=12 id="note-12" x=3.125 y=-18.75 className=" note porrectus porrectus-start" xlinkHref="#Porrectus1" source-gabc="f_">
@@ -154,82 +154,80 @@
           <use source-index=98 element-index=14 id="note-14" x=18.8965 y=-18.75 className=" note" xlinkHref="#PodatusUpperShort" source-gabc="f.">
           <rect x=0 y=-26.3671875 width=6.25 height=1 fill="#000" className="horizontalEpisema">
           <use source-index=undefined element-index=undefined x=19.0215 y=-23.4375 className="" xlinkHref="#Mora">
-      <g transform="translate(212.65316821917847,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
+      <g transform="translate(211.02785748031494,0)" className="ChantNotationElement QuarterBar" source-gabc=",">
         <g className="Notations">
           <rect x=0 y=-50 width=0.8 height=12.5 fill="#000" source-index=115 element-index=15 className="dividerLine" source-gabc=",">
-      <g transform="translate(220.51566821917848,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(218.89035748031495,0)" className="ChantNotationElement Punctum">
         <text source-index=118 x=-10.1518 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="bap">
           <tspan source-index=0 style={} className=undefined>
             "bap"
         <g className="nabc nabc-1">
-          <use x=0 y=-254.79169591708447 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-pu">
+          <use x=0 y=-293.512780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-pu">
         <g className="Notations">
           <use source-index=122 element-index=16 id="note-15" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
-      <g transform="translate(239.03406821917847,0)" className="ChantNotationElement Distropha">
+      <g transform="translate(237.40875748031493,0)" className="ChantNotationElement Distropha">
         <text source-index=129 x=-6.753399999999999 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="ti">
           <tspan source-index=0 style={} className=undefined>
             "ti"
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-bvlsa2">
+          <use x=0 y=-315.387780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-bvlsa2">
         <g className="Notations">
           <use source-index=132 element-index=17 id="note-16" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
           <use source-index=133 element-index=18 id="note-17" x=12.5 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(262.48709258892643,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(260.84625748031493,0)" className="ChantNotationElement Punctum">
         <text source-index=142 x=-8.6542 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="zá">
           <tspan source-index=0 style={} className=undefined>
             "zá"
-          <tspan source-index=0 style={} className=undefined>
-            "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un">
+          <use x=0 y=-315.3877805118111 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un">
         <g className="Notations">
           <use source-index=145 element-index=19 id="note-18" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(279.40709258892645,0)" className="ChantNotationElement Clivis">
+      <g transform="translate(272.7838574803149,0)" className="ChantNotationElement Clivis">
         <text source-index=150 x=-6.753399999999999 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="ti">
           <tspan source-index=0 style={} className=undefined>
             "ti"
         <g className="nabc nabc-1">
-          <use x=0 y=-254.79169591708447 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un">
+          <use x=0 y=-293.512780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un">
         <g className="Notations">
           <rect x=0 y=-18.75 width=0.8 height=16.006761363636365 fill="#000" className="neumeLine">
           <use source-index=153 element-index=20 id="note-19" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f">
           <use source-index=154 element-index=21 id="note-20" x=9.375 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e">
-      <g transform="translate(302.84459258892645,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(296.2213574803149,0)" className="ChantNotationElement Punctum">
         <text source-index=162 x=0.8353999999999999 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="es">
           <tspan source-index=0 style={} className=undefined>
             "es"
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-232.91669591708447 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un1ppn1ppq1sun2">
-          <use x=130.625 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-qlEpo">
+          <use x=0 y=-271.63778051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un1ppn1ppq1sun2">
+          <use x=130.625 y=-315.3877805118111 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-qlEpo">
         <g className="Notations">
           <use source-index=165 element-index=22 id="note-21" x=3.125 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e!">
-      <g transform="translate(309.09459258892645,0)" className="ChantNotationElement Podatus">
+      <g transform="translate(302.4713574803149,0)" className="ChantNotationElement Podatus">
         <g className="Notations">
           <use source-index=167 element-index=23 id="note-22" x=3.125 y=-25 className=" note" xlinkHref="#Quilisma" source-gabc="gw">
           <use source-index=169 element-index=24 id="note-23" x=6.25 y=-31.249999999999996 className=" note" xlinkHref="#PodatusUpperShort" source-gabc="h!">
-      <g transform="translate(315.34459258892645,0)" className="ChantNotationElement Climacus">
+      <g transform="translate(308.7213574803149,0)" className="ChantNotationElement Climacus">
         <g className="Notations">
           <use source-index=171 element-index=25 id="note-24" x=3.125 y=-37.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="iv">
           <rect x=5.45 y=-37.5 width=0.8 height=11.25 fill="#000" className="neumeLine">
           <use source-index=173 element-index=26 id="note-25" x=11.7 y=-31.25 className=" note" xlinkHref="#PunctumInclinatumDescendens" source-gabc="H">
           <use source-index=174 element-index=27 id="note-26" x=16.88701998281125 y=-25 className=" note" xlinkHref="#PunctumInclinatumDescendens" source-gabc="G'/">
           <use source-index=undefined element-index=undefined x=16.88701998281125 y=-16.875 className="" xlinkHref="#VerticalEpisemaBelow">
-      <g transform="translate(338.37170058550066,0)" className="ChantNotationElement TorculusResupinus">
+      <g transform="translate(331.35145620328365,0)" className="ChantNotationElement TorculusResupinus">
         <g className="Notations">
           <use source-index=177 element-index=28 id="note-27" x=3.125 y=-31.250000000000004 className=" note" xlinkHref="#Quilisma" source-gabc="hw">
           <use source-index=179 element-index=29 id="note-28" x=9.375 y=-37.5 className=" note porrectus porrectus-start" xlinkHref="#Porrectus1" source-gabc="i">
           <use source-index=180 element-index=30 id="note-29" x=25.1465 y=-31.25 className=" note porrectus porrectus-end" xlinkHref="#None" source-gabc="h">
           <use source-index=181 element-index=31 id="note-30" x=25.1465 y=-37.5 className=" note" xlinkHref="#PodatusUpperShort" source-gabc="i">
-      <g transform="translate(371.33070058550067,0)" className="ChantNotationElement Clivis">
+      <g transform="translate(364.31045620328365,0)" className="ChantNotationElement Clivis">
         <text source-index=206 x=-6.753399999999999 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="tis,">
           <tspan source-index=0 style={} className=undefined>
             "tis,"
         <g className="nabc nabc-1">
-          <use x=0 y=-287.60419591708444 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-clG">
+          <use x=0 y=-326.32528051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-clG">
         <g className="Notations">
           <rect x=0 y=-37.5 width=0.8 height=28.506761363636365 fill="#000" className="neumeLine">
           <use source-index=211 element-index=32 id="note-31" x=3.125 y=-37.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="i">
@@ -237,59 +235,59 @@
           <use source-index=212 element-index=33 id="note-32" x=8.575 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e..">
           <use source-index=undefined element-index=undefined x=11.825 y=-37.5 className="" xlinkHref="#Mora">
           <use source-index=undefined element-index=undefined x=11.825 y=-12.5 className="" xlinkHref="#Mora">
-      <g transform="translate(394.71820058550065,0)" className="ChantNotationElement HalfBar" source-gabc=";">
+      <g transform="translate(387.69795620328364,0)" className="ChantNotationElement HalfBar" source-gabc=";">
         <g className="Notations">
           <rect x=0 y=-37.5 width=0.8 height=25 fill="#000" source-index=224 element-index=34 className="dividerLine" source-gabc=";">
-      <g transform="translate(402.58070058550067,0)" className="ChantNotationElement Apostropha">
+      <g transform="translate(395.56045620328365,0)" className="ChantNotationElement Apostropha">
         <text source-index=227 x=-1.1230000000000002 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="al">
           <tspan source-index=0 style={} className=undefined>
             "al"
         <g className="nabc nabc-1">
-          <use x=0.375 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un">
-          <use x=0 y=-305.4166959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-lsa">
-          <use x=23.16466873769685 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-viB">
+          <use x=0.375 y=-315.3877805118111 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un">
+          <use x=0 y=-344.13778051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-lsa">
+          <use x=23.16466873769685 y=-315.38778051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-viB">
         <g className="Notations">
           <use source-index=230 element-index=35 id="note-33" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(411.8750434426435,0)" className="ChantNotationElement Clivis">
+      <g transform="translate(404.8547990604265,0)" className="ChantNotationElement Clivis">
         <g className="Notations">
           <rect x=0 y=-31.25 width=0.8 height=16.006761363636365 fill="#000" className="neumeLine">
           <use source-index=231 element-index=36 id="note-34" x=3.125 y=-31.25 className=" note" xlinkHref="#BeginningDesLiquescent" source-gabc="h">
           <rect x=5.45 y=-31.25 width=0.8 height=12.5 fill="#000" className="neumeLine">
           <use source-index=232 element-index=37 id="note-35" x=6.25 y=-18.75 className=" note" xlinkHref="#TerminatingDesLiquescent" source-gabc="f~">
-      <g transform="translate(425.7359005855007,0)" className="ChantNotationElement Distropha">
+      <g transform="translate(418.7156562032837,0)" className="ChantNotationElement Distropha">
         <text source-index=246 x=-7.4734 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="le">
           <tspan source-index=0 style={} className=undefined>
             "le"
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-bvlsa2">
+          <use x=0 y=-315.387780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-bvlsa2">
         <g className="Notations">
           <use source-index=249 element-index=38 id="note-36" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
           <use source-index=250 element-index=39 id="note-37" x=12.5 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(449.1889249552486,0)" className="ChantNotationElement Torculus">
+      <g transform="translate(442.1531562032837,0)" className="ChantNotationElement Torculus">
         <text source-index=259 x=-7.855 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="lú">
           <tspan source-index=0 style={} className=undefined>
             "lú"
           <tspan source-index=0 style={} className=undefined>
             "-"
         <g className="nabc nabc-1">
-          <use x=0 y=-276.6666959170845 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-toB">
-          <use x=73 y=-293.29169591708455 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-ltsr">
+          <use x=0 y=-315.3877805118111 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-toB">
+          <use x=73 y=-332.01278051181106 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-ltsr">
         <g className="Notations">
           <use source-index=262 element-index=40 id="note-38" x=3.125 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
           <use source-index=263 element-index=41 id="note-39" x=9.375 y=-37.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="i">
           <use source-index=264 element-index=42 id="note-40" x=15.625 y=-31.249999999999996 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="h">
-      <g transform="translate(477.21906678531394,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(468.7156562032837,0)" className="ChantNotationElement Punctum">
         <text source-index=275 x=-7.833400000000001 y=20.670249999999996 style={} className="lyric" textAnchor="start" source-gabc="ia.">
           <tspan source-index=0 style={} className=undefined>
             "ia."
         <g className="nabc nabc-1">
-          <use x=0 y=-254.79169591708447 transform="scale(0.19581251167133518)" className="" xlinkHref="#Nabc-grelaon-un">
+          <use x=0 y=-293.512780511811 transform="scale(0.17002905770029056)" className="" xlinkHref="#Nabc-grelaon-un">
         <g className="Notations">
           <use source-index=279 element-index=43 id="note-41" x=3.125 y=-18.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="f.">
           <use source-index=undefined element-index=undefined x=6.375 y=-23.4375 className="" xlinkHref="#Mora">
-      <g transform="translate(494.40656678531394,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
+      <g transform="translate(485.9031562032837,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
         <g className="Notations">
           <rect x=0 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=289 element-index=44 className="dividerLine" source-gabc="::">
           <rect x=5.45 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=289 element-index=44 className="dividerLine" source-gabc="::">

@@ -26,6 +26,7 @@
 import assert from "node:assert";
 import { describe, it } from "vitest";
 import * as Exsurge from "../src/index.js";
+import { texLengthToStaffIntervals } from "../src/texLengths.js";
 
 
 
@@ -767,10 +768,10 @@ describe("Gregorio brace lengths", function() {
   it("draws a brace given a length in any TeX unit, and reads the length in staff intervals", function() {
     const braces = parseNotations(
       "(c4) a(f[ob:1;6mm]g) b(f[ub:1;0.3in]g) c(f[ocb:1;10pt]g) d(f[ob:0;1,5cm]g) e(f[ob:0;-2em]g) " +
-        "f(f[ob:0;267750sp]g) g(f[ob:0;\\gre@dimen]g) h(f[ob:0;]g)"
+        "f(f[ob:0;308352sp]g) g(f[ob:0;\\gre@dimen]g) h(f[ob:0;]g)"
     ).flatMap((notation) => (notation.notes || []).map((note) => note.braceStart));
-    // (a staff interval at Gregorio's default staff size is 267750sp)
-    const expected = [4.178554198372262, 5.306763831932773, 2.44765639589169, 10.446385495930656, -4.89531279178338, 1];
+    // (a staff interval is 308352sp: 6.25 exsurge units at 96 units per inch)
+    const expected = [3.6283464566929133, 4.608, 2.1253632212536324, 9.070866141732282, -4.250726442507265, 1];
     expected.forEach((length, i) => {
       const brace = braces[i * 2]!;
       assert.ok(brace.automatic);
@@ -787,7 +788,7 @@ describe("Gregorio brace lengths", function() {
       "(c4) a(f[ob:1;6MM]g) b(f[ob:1;6truemm]g) c(f[ob:1;6 true mm]g) d(f[ob:1;6mm plus 1fil minus 2pt]g)"
     ).flatMap((notation) => (notation.notes || []).map((note) => note.braceStart));
     [0, 2, 4, 6].forEach((i) => {
-      assert.ok(Math.abs(braces[i]!.length! - 4.178554198372262) < 1e-9, `${braces[i]!.length} should be 4.178554198372262`);
+      assert.ok(Math.abs(braces[i]!.length! - 3.6283464566929133) < 1e-9, `${braces[i]!.length} should be 3.6283464566929133`);
     });
   });
 
@@ -871,8 +872,8 @@ describe("Gregorio inclinatum leaning", function() {
 
 describe("Gregorio slurs and custom ledger lines", function() {
   const notesOf = (gabc: string) => parseNotations(gabc).flatMap((notation) => notation.notes || []);
-  // a TeX length in staff intervals, at Gregorio's default staff size
-  const mm = (length: number) => (length * 72.27) / 25.4 / ((31500 / 2) * 17 / 65536);
+  // a TeX length in staff intervals
+  const mm = (length: number) => texLengthToStaffIntervals(`${length}mm`)!;
   const rounded = (value: any) => JSON.parse(JSON.stringify(value), (key, v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v));
 
   it("reads slurs of a given size, and slurs from note to note", function() {
@@ -923,7 +924,7 @@ describe("Gregorio slurs and custom ledger lines", function() {
 });
 
 describe("Gregorio episema tuning", function() {
-  const mm = (length: number) => (length * 72.27) / 25.4 / ((31500 / 2) * 17 / 65536);
+  const mm = (length: number) => texLengthToStaffIntervals(`${length}mm`)!;
   const notesOfMappings = (mappings: Exsurge.ChantMapping[]) =>
     mappings.flatMap((mapping) => mapping.notations).flatMap((notation) => notation.notes || []);
 

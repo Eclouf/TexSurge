@@ -74,16 +74,17 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
       <code>intraNeumeSpacing</code>) — ex.
       <code>ctxt.interSyllabicMultiplier = 4</code> = 4 × intraNeumeSpacing.`,
     "doc.units.texconv.h3": `Conversion TeX → intervalles de portée`,
-    "doc.units.texconv.p": `<code>texLengthToStaffIntervals()</code> convertit à la taille de portée
-      Gregorio par défaut (<code>\\gre@factor 17</code>) ; le glue
+    "doc.units.texconv.p": `<code>texLengthToStaffIntervals()</code> convertit vers
+      l'intervalle de portée exsurge (<code>staffInterval</code> = 6,25 unités,
+      1/96 pouce — pas l'intervalle TeX de GregorioTeX, 267 750 sp) ; le glue
       <code>plus</code>/<code>minus</code> est ignoré (pas de justification
       horizontale en exsurge).`,
     "doc.units.texconv.table": `<table>
       <tr><th>Unité TeX</th><th>Points TeX (sp)</th><th>si</th></tr>
-      <tr><td>1 cm</td><td>1 864 567</td><td>6,9625</td></tr>
-      <tr><td>1 pt</td><td>65 536</td><td>0,2447</td></tr>
-      <tr><td>1 ex (cmr10)</td><td>282 215</td><td>1,0539</td></tr>
-      <tr><td>1 intervalle TeX</td><td>267 750</td><td>1</td></tr>
+      <tr><td>1 cm</td><td>1 864 567</td><td>6,047</td></tr>
+      <tr><td>1 pt</td><td>65 536</td><td>0,2125</td></tr>
+      <tr><td>1 ex (cmr10)</td><td>282 215</td><td>0,9151</td></tr>
+      <tr><td>1 intervalle exsurge</td><td>308 352</td><td>1</td></tr>
     </table>`,
     "doc.units.scalable.h3": "Scalable vs fixe",
     "doc.units.scalable.ul": `<li><strong>scalable</strong> (défaut) : valeur en si → suit la taille de portée.</li>
@@ -630,15 +631,16 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// staff × 20/17 ≈ ×1.1
       <code>intraNeumeSpacing</code>) — e.g.
       <code>ctxt.interSyllabicMultiplier = 4</code> = 4 × intraNeumeSpacing.`,
     "doc.units.texconv.h3": `TeX → staff interval conversion`,
-    "doc.units.texconv.p": `<code>texLengthToStaffIntervals()</code> converts at the default
-      Gregorio staff size (<code>\\gre@factor 17</code>); <code>plus</code>/<code>minus</code>
+    "doc.units.texconv.p": `<code>texLengthToStaffIntervals()</code> converts to
+      the exsurge staff interval (<code>staffInterval</code> = 6.25 units,
+      1/96 inch — not GregorioTeX's TeX interval, 267,750 sp); <code>plus</code>/<code>minus</code>
       glue is ignored (no horizontal justification in exsurge).`,
     "doc.units.texconv.table": `<table>
       <tr><th>TeX unit</th><th>TeX points (sp)</th><th>si</th></tr>
-      <tr><td>1 cm</td><td>1,864,567</td><td>6.9625</td></tr>
-      <tr><td>1 pt</td><td>65,536</td><td>0.2447</td></tr>
-      <tr><td>1 ex (cmr10)</td><td>282,215</td><td>1.0539</td></tr>
-      <tr><td>1 TeX inter</td><td>267,750</td><td>1</td></tr>
+      <tr><td>1 cm</td><td>1,864,567</td><td>6.047</td></tr>
+      <tr><td>1 pt</td><td>65,536</td><td>0.2125</td></tr>
+      <tr><td>1 ex (cmr10)</td><td>282,215</td><td>0.9151</td></tr>
+      <tr><td>1 exsurge interval</td><td>308,352</td><td>1</td></tr>
     </table>`,
     "doc.units.scalable.h3": "Scalable vs fixed",
     "doc.units.scalable.ul": `<li><strong>scalable</strong> (default): value in si → follows the staff size.</li>

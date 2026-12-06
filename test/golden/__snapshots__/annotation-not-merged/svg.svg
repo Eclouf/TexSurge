@@ -56,7 +56,7 @@
 <line x1="42.05733333333333" y1="-6.25" x2="600" y2="-6.25" stroke="#000" stroke-width="0.8" class="staffLine" >
 </line>
 </g>
-<text x="21.028666666666666" y="-27.25801208672446" class="annotation" text-anchor="middle" style="" >
+<text x="21.028666666666666" y="-28.404278215223098" class="annotation" text-anchor="middle" style="" >
 <tspan source-index="0" style="" >Ant. 8</tspan>
 </text>
 <g class="ChantNotationElement DoClef" transform="translate(42.05733333333333,0)" >

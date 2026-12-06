@@ -250,11 +250,11 @@
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusLowerShort" class=" note" source-index="238" element-index="76" id="note-77" x="3.125" y="-18.75" source=<Note sourceIndex=238 elementIndex=76 noteIndex=76>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PodatusUpperShort" class=" note" source-index="239" element-index="77" id="note-78" x="6.25" y="-25" source=<Note sourceIndex=239 elementIndex=77 noteIndex=77>>
-      <g class="ChantNotationElement FusedNeume" transform="translate(59.52231564560312,0)" source=<FusedNeume>>
+      <g class="ChantNotationElement FusedNeume" transform="translate(58.26847244094488,0)" source=<FusedNeume>>
         <g class="Notations">
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="241" element-index="78" id="note-79" x="3.125" y="-31.249999999999996" source=<Note sourceIndex=241 elementIndex=78 noteIndex=78>>
           <use {http://www.w3.org/1999/xlink}xlink:href="#PunctumQuadratum" class=" note" source-index="242" element-index="79" id="note-80" x="9.375" y="-25" source=<Note sourceIndex=242 elementIndex=79 noteIndex=79>>
-      <g class="ChantNotationElement DoubleBar" transform="translate(79.83481564560313,0)" source=<DoubleBar sourceIndex=247 elementIndex=80>>
+      <g class="ChantNotationElement DoubleBar" transform="translate(78.58097244094489,0)" source=<DoubleBar sourceIndex=247 elementIndex=80>>
         <g class="Notations">
           <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="247" element-index="80" source=<DoubleBar sourceIndex=247 elementIndex=80>>
           <rect x="5.45" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="247" element-index="80" source=<DoubleBar sourceIndex=247 elementIndex=80>>

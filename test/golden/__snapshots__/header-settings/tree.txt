@@ -29,10 +29,10 @@
         <tspan source-index=0 style={} className=undefined>
           "A"
       < (no props)>
-        <text source-index=undefined x=27.562 y=-41.53567573171001 style={} className="annotation" textAnchor="middle" source-gabc="Ant.">
+        <text source-index=undefined x=27.562 y=-42.39537532808398 style={} className="annotation" textAnchor="middle" source-gabc="Ant.">
           <tspan source-index=0 style={} className=undefined>
             "Ant."
-        <text source-index=undefined x=27.562 y=-31.41267875339112 style={} className="annotation" textAnchor="middle" source-gabc="VIII G">
+        <text source-index=undefined x=27.562 y=-32.55894488188976 style={} className="annotation" textAnchor="middle" source-gabc="VIII G">
           <tspan source-index=0 style={} className=undefined>
             "VIII G"
       <g transform="translate(55.124,0)" className="ChantNotationElement DoClef" source-gabc="c4">

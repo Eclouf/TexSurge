@@ -436,7 +436,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement FusedNeume" transform="translate(59.52231564560312,0)" >
+<g class="ChantNotationElement FusedNeume" transform="translate(58.26847244094488,0)" >
 <g class="Notations" >
 <use xlink:href="#PunctumQuadratum" class=" note" source-index="241" element-index="78" id="note-79" x="3.125" y="-31.249999999999996" >
 </use>
@@ -444,7 +444,7 @@
 </use>
 </g>
 </g>
-<g class="ChantNotationElement DoubleBar" transform="translate(79.83481564560313,0)" >
+<g class="ChantNotationElement DoubleBar" transform="translate(78.58097244094489,0)" >
 <g class="Notations" >
 <rect x="0" y="-43.75" width="0.8" height="37.5" fill="#000" class="dividerLine" source-index="247" element-index="80" source-gabc="::" >
 </rect>

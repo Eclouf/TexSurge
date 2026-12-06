@@ -42,10 +42,10 @@
         <g className="Notations">
           <use source-index=25 element-index=2 id="note-3" x=3.125 y=-50 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="k_/">
           <rect x=0 y=-60.91666666666667 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(57.702588013762984,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(57.30557874015748,0)" className="ChantNotationElement Punctum">
         <g className="Notations">
           <use source-index=28 element-index=3 id="note-4" x=3.125 y=-37.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="i">
-      <g transform="translate(74.89008801376298,0)" className="ChantNotationElement Podatus">
+      <g transform="translate(74.49307874015747,0)" className="ChantNotationElement Podatus">
         <text source-index=31 x=1.1018 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="d">
           <tspan source-index=0 style={} className=undefined>
             "d"
@@ -53,21 +53,21 @@
           <use source-index=33 element-index=4 id="note-5" x=3.125 y=-43.75 className=" note" xlinkHref="#PodatusLowerShort" source-gabc="j">
           <use source-index=34 element-index=5 id="note-6" x=6.25 y=-50 className=" note" xlinkHref="#PodatusUpperShort" source-gabc="k_">
           <rect x=0.5371249999999996 y=-60.91666666666667 width=5.712875 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(92.07758801376298,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(91.68057874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=38 x=0.8353999999999999 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="e">
           <tspan source-index=0 style={} className=undefined>
             "e"
         <g className="Notations">
           <use source-index=40 element-index=6 id="note-7" x=3.125 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c_0">
           <rect x=0 y=9.916666666666668 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(109.26508801376298,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(108.86807874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=45 x=0.569 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="f">
           <tspan source-index=0 style={} className=undefined>
             "f"
         <g className="Notations">
           <use source-index=47 element-index=7 id="note-8" x=3.125 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c_0[ll:0]">
           <rect x=0 y=9.916666666666668 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(126.45258801376298,0)" className="ChantNotationElement Clivis">
+      <g transform="translate(126.05557874015747,0)" className="ChantNotationElement Clivis">
         <text source-index=58 x=0.3026 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="g">
           <tspan source-index=0 style={} className=undefined>
             "g"
@@ -76,7 +76,7 @@
           <use source-index=60 element-index=8 id="note-9" x=3.125 y=-6.25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="d">
           <use source-index=61 element-index=9 id="note-10" x=9.375 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c_0">
           <rect x=6.25 y=9.916666666666668 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(146.76508801376298,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
+      <g transform="translate(146.36807874015747,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
         <g className="Notations">
           <rect x=0 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=67 element-index=10 className="dividerLine" source-gabc="::">
           <rect x=5.45 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=67 element-index=10 className="dividerLine" source-gabc="::">

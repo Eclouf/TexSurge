@@ -19,11 +19,15 @@ const texUnits = {
     ex: 65536 * 4.30554
 };
 // a staff interval (from a line to the next space) in scaled points at
-// Gregorio's default staff size, \gre@factor 17: half the distance between
-// lines, (\gre@dimen@interstafflinedistancebase + \gre@dimen@stafflinethicknessbase) * 17
-const gregorioStaffIntervalInSp = ((30000 + 1500) * 17) / 2;
+// exsurge's default staff size: staffInterval is 6.25 device-independent
+// units (1/96 inch), i.e. 6.25 * 72.27/96 pt = 4.7051 pt = 308352 sp.
+// (Not GregorioTeX's own staff interval, ((30000+1500)*17)/2 = 267750 sp =
+// 4.0858 pt: distances are consumed as si * ctxt.staffInterval, so the
+// conversion must land on exsurge's interval or every TeX length renders
+// ~15% too large.)
+const exsurgeStaffIntervalInSp = (6.25 * texUnits.in) / 96;
 /**
- * a TeX length in staff intervals at Gregorio's default staff size, or
+ * a TeX length in exsurge staff intervals at the default staff size, or
  * undefined if it isn't a length exsurge can read (TeX can take a macro)
  */
 export function texLengthToStaffIntervals(length) {
@@ -32,6 +36,6 @@ export function texLengthToStaffIntervals(length) {
     if (!unit || !texUnits.hasOwnProperty(unit))
         return undefined;
     return ((Number(results[1].replace(",", ".")) * texUnits[unit]) /
-        gregorioStaffIntervalInSp);
+        exsurgeStaffIntervalInSp);
 }
 //# sourceMappingURL=texLengths.js.map

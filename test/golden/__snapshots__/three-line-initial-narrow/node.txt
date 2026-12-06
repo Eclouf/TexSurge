@@ -31,10 +31,10 @@
       <text source-index="5" x="35.83933333333333" y="187.35025000000002" class="dropCap" text-anchor="middle" style="" source=<DropCap sourceIndex=5>>
         <tspan source-index="0" style="">
           "I"
-      <text x="35.83933333333333" y="-27.25801208672446" class="annotation" text-anchor="middle" style="" source=<Annotation elementIndex=0>>
+      <text x="35.83933333333333" y="-28.404278215223098" class="annotation" text-anchor="middle" style="" source=<Annotation elementIndex=0>>
         <tspan source-index="0" style="">
           "Ad Introitum"
-      <text x="35.83933333333333" y="-17.135015108405575" class="annotation" text-anchor="middle" style="" source=<Annotation elementIndex=1>>
+      <text x="35.83933333333333" y="-18.567847769028873" class="annotation" text-anchor="middle" style="" source=<Annotation elementIndex=1>>
         <tspan source-index="0" style="">
           "Tonus VIII"
       <g class="ChantNotationElement DoClef" transform="translate(71.67866666666666,0)" source=<DoClef sourceIndex=1 elementIndex=-1>>

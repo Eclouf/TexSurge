@@ -17,10 +17,10 @@
       <line x1=7.7143749999999995 y1=-56.25 x2=26.660625 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
       <line x1=42.089375 y1=-56.25 x2=78.223125 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
       <line x1=93.651875 y1=6.25 x2=129.785625 y2=6.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
-      <line x1=145.214375 y1=-56.25 x2=173.425713013763 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
-      <line x1=180.93205102752594 y1=-56.25 x2=217.06580102752596 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
-      <line x1=241.75963904128892 y1=6.25 x2=260.7058890412889 y2=6.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
-      <line x1=258.94713904128895 y1=6.25 x2=310.853204686892 y2=6.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
+      <line x1=145.214375 y1=-56.25 x2=173.02870374015748 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
+      <line x1=180.13803248031493 y1=-56.25 x2=216.27178248031495 y2=-56.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
+      <line x1=240.5686112204724 y1=6.25 x2=259.5148612204724 y2=6.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
+      <line x1=257.75611122047246 y1=6.25 x2=308.4083336614173 y2=6.25 stroke="#000" className="ledgerLine" strokeWidth=0.8>
       <g transform="translate(0,0)" className="ChantNotationElement DoClef" source-gabc="c4">
         <g className="Notations">
           <use source-index=1 element-index=-1 x=0 y=-43.75 className="" xlinkHref="#DoClef" source-gabc="c4">
@@ -78,70 +78,70 @@
             "i"
         <g className="Notations">
           <use source-index=114 element-index=8 id="note-9" x=3.125 y=-43.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="j[hl:0]/!">
-      <g transform="translate(160.82758801376298,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(160.43057874015747,0)" className="ChantNotationElement Punctum">
         <g className="Notations">
           <use source-index=123 element-index=9 id="note-10" x=3.125 y=-62.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="m">
-      <g transform="translate(178.01508801376298,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(177.61807874015747,0)" className="ChantNotationElement Punctum">
         <text source-index=126 x=-0.49659999999999993 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="j">
           <tspan source-index=0 style={} className=undefined>
             "j"
         <g className="Notations">
           <use source-index=128 element-index=10 id="note-11" x=3.125 y=-43.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="j[oll:0]/!">
-      <g transform="translate(187.28017602752595,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(186.48615748031494,0)" className="ChantNotationElement Punctum">
         <g className="Notations">
           <use source-index=138 element-index=11 id="note-12" x=3.125 y=-62.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="m">
-      <g transform="translate(204.46767602752595,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(203.67365748031494,0)" className="ChantNotationElement Punctum">
         <text source-index=141 x=-0.7629999999999999 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="k">
           <tspan source-index=0 style={} className=undefined>
             "k"
         <g className="Notations">
           <use source-index=143 element-index=12 id="note-13" x=3.125 y=-62.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="m/!">
-      <g transform="translate(213.73276404128893,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(212.54173622047242,0)" className="ChantNotationElement Punctum">
         <g className="Notations">
           <use source-index=146 element-index=13 id="note-14" x=3.125 y=-43.75 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="j[oll:0]">
-      <g transform="translate(230.92026404128893,0)" className="ChantNotationElement Virga">
+      <g transform="translate(229.72923622047242,0)" className="ChantNotationElement Virga">
         <text source-index=156 x=-1.0293999999999999 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="l">
           <tspan source-index=0 style={} className=undefined>
             "l"
         <g className="Notations">
           <use source-index=158 element-index=14 id="note-15" x=3.125 y=-6.25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="dv[ll:1][ull:0]">
           <rect x=5.45 y=-6.25 width=0.8 height=11.25 fill="#000" className="neumeLine">
-      <g transform="translate(248.10776404128893,0)" className="ChantNotationElement Virga">
+      <g transform="translate(246.91673622047242,0)" className="ChantNotationElement Virga">
         <text source-index=175 x=-1.2957999999999998 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="m">
           <tspan source-index=0 style={} className=undefined>
             "m"
         <g className="Notations">
           <use source-index=177 element-index=15 id="note-16" x=3.125 y=-6.25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="dv[ll:0][ull:1]">
           <rect x=5.45 y=-6.25 width=0.8 height=16.875 fill="#000" className="neumeLine">
-      <g transform="translate(265.29526404128893,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(264.10423622047244,0)" className="ChantNotationElement Punctum">
         <text source-index=194 x=-1.5621999999999998 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="n">
           <tspan source-index=0 style={} className=undefined>
             "n"
         <g className="Notations">
           <use source-index=205 element-index=16 id="note-17" x=3.125 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c_0 ">
           <rect x=0 y=9.916666666666668 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(281.06757968689203,0)" className="ChantNotationElement Virga">
+      <g transform="translate(278.62270866141733,0)" className="ChantNotationElement Virga">
         <g className="Notations">
           <use source-index=209 element-index=17 id="note-18" x=3.125 y=-6.25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="dv">
           <rect x=5.45 y=-6.25 width=0.8 height=16.875 fill="#000" className="neumeLine">
-      <g transform="translate(298.25507968689203,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(295.81020866141733,0)" className="ChantNotationElement Punctum">
         <text source-index=213 x=1.1954 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="o">
           <tspan source-index=0 style={} className=undefined>
             "o"
         <g className="Notations">
           <use source-index=215 element-index=18 id="note-19" x=3.125 y=-12.5 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="e[ull:}]">
-      <g transform="translate(315.44257968689203,0)" className="ChantNotationElement Punctum">
+      <g transform="translate(312.99770866141733,0)" className="ChantNotationElement Punctum">
         <text source-index=225 x=0.9290000000000003 y=27.678666666666672 style={} className="lyric" textAnchor="start" source-gabc="p">
           <tspan source-index=0 style={} className=undefined>
             "p"
         <g className="Notations">
           <use source-index=227 element-index=19 id="note-20" x=3.125 y=0 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="c_0 ">
           <rect x=0 y=7.833333333333332 width=6.25 height=1 fill="#000" className="horizontalEpisema">
-      <g transform="translate(331.21489533249513,0)" className="ChantNotationElement Virga">
+      <g transform="translate(327.5161811023622,0)" className="ChantNotationElement Virga">
         <g className="Notations">
           <use source-index=231 element-index=20 id="note-21" x=3.125 y=-6.25 className=" note" xlinkHref="#PunctumQuadratum" source-gabc="dv">
           <rect x=5.45 y=-6.25 width=0.8 height=11.25 fill="#000" className="neumeLine">
-      <g transform="translate(345.27739533249513,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
+      <g transform="translate(341.5786811023622,0)" className="ChantNotationElement DoubleBar" source-gabc="::">
         <g className="Notations">
           <rect x=0 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=236 element-index=21 className="dividerLine" source-gabc="::">
           <rect x=5.45 y=-43.75 width=0.8 height=37.5 fill="#000" source-index=236 element-index=21 className="dividerLine" source-gabc="::">

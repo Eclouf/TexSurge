@@ -209,18 +209,19 @@ ctxt.gregorio.staffSize = 20;        <span class="c">// portée × 20/17 ≈ ×1
 
     <h3 data-i18n-html="doc.units.texconv.h3">Conversion TeX → intervalles de portée</h3>
     <p data-i18n-html="doc.units.texconv.p">
-      <code>texLengthToStaffIntervals()</code> convertit à la taille de portée
-      Gregorio par défaut (<code>\gre@factor 17</code>) ; le glue
+      <code>texLengthToStaffIntervals()</code> convertit vers l'intervalle de
+      portée exsurge (<code>staffInterval</code> = 6,25 unités, 1/96 pouce —
+      pas l'intervalle TeX de GregorioTeX, 267 750 sp) ; le glue
       <code>plus</code>/<code>minus</code> est ignoré (pas de justification
       horizontale en exsurge).
     </p>
     <div data-i18n-html="doc.units.texconv.table">
     <table>
       <tr><th>Unité TeX</th><th>Points TeX (sp)</th><th>si</th></tr>
-      <tr><td>1 cm</td><td>1 864 567</td><td>6,9625</td></tr>
-      <tr><td>1 pt</td><td>65 536</td><td>0,2447</td></tr>
-      <tr><td>1 ex (cmr10)</td><td>282 215</td><td>1,0539</td></tr>
-      <tr><td>1 intervalle TeX</td><td>267 750</td><td>1</td></tr>
+      <tr><td>1 cm</td><td>1 864 567</td><td>6,047</td></tr>
+      <tr><td>1 pt</td><td>65 536</td><td>0,2125</td></tr>
+      <tr><td>1 ex (cmr10)</td><td>282 215</td><td>0,9151</td></tr>
+      <tr><td>1 intervalle exsurge</td><td>308 352</td><td>1</td></tr>
     </table>
     </div>
 

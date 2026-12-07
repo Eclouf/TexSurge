@@ -40,7 +40,7 @@ window.TEX_I18N_PAGE = {
     "index.progress.p":
       'Alignement sur GregorioTeX 6.2.0 (suivi détaillé dans <code>avancement.md</code>). ' +
       'Statut global : <strong>Bêta</strong> — P0–P13 livrés et vérifiés par ' +
-      '2188 tests ; P9 et P10 restent partiels ' +
+      '2189 tests ' +
       '(voir <code>avancement.md</code>).',
     "index.progress.label": "Alignement GregorioTeX (estimation)",
     "index.chip1": 'distances actives : <b>67 / 164</b>',
@@ -124,7 +124,7 @@ window.TEX_I18N_PAGE = {
     "index.progress.p":
       'Alignment with GregorioTeX 6.2.0 (detailed tracking in <code>avancement.md</code>). ' +
       'Overall status: <strong>Beta</strong> — P0–P13 delivered and verified by ' +
-      '2188 tests; P9 and P10 remain partial ' +
+      '2189 tests ' +
       '(see <code>avancement.md</code>).',
     "index.progress.label": "GregorioTeX alignment (estimate)",
     "index.chip1": 'active distances: <b>67 / 164</b>',

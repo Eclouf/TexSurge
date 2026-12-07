@@ -20,7 +20,7 @@
 
 <p align="center">
   <strong>Status: Beta</strong> — rendering is functional and verified by
-  2188 tests; GregorioTeX 6.2.0 distance defaults and annotation spacing
+  2189 tests; GregorioTeX 6.2.0 distance defaults and annotation spacing
   are aligned (see <a href="avancement.md">avancement.md</a>).
 </p>
 

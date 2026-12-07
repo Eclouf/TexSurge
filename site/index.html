@@ -182,8 +182,7 @@
   <p style="color:var(--muted);font-size:.88rem" data-i18n-html="index.progress.p">
     Alignement sur GregorioTeX 6.2.0 (suivi détaillé dans <code>avancement.md</code>).
     Statut global : <strong>Bêta</strong> — P0–P13 livrés et vérifiés par
-    2188 tests ; P9 et P10 restent partiels
-    (voir <code>avancement.md</code>).
+    2189 tests
   </p>
   <div class="progress-wrap">
     <div class="progress-label">
@@ -209,8 +208,8 @@
     <tr><td>P6</td><td data-i18n-html="index.row.p6">Visibilité (<code>staffLineVisibility</code>, <code>printNotes</code>, <code>printSigns</code>)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
     <tr><td>P7</td><td data-i18n-html="index.row.p7">Couleurs (<code>resolveColor</code>, <code>elementStyles</code>, fond SVG)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
     <tr><td>P8</td><td data-i18n-html="index.row.p8">Distances par ligne de portée (<code>changeNextScoreLineDim</code>) + liaison globale des 3 distances</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
-    <tr><td>P9</td><td data-i18n-html="index.row.p9">Glyphes (<code>changeGlyph</code> ; symboles greextra dans <code>&lt;v&gt;</code> avec la fonte embarquée ; <code>gregorioFont</code> : 6 specs TeX pour les glyphes à équivalent simple)</td><td class="st part" data-i18n="index.st.part">🟡 partiel</td></tr>
-    <tr><td>P10</td><td data-i18n-html="index.row.p10">Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st part" data-i18n="index.st.part">🟡 partiel</td></tr>
+    <tr><td>P9</td><td data-i18n-html="index.row.p9">Glyphes (<code>changeGlyph</code> ; symboles greextra dans <code>&lt;v&gt;</code> avec la fonte embarquée ; <code>gregorioFont</code> : 6 specs TeX pour les glyphes à équivalent simple)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
+    <tr><td>P10</td><td data-i18n-html="index.row.p10">Documentation (<code>docs/commandes.md</code>, cette page — évolue en continu)</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
     <tr><td>P11</td><td data-i18n-html="index.row.p11">Distances dormantes : 17 consommées (shifts de slur, choral signs, accolades, épisémas, lignes/textes, NABC, clef→bémol) ; le reste documenté « sans équivalent » — plus aucune distance inactive</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
     <tr><td>P12</td><td data-i18n-html="index.row.p12">Distances restantes — <strong>fait</strong> en 5 sous-phases : P12a signes/textes (4 consommées), P12b barres <code>bar@*</code> via <code>gregorio.barSpacing</code> (<code>\gresetbarspacing</code>), P12c kerns composites (<code>bracket*shift</code>), P12d NABC (3 hauteurs), P12e reliquat — les 164 distances sont toutes consommées ou documentées « sans équivalent »</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
     <tr><td>P13</td><td data-i18n-html="index.row.p13">Audit complet : cohérence docs↔API, couverture de tests, code mort, build, hygiène git</td><td class="st ok" data-i18n="index.st.done">✅ fait</td></tr>
